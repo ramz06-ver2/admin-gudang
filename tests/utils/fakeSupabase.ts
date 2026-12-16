@@ -112,6 +112,7 @@ export const fakeDb = {
     barang: [],
     account_requests: [],
     profiles: [],
+    progress_pekerjaan: [],
   } as Record<string, Row[]>,
   calls: [] as QueryCall[],
   errors: {} as Record<string, { message: string } | undefined>,
@@ -124,6 +125,7 @@ export const fakeDb = {
       barang: [],
       account_requests: [],
       profiles: [],
+      progress_pekerjaan: [],
     };
     this.calls = [];
     this.errors = {};

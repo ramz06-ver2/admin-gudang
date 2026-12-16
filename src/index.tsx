@@ -1,10 +1,9 @@
 import React from "react";
 import "antd/dist/reset.css";
-// Hapus import "./App.css"; karena filenya sudah dihapus
+import "./shared/theme/global.css";
 
 import { createRoot } from "react-dom/client";
 
-// ✅ Path disesuaikan dengan arsitektur baru
 import { ErrorBoundary } from "./shared/components/ErrorBoundary";
 import App from "./app/App";
 
@@ -16,5 +15,5 @@ root.render(
     <ErrorBoundary>
       <App />
     </ErrorBoundary>
-  </React.StrictMode>
+  </React.StrictMode>,
 );

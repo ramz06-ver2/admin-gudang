@@ -1,4 +1,4 @@
-import { Card, Input, Space, Tag } from "antd";
+import { Card, Input, Space, Tag, theme } from "antd";
 import { SearchOutlined } from "@ant-design/icons";
 
 interface Props {
@@ -6,6 +6,8 @@ interface Props {
 }
 
 export const QuickEntryPanel = ({ onTriggerStart }: Props) => {
+  const { token } = theme.useToken();
+
   return (
     <Card
       variant="borderless"
@@ -25,7 +27,7 @@ export const QuickEntryPanel = ({ onTriggerStart }: Props) => {
           fontSize: 15,
           height: 48,
           cursor: "pointer",
-          background: "#fafafa",
+          background: token.colorFillAlter,
           borderRadius: 10,
         }}
       />

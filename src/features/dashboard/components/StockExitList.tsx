@@ -1,4 +1,4 @@
-import { Card, Empty, Space, Tag, Typography, Skeleton } from "antd";
+import { Card, Empty, Space, Tag, Typography, Skeleton, theme } from "antd";
 import { UserOutlined, SendOutlined } from "@ant-design/icons";
 import { formatNumber } from "../../../shared/lib/format";
 import type { StockExit } from "../../../shared/types";
@@ -11,6 +11,8 @@ interface Props {
 }
 
 export const StockExitList = ({ exits, loading }: Props) => {
+  const { token } = theme.useToken();
+
   if (loading) {
     return (
       <Card
@@ -49,8 +51,8 @@ export const StockExitList = ({ exits, loading }: Props) => {
               size="small"
               style={{
                 borderRadius: 8,
-                background: "#fafafa",
-                border: "1px solid #f0f0f0",
+                background: token.colorFillAlter,
+                border: `1px solid ${token.colorBorderSecondary}`,
               }}
               styles={{ body: { padding: 10 } }}
             >
@@ -73,13 +75,13 @@ export const StockExitList = ({ exits, loading }: Props) => {
 
               {/* Tujuan */}
               {exit.destination && (
-                <div style={{ fontSize: 12, color: "#666", marginBottom: 6 }}>
+                <div style={{ fontSize: 12, color: token.colorTextSecondary, marginBottom: 6 }}>
                   <SendOutlined /> {exit.destination}
                 </div>
               )}
 
               {/* Items */}
-              <div style={{ borderTop: "1px dashed #e0e0e0", paddingTop: 6 }}>
+              <div style={{ borderTop: `1px dashed ${token.colorBorder}`, paddingTop: 6 }}>
                 {exit.items.map((item, idx) => (
                   <div
                     key={idx}

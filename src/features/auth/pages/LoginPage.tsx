@@ -4,6 +4,8 @@ import { Button, Card, Form, Input, Typography, Alert, Segmented, Select } from 
 import { UserOutlined, LockOutlined, MailOutlined, IdcardOutlined } from "@ant-design/icons";
 import { MIN_PASSWORD_LENGTH, registerAccountRequest } from "../accountRequests";
 import { getAssignableRoles } from "../../../app/providers/accessControlProvider";
+import { useTheme } from "../../../shared/theme/ThemeContext";
+import { ThemeToggleButton } from "../../../shared/theme/ThemeToggleButton";
 import type { UserRole } from "../../../shared/types";
 
 const { Title, Text } = Typography;
@@ -22,6 +24,7 @@ interface RegisterForm {
 
 export const LoginPage = () => {
   const { mutate: login, isLoading } = useLogin<LoginForm>();
+  const { isDark } = useTheme();
   const [mode, setMode] = useState<"login" | "register">("login");
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -65,7 +68,22 @@ export const LoginPage = () => {
   };
 
   return (
-    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", background: "linear-gradient(135deg, #1677ff 0%, #0e4fb8 50%, #062d6e 100%)", padding: 16 }}>
+    <div
+      style={{
+        minHeight: "100vh",
+        position: "relative",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        background: isDark
+          ? "radial-gradient(circle at 50% 35%, #1e3a8a 0%, #0f172a 48%, #070b14 100%)"
+          : "linear-gradient(135deg, #1677ff 0%, #0e4fb8 50%, #062d6e 100%)",
+        padding: 16,
+      }}
+    >
+      <div style={{ position: "absolute", top: 16, right: 16 }}>
+        <ThemeToggleButton size="middle" />
+      </div>
       <Card style={{ width: "100%", maxWidth: 440, borderRadius: 16, boxShadow: "0 20px 60px rgba(0,0,0,0.25)" }} styles={{ body: { padding: 32 } }}>
         <div style={{ textAlign: "center", marginBottom: 20 }}>
           <div style={{ width: 64, height: 64, margin: "0 auto 12px", borderRadius: 16, background: "linear-gradient(135deg, #1677ff, #0e4fb8)", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 28, fontWeight: 700 }}>AS</div>

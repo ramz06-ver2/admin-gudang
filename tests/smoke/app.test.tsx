@@ -45,9 +45,11 @@ describe("Smoke: App module", () => {
     const dashboard = (await import("@/features/dashboard/pages/DashboardPage")) as AnyModule;
     const login = (await import("@/features/auth/pages/LoginPage")) as AnyModule;
     const stockEntry = (await import("@/features/products/pages/ProductCreatePage")) as AnyModule;
+    const workProgress = (await import("@/features/work-progress/pages/WorkProgressPage")) as AnyModule;
 
     expect(dashboard.default).toBeDefined();
     expect(login.LoginPage).toBeDefined();
     expect(stockEntry.ProductCreatePage).toBeDefined();
+    expect(workProgress.WorkProgressPage).toBeDefined();
   });
 });

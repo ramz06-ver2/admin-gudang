@@ -2,11 +2,13 @@ import type { ReactNode } from "react";
 import { render, type RenderOptions } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router-dom";
-import { App as AntdApp, ConfigProvider } from "antd";
+import { App as AntdApp } from "antd";
+import { ThemeProvider, type ThemeMode } from "../../src/shared/theme/ThemeContext";
 
 interface CustomOptions extends Omit<RenderOptions, "wrapper"> {
   initialRoute?: string;
   withRouter?: boolean;
+  initialTheme?: ThemeMode;
 }
 
 export function renderWithProviders(
@@ -14,6 +16,7 @@ export function renderWithProviders(
   {
     initialRoute = "/",
     withRouter = true,
+    initialTheme,
     ...options
   }: CustomOptions = {},
 ) {
@@ -26,7 +29,7 @@ export function renderWithProviders(
   });
 
   const Wrapper = ({ children }: { children: ReactNode }) => (
-    <ConfigProvider theme={{ token: { colorPrimary: "#1677ff" } }}>
+    <ThemeProvider initialMode={initialTheme}>
       <AntdApp>
         <QueryClientProvider client={queryClient}>
           {withRouter ? (
@@ -38,7 +41,7 @@ export function renderWithProviders(
           )}
         </QueryClientProvider>
       </AntdApp>
-    </ConfigProvider>
+    </ThemeProvider>
   );
 
   return render(ui, { wrapper: Wrapper, ...options });

@@ -25,6 +25,7 @@ import { USE_MOCK } from "./config";
 import { getStoredUser, type StoredAuthUser } from "../../app/providers/authProvider";
 import {
   isAuthenticatedRole,
+  isSuperUser,
   canEditData,
   canApproveAccounts,
   canManageRoles,
@@ -334,6 +335,32 @@ export const requirePermission = (
     });
 
     throw new AuthorizationError(permission);
+  }
+
+  return user;
+};
+
+/**
+ * GUARD SUPER USER: Memastikan user yang login memiliki role superuser.
+ */
+export const requireSuperUser = (actionDescription?: string): StoredAuthUser => {
+  const user = requireAuth(actionDescription);
+  const action = actionDescription ?? "operasi khusus Super User";
+
+  if (!isSuperUser(user.role)) {
+    logAudit({
+      action,
+      userId: user.id ?? null,
+      userEmail: user.email,
+      userRole: user.role,
+      result: "denied",
+      reason: "Hanya Super User yang diizinkan melakukan operasi ini",
+    });
+
+    throw new AuthorizationError(
+      "superuser",
+      "Hanya Super User yang diizinkan melakukan aksi ini",
+    );
   }
 
   return user;

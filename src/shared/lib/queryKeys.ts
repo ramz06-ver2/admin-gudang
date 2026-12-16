@@ -15,6 +15,7 @@ export const STALE_TIMES = {
   MONITORING_SPB_DETAIL: 2 * 60_000, // 2 menit
   SPB_ITEM: 2 * 60_000, // 2 menit
   SPB_ANALYTICS: 5 * 60_000, // 5 menit (sinkron dengan SPB_STATUS_CACHE_TTL_MS)
+  WORK_PROGRESS: 5 * 60_000, // 5 menit (data BQ progress pekerjaan)
 } as const;
 
 /**
@@ -77,6 +78,8 @@ export const QUERY_KEYS = {
   spbAnalyticsAll: ["spb-analytics"] as const,
   spbAnalytics: (canViewRestricted: boolean) =>
     ["spb-analytics", canViewRestricted] as const,
+
+  workProgress: ["work-progress"] as const,
 } as const;
 
 export type MutationDomainEvent =

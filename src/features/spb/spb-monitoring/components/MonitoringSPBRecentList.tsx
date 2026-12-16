@@ -1,5 +1,5 @@
 // src/features/spb/components/MonitoringSPBRecentList.tsx
-import { Card, Grid, Space, Typography } from "antd";
+import { Card, Grid, Space, Typography, theme } from "antd";
 import type { SPBDocumentGroup } from "../../../../shared/types";
 import { formatDate } from "../../../../shared/lib/format";
 
@@ -15,6 +15,7 @@ export const MonitoringSPBRecentList = ({
   onCardClick,
 }: MonitoringSPBRecentListProps) => {
   const screens = Grid.useBreakpoint();
+  const { token } = theme.useToken();
 
   if (items.length === 0) return null;
 
@@ -46,7 +47,7 @@ export const MonitoringSPBRecentList = ({
               onClick={() => onCardClick(item)}
               style={{
                 borderRadius: 10,
-                background: "#fafafa",
+                background: token.colorFillAlter,
                 cursor: "pointer",
               }}
               styles={{ body: { padding: 12 } }}

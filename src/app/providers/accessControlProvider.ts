@@ -207,6 +207,9 @@ export const canManageRoles = (role?: UserRole | string | null): boolean =>
 export const canAccessNotifications = (role?: UserRole | string | null): boolean =>
   isSuperUser(role);
 
+export const canAccessWorkProgress = (role?: UserRole | string | null): boolean =>
+  isSuperUser(role);
+
 /**
  * Mengedit data (CRUD barang, edit judul SPB/PO, barang masuk/keluar):
  * Super User, Supervisor, Admin, serta role login tambahan semuanya dapat mengedit.
@@ -223,6 +226,16 @@ export const accessControlProvider: AccessControlProvider = {
   can: async ({ resource, action }) => {
     const user = getStoredUser();
     const role: UserRole = user?.role ?? "user";
+
+    if (
+      resource === "progress_pekerjaan" ||
+      resource === "work_progress"
+    ) {
+      return {
+        can: canAccessWorkProgress(role),
+        reason: "Hanya Super User yang memiliki akses ke halaman Progress Pekerjaan",
+      };
+    }
 
     if (
       resource === "notifications" ||

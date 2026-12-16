@@ -3,7 +3,7 @@ import { useState, useEffect, type PropsWithChildren } from "react";
 import { ThemedLayoutV2, ThemedSiderV2 } from "@refinedev/antd";
 import { useGetIdentity, useLogout } from "@refinedev/core";
 import { useNavigate } from "react-router-dom";
-import { Badge, Button, Space, Tag, Typography } from "antd";
+import { Badge, Button, Space, Tag, Typography, theme } from "antd";
 import {
   LogoutOutlined,
   LoginOutlined,
@@ -15,6 +15,7 @@ import {
   CrownOutlined,
 } from "@ant-design/icons";
 import { GlobalSearch } from "../components/GlobalSearch";
+import { ThemeToggleButton } from "../theme/ThemeToggleButton";
 import { ChatbotWidget } from "../../features/chatbot/ChatbotWidget";
 import type { UserRole } from "../types";
 import { getPendingRequestsCount } from "../../features/auth/accountRequests";
@@ -66,6 +67,7 @@ const CustomLogoWithDropdown = ({ collapsed }: { collapsed?: boolean }) => {
   const { identity, stored, role } = useCurrentUser();
   const { mutate: logout } = useLogout();
   const navigate = useNavigate();
+  const { token } = theme.useToken();
   
   const roleDef = getRoleDefinition(role);
   const isSuper = isSuperUser(role);
@@ -117,7 +119,7 @@ const CustomLogoWithDropdown = ({ collapsed }: { collapsed?: boolean }) => {
           </div>
           {!collapsed && (
             <div style={{ lineHeight: 1.2 }}>
-              <div style={{ fontWeight: 700, fontSize: 15, color: "#1f1f1f" }}>
+              <div style={{ fontWeight: 700, fontSize: 15, color: token.colorText }}>
                 Admin Stock
               </div>
               {/* 🔧 PERBAIKAN: Hanya render elemen Text jika roleLabel tidak null */}
@@ -130,7 +132,7 @@ const CustomLogoWithDropdown = ({ collapsed }: { collapsed?: boolean }) => {
           )}
         </div>
         {!collapsed && (
-          <span style={{ fontSize: 11, color: "#8c8c8c" }}>
+          <span style={{ fontSize: 11, color: token.colorTextSecondary }}>
             {openMenu ? <UpOutlined /> : <DownOutlined />}
           </span>
         )}
@@ -141,9 +143,9 @@ const CustomLogoWithDropdown = ({ collapsed }: { collapsed?: boolean }) => {
           style={{
             marginTop: 8,
             padding: "10px 12px",
-            background: "#f5f7fa",
+            background: token.colorFillAlter,
             borderRadius: 10,
-            border: "1px solid #e6ebf1",
+            border: `1px solid ${token.colorBorderSecondary}`,
           }}
         >
           <div
@@ -175,6 +177,8 @@ const CustomLogoWithDropdown = ({ collapsed }: { collapsed?: boolean }) => {
           </div>
 
           <Space direction="vertical" size={6} style={{ width: "100%" }}>
+            <ThemeToggleButton block size="small" />
+
             {canApproveAccounts(role) && (
               <Badge count={pendingCount} size="small" style={{ width: "100%" }}>
                 <Button
@@ -232,7 +236,19 @@ export const AdminLayout = ({ children }: PropsWithChildren) => (
     Sider={() => (
       <ThemedSiderV2
         Title={CustomLogoWithDropdown}
-        render={({ items }) => <>{items}</>}
+        render={({ items, collapsed }) => (
+          <>
+            {items}
+            <div
+              style={{
+                padding: collapsed ? "12px 8px" : "12px 16px",
+                marginTop: "auto",
+              }}
+            >
+              <ThemeToggleButton collapsed={collapsed} block={!collapsed} size="middle" />
+            </div>
+          </>
+        )}
       />
     )}
   >

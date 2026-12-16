@@ -23,6 +23,7 @@ export const TABLES = {
   po: "po",
   suratJalan: "surat_jalan",
   accountRequests: "account_requests",
+  workProgress: "progress_pekerjaan",
 } as const;
 
 export const SHORTCUTS = {

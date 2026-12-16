@@ -1,6 +1,6 @@
 [
   {
-    "no": 1,
+    "id": 2071,
     "kode": "LPG",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -16,7 +16,7 @@
     "total": 14276000
   },
   {
-    "no": 2,
+    "id": 2072,
     "kode": "cov",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -32,7 +32,7 @@
     "total": 20365700
   },
   {
-    "no": 3,
+    "id": 2073,
     "kode": "Gasmtr",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -48,7 +48,7 @@
     "total": 5002300
   },
   {
-    "no": 4,
+    "id": 2074,
     "kode": "gasfltr",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -64,7 +64,7 @@
     "total": 1554100
   },
   {
-    "no": 5,
+    "id": 2075,
     "kode": "regmain",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -80,7 +80,7 @@
     "total": 2556400
   },
   {
-    "no": 6,
+    "id": 2076,
     "kode": "Slv1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -96,7 +96,7 @@
     "total": 3981800
   },
   {
-    "no": 7,
+    "id": 2077,
     "kode": "BV1 gas",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -112,7 +112,7 @@
     "total": 4026600
   },
   {
-    "no": 8,
+    "id": 2078,
     "kode": "BV3/4 gas",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -128,7 +128,7 @@
     "total": 945500
   },
   {
-    "no": 9,
+    "id": 2079,
     "kode": "BV1/2 gas",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -144,7 +144,7 @@
     "total": 518400
   },
   {
-    "no": 10,
+    "id": 2080,
     "kode": "PG gas",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -160,7 +160,7 @@
     "total": 1531600
   },
   {
-    "no": 11,
+    "id": 2081,
     "kode": "hose",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -176,7 +176,7 @@
     "total": 1898000
   },
   {
-    "no": 12,
+    "id": 2082,
     "kode": "headergas2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -192,7 +192,7 @@
     "total": 3842800
   },
   {
-    "no": 13,
+    "id": 2083,
     "kode": "seam1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -208,7 +208,7 @@
     "total": 8868600
   },
   {
-    "no": 14,
+    "id": 2084,
     "kode": "seam0.75",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -224,7 +224,7 @@
     "total": 1299200
   },
   {
-    "no": 15,
+    "id": 2085,
     "kode": "PCgas",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -240,7 +240,7 @@
     "total": 7896600
   },
   {
-    "no": 16,
+    "id": 2086,
     "kode": "detecgas",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -256,7 +256,7 @@
     "total": 14763000
   },
   {
-    "no": 17,
+    "id": 2087,
     "kode": "Insgas",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN GAS",
@@ -272,7 +272,7 @@
     "total": 2298100
   },
   {
-    "no": 18,
+    "id": 2088,
     "kode": "swimpum",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -288,7 +288,7 @@
     "total": 145176600
   },
   {
-    "no": 19,
+    "id": 2089,
     "kode": "chempump",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -304,7 +304,7 @@
     "total": 115608000
   },
   {
-    "no": 20,
+    "id": 2090,
     "kode": "chemtank",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -320,7 +320,7 @@
     "total": 3607900
   },
   {
-    "no": 21,
+    "id": 2091,
     "kode": "swimfilter",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -336,7 +336,7 @@
     "total": 75816200
   },
   {
-    "no": 22,
+    "id": 2092,
     "kode": "headpool",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -352,7 +352,7 @@
     "total": 3417200
   },
   {
-    "no": 23,
+    "id": 2093,
     "kode": "AW4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -368,7 +368,7 @@
     "total": 2724000
   },
   {
-    "no": 24,
+    "id": 2094,
     "kode": "AW3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -384,7 +384,7 @@
     "total": 1957800
   },
   {
-    "no": 25,
+    "id": 2095,
     "kode": "AW2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -400,7 +400,7 @@
     "total": 1537900
   },
   {
-    "no": 26,
+    "id": 2096,
     "kode": "AW2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -416,7 +416,7 @@
     "total": 1101600
   },
   {
-    "no": 27,
+    "id": 2097,
     "kode": "FAW4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -432,7 +432,7 @@
     "total": null
   },
   {
-    "no": 28,
+    "id": 2098,
     "kode": "FAW3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -448,7 +448,7 @@
     "total": null
   },
   {
-    "no": 29,
+    "id": 2099,
     "kode": "FAW2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -464,7 +464,7 @@
     "total": null
   },
   {
-    "no": 30,
+    "id": 2100,
     "kode": "AW4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -480,7 +480,7 @@
     "total": 3405000
   },
   {
-    "no": 31,
+    "id": 2101,
     "kode": "AW3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -496,7 +496,7 @@
     "total": 903600
   },
   {
-    "no": 32,
+    "id": 2102,
     "kode": "AW2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -512,7 +512,7 @@
     "total": 2129400
   },
   {
-    "no": 33,
+    "id": 2103,
     "kode": "AW2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -528,7 +528,7 @@
     "total": 3488400
   },
   {
-    "no": 34,
+    "id": 2104,
     "kode": "FAW4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -544,7 +544,7 @@
     "total": null
   },
   {
-    "no": 35,
+    "id": 2105,
     "kode": "FAW3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -560,7 +560,7 @@
     "total": null
   },
   {
-    "no": 36,
+    "id": 2106,
     "kode": "FAW2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -576,7 +576,7 @@
     "total": null
   },
   {
-    "no": 37,
+    "id": 2107,
     "kode": "AW4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -592,7 +592,7 @@
     "total": 1589000
   },
   {
-    "no": 38,
+    "id": 2108,
     "kode": "AW3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -608,7 +608,7 @@
     "total": 3463800
   },
   {
-    "no": 39,
+    "id": 2109,
     "kode": "FAW4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -624,7 +624,7 @@
     "total": null
   },
   {
-    "no": 40,
+    "id": 2110,
     "kode": "FAW3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -640,7 +640,7 @@
     "total": null
   },
   {
-    "no": 41,
+    "id": 2111,
     "kode": "AW3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -656,7 +656,7 @@
     "total": 602400
   },
   {
-    "no": 42,
+    "id": 2112,
     "kode": "AW2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -672,7 +672,7 @@
     "total": 591500
   },
   {
-    "no": 43,
+    "id": 2113,
     "kode": "AW2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -688,7 +688,7 @@
     "total": 826200
   },
   {
-    "no": 44,
+    "id": 2114,
     "kode": "AW1,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -704,7 +704,7 @@
     "total": 1179200
   },
   {
-    "no": 45,
+    "id": 2115,
     "kode": "AW1,25",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -720,7 +720,7 @@
     "total": 1497600
   },
   {
-    "no": 46,
+    "id": 2116,
     "kode": "AW1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -736,7 +736,7 @@
     "total": 2848700
   },
   {
-    "no": 47,
+    "id": 2117,
     "kode": "FAW3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -752,7 +752,7 @@
     "total": null
   },
   {
-    "no": 48,
+    "id": 2118,
     "kode": "FAW2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -768,7 +768,7 @@
     "total": null
   },
   {
-    "no": 49,
+    "id": 2119,
     "kode": "AW2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -784,7 +784,7 @@
     "total": 2839200
   },
   {
-    "no": 50,
+    "id": 2120,
     "kode": "AW2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -800,7 +800,7 @@
     "total": 1652400
   },
   {
-    "no": 51,
+    "id": 2121,
     "kode": "FAW2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -816,7 +816,7 @@
     "total": null
   },
   {
-    "no": 52,
+    "id": 2122,
     "kode": "foot4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -832,7 +832,7 @@
     "total": 5903400
   },
   {
-    "no": 53,
+    "id": 2123,
     "kode": "gv4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -848,7 +848,7 @@
     "total": 9168600
   },
   {
-    "no": 54,
+    "id": 2124,
     "kode": "gv3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -864,7 +864,7 @@
     "total": 15835400
   },
   {
-    "no": 55,
+    "id": 2125,
     "kode": "gv2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -880,7 +880,7 @@
     "total": 2876800
   },
   {
-    "no": 56,
+    "id": 2126,
     "kode": "gv1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -896,7 +896,7 @@
     "total": 279300
   },
   {
-    "no": 57,
+    "id": 2127,
     "kode": "FJ3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -912,7 +912,7 @@
     "total": 8994600
   },
   {
-    "no": 58,
+    "id": 2128,
     "kode": "cv3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -928,7 +928,7 @@
     "total": 6678600
   },
   {
-    "no": 59,
+    "id": 2129,
     "kode": "float4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -944,7 +944,7 @@
     "total": 10720900
   },
   {
-    "no": 60,
+    "id": 2130,
     "kode": "float2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -960,7 +960,7 @@
     "total": 1656900
   },
   {
-    "no": 61,
+    "id": 2131,
     "kode": null,
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -976,7 +976,7 @@
     "total": 0
   },
   {
-    "no": 62,
+    "id": 2132,
     "kode": "if1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -992,7 +992,7 @@
     "total": 6019200
   },
   {
-    "no": 63,
+    "id": 2133,
     "kode": "vfs",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1008,7 +1008,7 @@
     "total": 820800
   },
   {
-    "no": 64,
+    "id": 2134,
     "kode": "gd4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1024,7 +1024,7 @@
     "total": 404600
   },
   {
-    "no": 65,
+    "id": 2135,
     "kode": "gd2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1040,7 +1040,7 @@
     "total": 4046000
   },
   {
-    "no": 66,
+    "id": 2136,
     "kode": "md3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1056,7 +1056,7 @@
     "total": 1008000
   },
   {
-    "no": 67,
+    "id": 2137,
     "kode": "pnlpool",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1072,7 +1072,7 @@
     "total": 17804000
   },
   {
-    "no": 68,
+    "id": 2138,
     "kode": "nym42,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1088,7 +1088,7 @@
     "total": 681000
   },
   {
-    "no": 69,
+    "id": 2139,
     "kode": "nym32,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1104,7 +1104,7 @@
     "total": 447000
   },
   {
-    "no": 70,
+    "id": 2140,
     "kode": "selang",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1120,7 +1120,7 @@
     "total": 371300
   },
   {
-    "no": 71,
+    "id": 2141,
     "kode": "telescop",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1136,7 +1136,7 @@
     "total": 3648300
   },
   {
-    "no": 72,
+    "id": 2142,
     "kode": "headvac",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1152,7 +1152,7 @@
     "total": 33678200
   },
   {
-    "no": 73,
+    "id": 2143,
     "kode": "skimmer",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1168,7 +1168,7 @@
     "total": 36482800
   },
   {
-    "no": 74,
+    "id": 2144,
     "kode": "broom",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1184,7 +1184,7 @@
     "total": 371300
   },
   {
-    "no": 75,
+    "id": 2145,
     "kode": "teskit",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1200,7 +1200,7 @@
     "total": 10491500
   },
   {
-    "no": 76,
+    "id": 2146,
     "kode": "chemical1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN KOLAM RENANG",
@@ -1216,7 +1216,7 @@
     "total": 21356400
   },
   {
-    "no": 77,
+    "id": 2147,
     "kode": "PFE 3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1232,7 +1232,7 @@
     "total": 1011800
   },
   {
-    "no": 78,
+    "id": 2148,
     "kode": "IHB",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1248,7 +1248,7 @@
     "total": 12666800
   },
   {
-    "no": 79,
+    "id": 2149,
     "kode": "PFE 3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1264,7 +1264,7 @@
     "total": 1011800
   },
   {
-    "no": 80,
+    "id": 2150,
     "kode": "IHB",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1280,7 +1280,7 @@
     "total": 6333400
   },
   {
-    "no": 81,
+    "id": 2151,
     "kode": "PFE 3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1296,7 +1296,7 @@
     "total": 2023600
   },
   {
-    "no": 82,
+    "id": 2152,
     "kode": "pendant",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1312,7 +1312,7 @@
     "total": 721500
   },
   {
-    "no": 83,
+    "id": 2153,
     "kode": "pendant",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1328,7 +1328,7 @@
     "total": 1154400
   },
   {
-    "no": 84,
+    "id": 2154,
     "kode": "pendant",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1344,7 +1344,7 @@
     "total": 1731600
   },
   {
-    "no": 85,
+    "id": 2155,
     "kode": "40bsp3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1360,7 +1360,7 @@
     "total": 1697200
   },
   {
-    "no": 86,
+    "id": 2156,
     "kode": "F40bsp3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1376,7 +1376,7 @@
     "total": null
   },
   {
-    "no": 87,
+    "id": 2157,
     "kode": "40bsp4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1392,7 +1392,7 @@
     "total": 17814000
   },
   {
-    "no": 88,
+    "id": 2158,
     "kode": "40bsp3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1408,7 +1408,7 @@
     "total": 12304700
   },
   {
-    "no": 89,
+    "id": 2159,
     "kode": "40bsp2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1424,7 +1424,7 @@
     "total": 2656800
   },
   {
-    "no": 90,
+    "id": 2160,
     "kode": "40bsp1,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1440,7 +1440,7 @@
     "total": 353800
   },
   {
-    "no": 91,
+    "id": 2161,
     "kode": "F40bsp4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1456,7 +1456,7 @@
     "total": null
   },
   {
-    "no": 92,
+    "id": 2162,
     "kode": "F40bsp3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1472,7 +1472,7 @@
     "total": null
   },
   {
-    "no": 93,
+    "id": 2163,
     "kode": "F40bsp2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1488,7 +1488,7 @@
     "total": null
   },
   {
-    "no": 94,
+    "id": 2164,
     "kode": "40bsp2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1504,7 +1504,7 @@
     "total": 1992600
   },
   {
-    "no": 95,
+    "id": 2165,
     "kode": "40bsp1,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1520,7 +1520,7 @@
     "total": 176900
   },
   {
-    "no": 96,
+    "id": 2166,
     "kode": "F40bsp2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1536,7 +1536,7 @@
     "total": null
   },
   {
-    "no": 97,
+    "id": 2167,
     "kode": "40bsp2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1552,7 +1552,7 @@
     "total": 2988900
   },
   {
-    "no": 98,
+    "id": 2168,
     "kode": "F40bsp2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1568,7 +1568,7 @@
     "total": null
   },
   {
-    "no": 99,
+    "id": 2169,
     "kode": "medbsp1,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1584,7 +1584,7 @@
     "total": 1481400
   },
   {
-    "no": 100,
+    "id": 2170,
     "kode": "medbsp1,25",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1600,7 +1600,7 @@
     "total": 282400
   },
   {
-    "no": 101,
+    "id": 2171,
     "kode": "medbsp1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1616,7 +1616,7 @@
     "total": 1744000
   },
   {
-    "no": 102,
+    "id": 2172,
     "kode": "medbsp2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1632,7 +1632,7 @@
     "total": 6067200
   },
   {
-    "no": 103,
+    "id": 2173,
     "kode": "medbsp1,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1648,7 +1648,7 @@
     "total": 823000
   },
   {
-    "no": 104,
+    "id": 2174,
     "kode": "medbsp1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1664,7 +1664,7 @@
     "total": 3488000
   },
   {
-    "no": 105,
+    "id": 2175,
     "kode": "Fmedbsp2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1680,7 +1680,7 @@
     "total": null
   },
   {
-    "no": 106,
+    "id": 2176,
     "kode": "medbsp2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1696,7 +1696,7 @@
     "total": 505600
   },
   {
-    "no": 107,
+    "id": 2177,
     "kode": "medbsp2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1712,7 +1712,7 @@
     "total": 667200
   },
   {
-    "no": 108,
+    "id": 2178,
     "kode": "medbsp1,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1728,7 +1728,7 @@
     "total": 823000
   },
   {
-    "no": 109,
+    "id": 2179,
     "kode": "medbsp1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1744,7 +1744,7 @@
     "total": 4360000
   },
   {
-    "no": 110,
+    "id": 2180,
     "kode": "Fmedbsp2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1760,7 +1760,7 @@
     "total": null
   },
   {
-    "no": 111,
+    "id": 2181,
     "kode": "medbsp1,25",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1776,7 +1776,7 @@
     "total": 1694400
   },
   {
-    "no": 112,
+    "id": 2182,
     "kode": "medbsp1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1792,7 +1792,7 @@
     "total": 1744000
   },
   {
-    "no": 113,
+    "id": 2183,
     "kode": "medbsp1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1808,7 +1808,7 @@
     "total": 1962000
   },
   {
-    "no": 114,
+    "id": 2184,
     "kode": "fgv1,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1824,7 +1824,7 @@
     "total": 521100
   },
   {
-    "no": 115,
+    "id": 2185,
     "kode": "fgv2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1840,7 +1840,7 @@
     "total": 5753600
   },
   {
-    "no": 116,
+    "id": 2186,
     "kode": "fgv1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1856,7 +1856,7 @@
     "total": 366600
   },
   {
-    "no": 117,
+    "id": 2187,
     "kode": "fgv2,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1872,7 +1872,7 @@
     "total": 2876800
   },
   {
-    "no": 118,
+    "id": 2188,
     "kode": "fgv1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1888,7 +1888,7 @@
     "total": 366600
   },
   {
-    "no": 119,
+    "id": 2189,
     "kode": "Firestop",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN PEMADAM KEBAKARAN",
@@ -1904,7 +1904,7 @@
     "total": 1779400
   },
   {
-    "no": 120,
+    "id": 2190,
     "kode": "WM0,5/4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -1920,7 +1920,7 @@
     "total": "SBO"
   },
   {
-    "no": 121,
+    "id": 2191,
     "kode": "WM0,75/2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -1936,7 +1936,7 @@
     "total": "SBO"
   },
   {
-    "no": 122,
+    "id": 2192,
     "kode": "WM0,5/5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -1952,7 +1952,7 @@
     "total": "SBO"
   },
   {
-    "no": 123,
+    "id": 2193,
     "kode": "WM0,5/4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -1968,7 +1968,7 @@
     "total": "SBO"
   },
   {
-    "no": 124,
+    "id": 2194,
     "kode": "WM0,75/2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -1984,7 +1984,7 @@
     "total": "SBO"
   },
   {
-    "no": 125,
+    "id": 2195,
     "kode": "WM0,5/5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2000,7 +2000,7 @@
     "total": "SBO"
   },
   {
-    "no": 126,
+    "id": 2196,
     "kode": "6+9",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2016,7 +2016,7 @@
     "total": 2592000
   },
   {
-    "no": 127,
+    "id": 2197,
     "kode": "6+9",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2032,7 +2032,7 @@
     "total": 1728000
   },
   {
-    "no": 128,
+    "id": 2198,
     "kode": "6+9",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2048,7 +2048,7 @@
     "total": 3024000
   },
   {
-    "no": 129,
+    "id": 2199,
     "kode": null,
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2064,7 +2064,7 @@
     "total": 0
   },
   {
-    "no": 130,
+    "id": 2200,
     "kode": "dr3/4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2080,7 +2080,7 @@
     "total": 635800
   },
   {
-    "no": 131,
+    "id": 2201,
     "kode": null,
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2096,7 +2096,7 @@
     "total": 0
   },
   {
-    "no": 132,
+    "id": 2202,
     "kode": "dr3/4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2112,7 +2112,7 @@
     "total": 520200
   },
   {
-    "no": 133,
+    "id": 2203,
     "kode": null,
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2128,7 +2128,7 @@
     "total": null
   },
   {
-    "no": 134,
+    "id": 2204,
     "kode": null,
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2144,7 +2144,7 @@
     "total": 0
   },
   {
-    "no": 135,
+    "id": 2205,
     "kode": null,
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2160,7 +2160,7 @@
     "total": 0
   },
   {
-    "no": 136,
+    "id": 2206,
     "kode": "ktrlnym",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2176,7 +2176,7 @@
     "total": 379600
   },
   {
-    "no": 137,
+    "id": 2207,
     "kode": "ktrlnym",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2192,7 +2192,7 @@
     "total": 262800
   },
   {
-    "no": 138,
+    "id": 2208,
     "kode": "ktrlnym",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2208,7 +2208,7 @@
     "total": 438000
   },
   {
-    "no": 139,
+    "id": 2209,
     "kode": "axial37",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2224,7 +2224,7 @@
     "total": 2361200
   },
   {
-    "no": 140,
+    "id": 2210,
     "kode": "axial85",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2240,7 +2240,7 @@
     "total": 3014700
   },
   {
-    "no": 141,
+    "id": 2211,
     "kode": "ceiling039",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2256,7 +2256,7 @@
     "total": 544100
   },
   {
-    "no": 142,
+    "id": 2212,
     "kode": "ceiling05",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2272,7 +2272,7 @@
     "total": 544100
   },
   {
-    "no": 143,
+    "id": 2213,
     "kode": "ceiling083",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2288,7 +2288,7 @@
     "total": 544100
   },
   {
-    "no": 144,
+    "id": 2214,
     "kode": "propel",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2304,7 +2304,7 @@
     "total": 3241800
   },
   {
-    "no": 145,
+    "id": 2215,
     "kode": "ceiling05",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2320,7 +2320,7 @@
     "total": 544100
   },
   {
-    "no": 146,
+    "id": 2216,
     "kode": "ceiling045",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2336,7 +2336,7 @@
     "total": 1088200
   },
   {
-    "no": 147,
+    "id": 2217,
     "kode": "axial55",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2352,7 +2352,7 @@
     "total": 20315600
   },
   {
-    "no": 148,
+    "id": 2218,
     "kode": "axial55",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2368,7 +2368,7 @@
     "total": 20315600
   },
   {
-    "no": 149,
+    "id": 2219,
     "kode": "axial50",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2384,7 +2384,7 @@
     "total": 7760300
   },
   {
-    "no": 150,
+    "id": 2220,
     "kode": "BJLS 50",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2400,7 +2400,7 @@
     "total": 4695000
   },
   {
-    "no": 151,
+    "id": 2221,
     "kode": "BJLS 60",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2416,7 +2416,7 @@
     "total": 3879600
   },
   {
-    "no": 152,
+    "id": 2222,
     "kode": "Ductpvc4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2432,7 +2432,7 @@
     "total": 2241400
   },
   {
-    "no": 153,
+    "id": 2223,
     "kode": "BJLS 50",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2448,7 +2448,7 @@
     "total": 5321000
   },
   {
-    "no": 154,
+    "id": 2224,
     "kode": "BJLS 60",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2464,7 +2464,7 @@
     "total": 2586400
   },
   {
-    "no": 155,
+    "id": 2225,
     "kode": "Ductpvc4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2480,7 +2480,7 @@
     "total": 1120700
   },
   {
-    "no": 156,
+    "id": 2226,
     "kode": "BJLS 60",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2496,7 +2496,7 @@
     "total": 10992200
   },
   {
-    "no": 157,
+    "id": 2227,
     "kode": "BJLS 80",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2512,7 +2512,7 @@
     "total": 7684000
   },
   {
-    "no": 158,
+    "id": 2228,
     "kode": "EAG 150x150 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2528,7 +2528,7 @@
     "total": 409200
   },
   {
-    "no": 159,
+    "id": 2229,
     "kode": "EAG 400x150 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2544,7 +2544,7 @@
     "total": 750000
   },
   {
-    "no": 160,
+    "id": 2230,
     "kode": "EAL 350x200 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2560,7 +2560,7 @@
     "total": 322800
   },
   {
-    "no": 161,
+    "id": 2231,
     "kode": "EAL 350x300 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2576,7 +2576,7 @@
     "total": 849000
   },
   {
-    "no": 162,
+    "id": 2232,
     "kode": "EAL dia. 100 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2592,7 +2592,7 @@
     "total": 457200
   },
   {
-    "no": 163,
+    "id": 2233,
     "kode": "EAG 100x100 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2608,7 +2608,7 @@
     "total": 272700
   },
   {
-    "no": 164,
+    "id": 2234,
     "kode": "EAG 150x100 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2624,7 +2624,7 @@
     "total": 568500
   },
   {
-    "no": 165,
+    "id": 2235,
     "kode": "EAL 400x200 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2640,7 +2640,7 @@
     "total": 352100
   },
   {
-    "no": 166,
+    "id": 2236,
     "kode": "EAL dia. 100 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2656,7 +2656,7 @@
     "total": 228600
   },
   {
-    "no": 167,
+    "id": 2237,
     "kode": "EAG 550x300 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2672,7 +2672,7 @@
     "total": 1158900
   },
   {
-    "no": 168,
+    "id": 2238,
     "kode": "EAG 100x100 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2688,7 +2688,7 @@
     "total": 90900
   },
   {
-    "no": 169,
+    "id": 2239,
     "kode": "EAL 750x400 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2704,7 +2704,7 @@
     "total": 750900
   },
   {
-    "no": 170,
+    "id": 2240,
     "kode": "FAL 650x400 mm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN MVAC",
@@ -2720,7 +2720,7 @@
     "total": 685600
   },
   {
-    "no": 171,
+    "id": 2241,
     "kode": "SDP-SR 2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2736,7 +2736,7 @@
     "total": 18047100
   },
   {
-    "no": 172,
+    "id": 2242,
     "kode": "PL-LG",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2752,7 +2752,7 @@
     "total": 8496900
   },
   {
-    "no": 173,
+    "id": 2243,
     "kode": "PL-GF",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2768,7 +2768,7 @@
     "total": 13960400
   },
   {
-    "no": 174,
+    "id": 2244,
     "kode": "PC-P KR SR",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2784,7 +2784,7 @@
     "total": 12255700
   },
   {
-    "no": 175,
+    "id": 2245,
     "kode": "PP-BK.KIT",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2800,7 +2800,7 @@
     "total": 8856900
   },
   {
-    "no": 176,
+    "id": 2246,
     "kode": "PP-NK.KIT",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2816,7 +2816,7 @@
     "total": 10127500
   },
   {
-    "no": 177,
+    "id": 2247,
     "kode": "PP-PB.KIT",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2832,7 +2832,7 @@
     "total": 9958100
   },
   {
-    "no": 178,
+    "id": 2248,
     "kode": "nyfgby495",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2848,7 +2848,7 @@
     "total": 62682000
   },
   {
-    "no": 179,
+    "id": 2249,
     "kode": "nyy46+6",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2864,7 +2864,7 @@
     "total": 6830000
   },
   {
-    "no": 180,
+    "id": 2250,
     "kode": "nyy410+10",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2880,7 +2880,7 @@
     "total": 7862500
   },
   {
-    "no": 181,
+    "id": 2251,
     "kode": "nyy46",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2896,7 +2896,7 @@
     "total": 8980600
   },
   {
-    "no": 182,
+    "id": 2252,
     "kode": "nyy42,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2912,7 +2912,7 @@
     "total": 3451500
   },
   {
-    "no": 183,
+    "id": 2253,
     "kode": "nyy46+6",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2928,7 +2928,7 @@
     "total": 5873800
   },
   {
-    "no": 184,
+    "id": 2254,
     "kode": "nyy410+10",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2944,7 +2944,7 @@
     "total": 11262500
   },
   {
-    "no": 185,
+    "id": 2255,
     "kode": "nyy42,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2960,7 +2960,7 @@
     "total": 4065100
   },
   {
-    "no": 186,
+    "id": 2256,
     "kode": "nyy410+10",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2976,7 +2976,7 @@
     "total": 14662500
   },
   {
-    "no": 183,
+    "id": 2257,
     "kode": "nym32,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -2992,7 +2992,7 @@
     "total": 357600
   },
   {
-    "no": 188,
+    "id": 2258,
     "kode": "nym32,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3008,7 +3008,7 @@
     "total": 536400
   },
   {
-    "no": 189,
+    "id": 2259,
     "kode": "nym32,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3024,7 +3024,7 @@
     "total": 625800
   },
   {
-    "no": 190,
+    "id": 2260,
     "kode": "nym32,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3040,7 +3040,7 @@
     "total": 3531300
   },
   {
-    "no": 191,
+    "id": 2261,
     "kode": "nym42,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3056,7 +3056,7 @@
     "total": 1362000
   },
   {
-    "no": 192,
+    "id": 2262,
     "kode": "nym42,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3072,7 +3072,7 @@
     "total": 1362000
   },
   {
-    "no": 193,
+    "id": 2263,
     "kode": "nym44+c",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3088,7 +3088,7 @@
     "total": 8635200
   },
   {
-    "no": 194,
+    "id": 2264,
     "kode": "nym32,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3104,7 +3104,7 @@
     "total": 894000
   },
   {
-    "no": 195,
+    "id": 2265,
     "kode": "nyy42,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3120,7 +3120,7 @@
     "total": 613600
   },
   {
-    "no": 196,
+    "id": 2266,
     "kode": "nyy42,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3136,7 +3136,7 @@
     "total": 613600
   },
   {
-    "no": 197,
+    "id": 2267,
     "kode": "nyy42,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3152,7 +3152,7 @@
     "total": 613600
   },
   {
-    "no": 198,
+    "id": 2268,
     "kode": "DL3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3168,7 +3168,7 @@
     "total": 187100
   },
   {
-    "no": 199,
+    "id": 2269,
     "kode": "DL1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3184,7 +3184,7 @@
     "total": 362600
   },
   {
-    "no": 200,
+    "id": 2270,
     "kode": "tki2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3200,7 +3200,7 @@
     "total": 3158400
   },
   {
-    "no": 201,
+    "id": 2271,
     "kode": "tki2+",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3216,7 +3216,7 @@
     "total": 2031000
   },
   {
-    "no": 202,
+    "id": 2272,
     "kode": "tko1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3232,7 +3232,7 @@
     "total": 827800
   },
   {
-    "no": 203,
+    "id": 2273,
     "kode": "single",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3248,7 +3248,7 @@
     "total": 480000
   },
   {
-    "no": 204,
+    "id": 2274,
     "kode": "double",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3264,7 +3264,7 @@
     "total": 240200
   },
   {
-    "no": 205,
+    "id": 2275,
     "kode": "HS3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3280,7 +3280,7 @@
     "total": 2459500
   },
   {
-    "no": 205,
+    "id": 2276,
     "kode": "SK",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3296,7 +3296,7 @@
     "total": 1297200
   },
   {
-    "no": 207,
+    "id": 2277,
     "kode": "DL2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3312,7 +3312,7 @@
     "total": 3217500
   },
   {
-    "no": 208,
+    "id": 2278,
     "kode": "DL2+",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3328,7 +3328,7 @@
     "total": 2977800
   },
   {
-    "no": 209,
+    "id": 2279,
     "kode": "DL1",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3344,7 +3344,7 @@
     "total": 362600
   },
   {
-    "no": 210,
+    "id": 2280,
     "kode": "single",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3360,7 +3360,7 @@
     "total": 240000
   },
   {
-    "no": 211,
+    "id": 2281,
     "kode": "double",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3376,7 +3376,7 @@
     "total": 120100
   },
   {
-    "no": 212,
+    "id": 2282,
     "kode": "HS3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3392,7 +3392,7 @@
     "total": 4919000
   },
   {
-    "no": 213,
+    "id": 2283,
     "kode": "SK",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3408,7 +3408,7 @@
     "total": 1189100
   },
   {
-    "no": 214,
+    "id": 2284,
     "kode": "SKHD",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3424,7 +3424,7 @@
     "total": 216200
   },
   {
-    "no": 215,
+    "id": 2285,
     "kode": "Skfloor",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3440,7 +3440,7 @@
     "total": 4691100
   },
   {
-    "no": 216,
+    "id": 2286,
     "kode": "DL2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3456,7 +3456,7 @@
     "total": 2227500
   },
   {
-    "no": 217,
+    "id": 2287,
     "kode": "DL2+",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3472,7 +3472,7 @@
     "total": 4466700
   },
   {
-    "no": 218,
+    "id": 2288,
     "kode": "tki2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3488,7 +3488,7 @@
     "total": 3948000
   },
   {
-    "no": 219,
+    "id": 2289,
     "kode": "tki2+",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3504,7 +3504,7 @@
     "total": 2031000
   },
   {
-    "no": 220,
+    "id": 2290,
     "kode": "single",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3520,7 +3520,7 @@
     "total": 160000
   },
   {
-    "no": 221,
+    "id": 2291,
     "kode": "double",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3536,7 +3536,7 @@
     "total": 240200
   },
   {
-    "no": 222,
+    "id": 2292,
     "kode": "HS3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3552,7 +3552,7 @@
     "total": 2459500
   },
   {
-    "no": 223,
+    "id": 2293,
     "kode": "SK",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3568,7 +3568,7 @@
     "total": 864800
   },
   {
-    "no": 224,
+    "id": 2294,
     "kode": "InsLamp",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3584,7 +3584,7 @@
     "total": 2508300
   },
   {
-    "no": 225,
+    "id": 2295,
     "kode": "InsLamp+",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3600,7 +3600,7 @@
     "total": 498100
   },
   {
-    "no": 226,
+    "id": 2296,
     "kode": "InsSO",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3616,7 +3616,7 @@
     "total": 7079800
   },
   {
-    "no": 227,
+    "id": 2297,
     "kode": "InsFan",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3632,7 +3632,7 @@
     "total": 3757800
   },
   {
-    "no": 228,
+    "id": 2298,
     "kode": "InsHS3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3648,7 +3648,7 @@
     "total": 1423300
   },
   {
-    "no": 229,
+    "id": 2299,
     "kode": "InsLamp",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3664,7 +3664,7 @@
     "total": 4180500
   },
   {
-    "no": 230,
+    "id": 2300,
     "kode": "InsLamp+",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3680,7 +3680,7 @@
     "total": 996200
   },
   {
-    "no": 231,
+    "id": 2301,
     "kode": "InsSO",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3696,7 +3696,7 @@
     "total": 10347400
   },
   {
-    "no": 232,
+    "id": 2302,
     "kode": "InsFan",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3712,7 +3712,7 @@
     "total": 3757800
   },
   {
-    "no": 233,
+    "id": 2303,
     "kode": "InsHS3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3728,7 +3728,7 @@
     "total": 2846600
   },
   {
-    "no": 234,
+    "id": 2304,
     "kode": "InsLamp",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3744,7 +3744,7 @@
     "total": 5016600
   },
   {
-    "no": 235,
+    "id": 2305,
     "kode": "InsLamp+",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3760,7 +3760,7 @@
     "total": 1992400
   },
   {
-    "no": 236,
+    "id": 2306,
     "kode": "InsSO",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3776,7 +3776,7 @@
     "total": 4901400
   },
   {
-    "no": 237,
+    "id": 2307,
     "kode": "InsHS3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3792,7 +3792,7 @@
     "total": 1423300
   },
   {
-    "no": 238,
+    "id": 2308,
     "kode": "ld6",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3808,7 +3808,7 @@
     "total": 2782400
   },
   {
-    "no": 239,
+    "id": 2309,
     "kode": "tr3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3824,7 +3824,7 @@
     "total": 3387000
   },
   {
-    "no": 240,
+    "id": 2310,
     "kode": "ld6",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3840,7 +3840,7 @@
     "total": 2782400
   },
   {
-    "no": 241,
+    "id": 2311,
     "kode": "tr3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3856,7 +3856,7 @@
     "total": 18064000
   },
   {
-    "no": 242,
+    "id": 2312,
     "kode": "tr2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3872,7 +3872,7 @@
     "total": 1141800
   },
   {
-    "no": 243,
+    "id": 2313,
     "kode": "ld4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3888,7 +3888,7 @@
     "total": 2375200
   },
   {
-    "no": 244,
+    "id": 2314,
     "kode": "tr3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3904,7 +3904,7 @@
     "total": 6096600
   },
   {
-    "no": 245,
+    "id": 2315,
     "kode": "tr2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ELEKTRIKAL",
@@ -3920,7 +3920,7 @@
     "total": 761200
   },
   {
-    "no": 246,
+    "id": 2316,
     "kode": "FRC22,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -3936,7 +3936,7 @@
     "total": 5373200
   },
   {
-    "no": 247,
+    "id": 2317,
     "kode": "FRCAWGmetal",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -3952,7 +3952,7 @@
     "total": 8040800
   },
   {
-    "no": 248,
+    "id": 2318,
     "kode": "ITCintercom",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -3968,7 +3968,7 @@
     "total": 980400
   },
   {
-    "no": 249,
+    "id": 2319,
     "kode": "FRCAWGmetal",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -3984,7 +3984,7 @@
     "total": 8040800
   },
   {
-    "no": 250,
+    "id": 2320,
     "kode": "JBFA",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4000,7 +4000,7 @@
     "total": 8803700
   },
   {
-    "no": 251,
+    "id": 2321,
     "kode": "Smoke",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4016,7 +4016,7 @@
     "total": 2080000
   },
   {
-    "no": 252,
+    "id": 2322,
     "kode": "remote",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4032,7 +4032,7 @@
     "total": 102800
   },
   {
-    "no": 253,
+    "id": 2323,
     "kode": "Smoke",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4048,7 +4048,7 @@
     "total": 2600000
   },
   {
-    "no": 254,
+    "id": 2324,
     "kode": "ROR",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4064,7 +4064,7 @@
     "total": 395200
   },
   {
-    "no": 255,
+    "id": 2325,
     "kode": "remote",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4080,7 +4080,7 @@
     "total": 411200
   },
   {
-    "no": 256,
+    "id": 2326,
     "kode": "Push",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4096,7 +4096,7 @@
     "total": 368300
   },
   {
-    "no": 257,
+    "id": 2327,
     "kode": "Bell",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4112,7 +4112,7 @@
     "total": 444200
   },
   {
-    "no": 258,
+    "id": 2328,
     "kode": "Lamp",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4128,7 +4128,7 @@
     "total": 558000
   },
   {
-    "no": 259,
+    "id": 2329,
     "kode": "intercom",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4144,7 +4144,7 @@
     "total": null
   },
   {
-    "no": 260,
+    "id": 2330,
     "kode": "ROR",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4160,7 +4160,7 @@
     "total": 395200
   },
   {
-    "no": 261,
+    "id": 2331,
     "kode": "Push",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4176,7 +4176,7 @@
     "total": 368300
   },
   {
-    "no": 262,
+    "id": 2332,
     "kode": "Bell",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4192,7 +4192,7 @@
     "total": 444200
   },
   {
-    "no": 263,
+    "id": 2333,
     "kode": "Lamp",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4208,7 +4208,7 @@
     "total": 558000
   },
   {
-    "no": 264,
+    "id": 2334,
     "kode": "intercom",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4224,7 +4224,7 @@
     "total": null
   },
   {
-    "no": 265,
+    "id": 2335,
     "kode": "Insdetector",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4240,7 +4240,7 @@
     "total": 1432400
   },
   {
-    "no": 266,
+    "id": 2336,
     "kode": "Inslamp",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4256,7 +4256,7 @@
     "total": 190500
   },
   {
-    "no": 267,
+    "id": 2337,
     "kode": "Insdetector",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4272,7 +4272,7 @@
     "total": 2506700
   },
   {
-    "no": 268,
+    "id": 2338,
     "kode": "Inslamp",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4288,7 +4288,7 @@
     "total": 762000
   },
   {
-    "no": 269,
+    "id": 2339,
     "kode": "InsIHB",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4304,7 +4304,7 @@
     "total": 1039200
   },
   {
-    "no": 270,
+    "id": 2340,
     "kode": "Insbellalarm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4320,7 +4320,7 @@
     "total": 1039200
   },
   {
-    "no": 271,
+    "id": 2341,
     "kode": "Insinter",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4336,7 +4336,7 @@
     "total": 572900
   },
   {
-    "no": 272,
+    "id": 2342,
     "kode": "Insdetector",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4352,7 +4352,7 @@
     "total": 716200
   },
   {
-    "no": 273,
+    "id": 2343,
     "kode": "InsIHB",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4368,7 +4368,7 @@
     "total": 1039200
   },
   {
-    "no": 274,
+    "id": 2344,
     "kode": "Insbellalarm",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4384,7 +4384,7 @@
     "total": 3117600
   },
   {
-    "no": 275,
+    "id": 2345,
     "kode": "Insinter",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN FIRE ALARM",
@@ -4400,7 +4400,7 @@
     "total": 1145800
   },
   {
-    "no": 276,
+    "id": 2346,
     "kode": "nyfgby41,5",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN SOUND SYSTEM",
@@ -4416,7 +4416,7 @@
     "total": 16598400
   },
   {
-    "no": 277,
+    "id": 2347,
     "kode": "JBSS",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN SOUND SYSTEM",
@@ -4432,7 +4432,7 @@
     "total": 651800
   },
   {
-    "no": 278,
+    "id": 2348,
     "kode": "cs3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN SOUND SYSTEM",
@@ -4448,7 +4448,7 @@
     "total": 1740900
   },
   {
-    "no": 279,
+    "id": 2349,
     "kode": "cs3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN SOUND SYSTEM",
@@ -4464,7 +4464,7 @@
     "total": 2735700
   },
   {
-    "no": 280,
+    "id": 2350,
     "kode": "cs3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN SOUND SYSTEM",
@@ -4480,7 +4480,7 @@
     "total": 497400
   },
   {
-    "no": 281,
+    "id": 2351,
     "kode": "Insspeaker",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN SOUND SYSTEM",
@@ -4496,7 +4496,7 @@
     "total": 3411100
   },
   {
-    "no": 282,
+    "id": 2352,
     "kode": "Insspeaker",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN SOUND SYSTEM",
@@ -4512,7 +4512,7 @@
     "total": 5360300
   },
   {
-    "no": 283,
+    "id": 2353,
     "kode": "Insspeaker",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN SOUND SYSTEM",
@@ -4528,7 +4528,7 @@
     "total": 974600
   },
   {
-    "no": 284,
+    "id": 2354,
     "kode": "FoMM12",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4544,7 +4544,7 @@
     "total": 6508800
   },
   {
-    "no": 285,
+    "id": 2355,
     "kode": "rak lantai",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4560,7 +4560,7 @@
     "total": 7533400
   },
   {
-    "no": 286,
+    "id": 2356,
     "kode": "patchfo12",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4576,7 +4576,7 @@
     "total": 5866700
   },
   {
-    "no": 287,
+    "id": 2357,
     "kode": "patchutp24",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4592,7 +4592,7 @@
     "total": 12444600
   },
   {
-    "no": 288,
+    "id": 2358,
     "kode": "switch24+",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4608,7 +4608,7 @@
     "total": 13466800
   },
   {
-    "no": 289,
+    "id": 2359,
     "kode": "Wiremanage",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4624,7 +4624,7 @@
     "total": 18194500
   },
   {
-    "no": null,
+    "id": 2360,
     "kode": "pswt",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4640,7 +4640,7 @@
     "total": 2200000
   },
   {
-    "no": 291,
+    "id": 2361,
     "kode": "telp",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4656,7 +4656,7 @@
     "total": 142700
   },
   {
-    "no": 292,
+    "id": 2362,
     "kode": "data",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4672,7 +4672,7 @@
     "total": 262600
   },
   {
-    "no": 293,
+    "id": 2363,
     "kode": "WAP",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4688,7 +4688,7 @@
     "total": 6422300
   },
   {
-    "no": 294,
+    "id": 2364,
     "kode": "dome",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4704,7 +4704,7 @@
     "total": 3077200
   },
   {
-    "no": 295,
+    "id": 2365,
     "kode": "USB",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4720,7 +4720,7 @@
     "total": 420000
   },
   {
-    "no": 296,
+    "id": 2366,
     "kode": "pswt",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4736,7 +4736,7 @@
     "total": 4400000
   },
   {
-    "no": 297,
+    "id": 2367,
     "kode": "telp",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4752,7 +4752,7 @@
     "total": 285400
   },
   {
-    "no": 298,
+    "id": 2368,
     "kode": "data",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4768,7 +4768,7 @@
     "total": 525200
   },
   {
-    "no": 299,
+    "id": 2369,
     "kode": "WAP",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4784,7 +4784,7 @@
     "total": 19266900
   },
   {
-    "no": 300,
+    "id": 2370,
     "kode": "dome",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4800,7 +4800,7 @@
     "total": 6154400
   },
   {
-    "no": 301,
+    "id": 2371,
     "kode": "USB",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4816,7 +4816,7 @@
     "total": 840000
   },
   {
-    "no": 302,
+    "id": 2372,
     "kode": "WAP",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4832,7 +4832,7 @@
     "total": 6422300
   },
   {
-    "no": 303,
+    "id": 2373,
     "kode": "dome",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4848,7 +4848,7 @@
     "total": 4615800
   },
   {
-    "no": 304,
+    "id": 2374,
     "kode": "InsT",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4864,7 +4864,7 @@
     "total": 1001600
   },
   {
-    "no": 305,
+    "id": 2375,
     "kode": "InsD",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4880,7 +4880,7 @@
     "total": 2003200
   },
   {
-    "no": 306,
+    "id": 2376,
     "kode": "InsCam",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4896,7 +4896,7 @@
     "total": 2003200
   },
   {
-    "no": 307,
+    "id": 2377,
     "kode": "InsUSB",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4912,7 +4912,7 @@
     "total": 1001600
   },
   {
-    "no": 308,
+    "id": 2378,
     "kode": "InsT",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4928,7 +4928,7 @@
     "total": 2003200
   },
   {
-    "no": 309,
+    "id": 2379,
     "kode": "InsD",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4944,7 +4944,7 @@
     "total": 5008000
   },
   {
-    "no": 310,
+    "id": 2380,
     "kode": "InsCam",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4960,7 +4960,7 @@
     "total": 4006400
   },
   {
-    "no": 311,
+    "id": 2381,
     "kode": "InsUSB",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4976,7 +4976,7 @@
     "total": 2003200
   },
   {
-    "no": 312,
+    "id": 2382,
     "kode": "InsD",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -4992,7 +4992,7 @@
     "total": 1001600
   },
   {
-    "no": 313,
+    "id": 2383,
     "kode": "InsCam",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -5008,7 +5008,7 @@
     "total": 3004800
   },
   {
-    "no": 314,
+    "id": 2384,
     "kode": "tr4",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -5024,7 +5024,7 @@
     "total": 0
   },
   {
-    "no": 315,
+    "id": 2385,
     "kode": "tr3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -5040,7 +5040,7 @@
     "total": 0
   },
   {
-    "no": 316,
+    "id": 2386,
     "kode": "tr2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -5056,7 +5056,7 @@
     "total": 0
   },
   {
-    "no": 317,
+    "id": 2387,
     "kode": "tr3",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -5072,7 +5072,7 @@
     "total": 0
   },
   {
-    "no": 318,
+    "id": 2388,
     "kode": "tr2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",
@@ -5088,7 +5088,7 @@
     "total": 0
   },
   {
-    "no": 319,
+    "id": 2389,
     "kode": "tr2",
     "bangunan": "vanna",
     "bagian_pekerjaan": "PEKERJAAN ICT",

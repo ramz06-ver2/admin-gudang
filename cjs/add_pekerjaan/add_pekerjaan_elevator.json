@@ -1,6 +1,6 @@
 [
   {
-    "no": 1,
+    "id": 39,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -16,7 +16,7 @@
     "total": null
   },
   {
-    "no": 1,
+    "id": 40,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -32,7 +32,7 @@
     "total": null
   },
   {
-    "no": 2,
+    "id": 41,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -48,7 +48,7 @@
     "total": null
   },
   {
-    "no": 2,
+    "id": 42,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -64,7 +64,7 @@
     "total": null
   },
   {
-    "no": 3,
+    "id": 43,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -80,7 +80,7 @@
     "total": null
   },
   {
-    "no": 3,
+    "id": 44,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -96,7 +96,7 @@
     "total": null
   },
   {
-    "no": 4,
+    "id": 45,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -112,7 +112,7 @@
     "total": null
   },
   {
-    "no": 4,
+    "id": 46,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -128,7 +128,7 @@
     "total": null
   },
   {
-    "no": 5,
+    "id": 47,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -144,7 +144,7 @@
     "total": null
   },
   {
-    "no": 5,
+    "id": 48,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -160,7 +160,7 @@
     "total": null
   },
   {
-    "no": 6,
+    "id": 49,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -176,7 +176,7 @@
     "total": null
   },
   {
-    "no": 6,
+    "id": 50,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -192,7 +192,7 @@
     "total": null
   },
   {
-    "no": 7,
+    "id": 51,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -208,7 +208,7 @@
     "total": null
   },
   {
-    "no": 7,
+    "id": 52,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -224,7 +224,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 53,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -240,7 +240,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 54,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -256,7 +256,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 55,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -272,7 +272,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 56,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -288,7 +288,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 57,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -304,7 +304,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 58,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -320,7 +320,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 59,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -336,7 +336,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 60,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -352,7 +352,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 61,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -368,7 +368,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 62,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -384,7 +384,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 63,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -400,7 +400,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 64,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -416,7 +416,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 65,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -432,7 +432,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 66,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -448,7 +448,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 67,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
@@ -464,7 +464,7 @@
     "total": null
   },
   {
-    "no": null,
+    "id": 68,
     "kode": null,
     "bangunan": "elevator",
     "bagian_pekerjaan": "Daftar No. 2.1 - Pekerjaan Instalasi Lift",
