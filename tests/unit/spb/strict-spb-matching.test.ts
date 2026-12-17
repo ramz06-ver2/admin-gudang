@@ -6,13 +6,23 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { App as AntdApp, ConfigProvider } from "antd";
 
-import { fetchDetailBySpb, validateStrictSpbRows } from "@/features/spb/spb-monitoring/api";
+import {
+  fetchDetailBySpb,
+  filterSpbRowsByTitle,
+  validateStrictSpbRows,
+} from "@/features/spb/spb-monitoring/api";
 import { groupMonitoringData } from "@/features/spb/spb-monitoring/utils/groupMonitoringData";
 import { MonitoringSPBDetailPage } from "@/features/spb/spb-monitoring/pages/MonitoringSPBDetailPage";
+import { AppHttpError } from "@/shared/lib/httpError";
+import {
+  loadCjsPo,
+  loadCjsSpb,
+  loadCjsSuratJalan,
+} from "../../utils/loadCjsData";
 
-import tabelSpb from "../../../cjs/tabel_spb.json";
-import tabelPo from "../../../cjs/tabel_po.json";
-import tabelSuratJalan from "../../../cjs/tabel_surat_jalan.json";
+const tabelSpb = loadCjsSpb();
+const tabelPo = loadCjsPo();
+const tabelSuratJalan = loadCjsSuratJalan();
 
 const mockSelect = vi.fn();
 
@@ -56,7 +66,7 @@ function createTestWrapper(route: string) {
   };
 }
 
-describe("Strict SPB Matching & Validasi Tabel SPB (SPB 37)", () => {
+describe("SPB Matching, Multi-Judul SPB (SPB 95), & Validasi Sumber Data", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -105,31 +115,27 @@ describe("Strict SPB Matching & Validasi Tabel SPB (SPB 37)", () => {
     expect(result[result.length - 1].nama_barang).toBe("Kawat Las Perak");
   });
 
-  it("SPB 37 pada data nyata (tabel_spb.json) hanya menampilkan 17 barang sampai 'Kawat Las Perak' tanpa duplikat dari surat_jalan maupun SPB 38", async () => {
-    // 1. Verifikasi pada Card Monitoring SPB (groupMonitoringData)
+  it("SPB 37 pada data nyata hanya menampilkan seluruh barang SPB 37 sampai 'Kawat Las Perak' tanpa duplikat dari surat_jalan maupun SPB 38", async () => {
     const cards = groupMonitoringData({
-      allSpbData: tabelSpb as any[],
-      poData: tabelPo as any[],
-      sjData: tabelSuratJalan as any[],
+      allSpbData: tabelSpb,
+      poData: tabelPo,
+      sjData: tabelSuratJalan,
       canViewRestricted: true,
       overrides: {},
     });
+
+    const spb37Rows = tabelSpb.filter((r) => String(r.no_spb).trim() === "37");
+    expect(spb37Rows.length).toBeGreaterThan(0);
 
     const cardSpb37 = cards.find(
       (c) => c.spbNo === "37" && c.spbTitle === "AC&Alat kerja",
     );
     expect(cardSpb37).toBeDefined();
-    expect(cardSpb37!.itemsCount).toBe(17);
-    expect(cardSpb37!.itemNames).not.toContain("Tang Skun Manual"); // Milik SPB 38 yang judulnya sama ("AC&Alat kerja")
+    expect(cardSpb37!.itemsCount).toBe(spb37Rows.length);
+    expect(cardSpb37!.itemNames).not.toContain("Tang Skun Manual");
 
-    // 2. Verifikasi pada Detail Card SPB 37 (fetchDetailBySpb)
-    const spb37Rows = (tabelSpb as any[]).filter(
-      (r) => String(r.no_spb).trim() === "37",
-    );
     const spb37Ids = new Set(spb37Rows.map((r) => Number(r.id)));
-    const poFor37 = (tabelPo as any[]).filter((p) =>
-      spb37Ids.has(Number(p.id_spb)),
-    );
+    const poFor37 = tabelPo.filter((p) => spb37Ids.has(Number(p.id_spb)));
 
     mockSelect.mockReturnValueOnce({
       eq: vi.fn().mockResolvedValueOnce({
@@ -146,9 +152,11 @@ describe("Strict SPB Matching & Validasi Tabel SPB (SPB 37)", () => {
 
     const detailItems = await fetchDetailBySpb("37", "AC&Alat kerja", true);
 
-    expect(detailItems).toHaveLength(17);
+    expect(detailItems).toHaveLength(spb37Rows.length);
     expect(detailItems[0].nama_barang).toBe("Analizer");
-    expect(detailItems[16].nama_barang).toBe("Kawat Las Perak");
+    expect(detailItems[detailItems.length - 1].nama_barang).toBe(
+      "Kawat Las Perak",
+    );
     expect(detailItems.every((item) => item.sumber === "spb")).toBe(true);
     expect(detailItems.every((item) => item.no_spb === "37")).toBe(true);
     expect(
@@ -156,7 +164,110 @@ describe("Strict SPB Matching & Validasi Tabel SPB (SPB 37)", () => {
     ).toBe(true);
   });
 
-  it("MELEMPAR ERROR jika ada data dari NOMOR SPB LAIN tetapi JUDULNYA SAMA", async () => {
+  it("SPB 95 dengan 2 judul berbeda menghasilkan 2 card terpisah dan masing-masing detailnya berjalan normal tanpa error", async () => {
+    const cards = groupMonitoringData({
+      allSpbData: tabelSpb,
+      poData: tabelPo,
+      sjData: tabelSuratJalan,
+      canViewRestricted: true,
+      overrides: {},
+    });
+
+    const spb95Cards = cards.filter((c) => c.spbNo === "95");
+    expect(spb95Cards).toHaveLength(2);
+
+    const cardBesi = spb95Cards.find(
+      (c) => c.spbTitle === "Besi Siku & UNP",
+    );
+    const cardPipa = spb95Cards.find(
+      (c) => c.spbTitle === "Pipa Refrigent Single Split",
+    );
+    expect(cardBesi).toBeDefined();
+    expect(cardPipa).toBeDefined();
+    expect(cardBesi!.itemsCount).toBe(9);
+    expect(cardPipa!.itemsCount).toBe(13);
+
+    const spb95Rows = tabelSpb.filter((r) => String(r.no_spb).trim() === "95");
+    expect(spb95Rows).toHaveLength(22);
+
+    // 1. Buka detail SPB 95 - Besi Siku & UNP
+    mockSelect.mockReturnValueOnce({
+      eq: vi.fn().mockResolvedValueOnce({ data: spb95Rows, error: null }),
+    });
+    mockSelect.mockReturnValueOnce({
+      in: vi.fn().mockResolvedValueOnce({ data: [], error: null }),
+    });
+
+    const detailBesi = await fetchDetailBySpb("95", "Besi Siku & UNP", true);
+    expect(detailBesi).toHaveLength(9);
+    expect(detailBesi.every((i) => i.judul_spb === "Besi Siku & UNP")).toBe(
+      true,
+    );
+
+    // 2. Buka detail SPB 95 - Pipa Refrigent Single Split
+    mockSelect.mockReturnValueOnce({
+      eq: vi.fn().mockResolvedValueOnce({ data: spb95Rows, error: null }),
+    });
+    mockSelect.mockReturnValueOnce({
+      in: vi.fn().mockResolvedValueOnce({ data: [], error: null }),
+    });
+
+    const detailPipa = await fetchDetailBySpb(
+      "95",
+      "Pipa Refrigent Single Split",
+      true,
+    );
+    expect(detailPipa).toHaveLength(13);
+    expect(
+      detailPipa.every((i) => i.judul_spb === "Pipa Refrigent Single Split"),
+    ).toBe(true);
+
+    // 3. Buka detail SPB 95 tanpa parameter judul -> tampilkan seluruh 22 baris tanpa error
+    mockSelect.mockReturnValueOnce({
+      eq: vi.fn().mockResolvedValueOnce({ data: spb95Rows, error: null }),
+    });
+    mockSelect.mockReturnValueOnce({
+      in: vi.fn().mockResolvedValueOnce({ data: [], error: null }),
+    });
+
+    const detailAll95 = await fetchDetailBySpb("95", null, true);
+    expect(detailAll95).toHaveLength(22);
+  });
+
+  it("MonitoringSPBDetailPage berhasil menampilkan detail SPB 95 untuk masing-masing judul tanpa error", async () => {
+    const spb95Rows = tabelSpb.filter((r) => String(r.no_spb).trim() === "95");
+
+    mockSelect.mockReturnValueOnce({
+      eq: vi.fn().mockResolvedValueOnce({ data: spb95Rows, error: null }),
+    });
+    mockSelect.mockReturnValueOnce({
+      in: vi.fn().mockResolvedValueOnce({ data: [], error: null }),
+    });
+
+    render(React.createElement(MonitoringSPBDetailPage), {
+      wrapper: createTestWrapper(
+        "/monitoring-spb/detail?spb=95&judul=Besi+Siku+%26+UNP",
+      ),
+    });
+
+    expect(
+      await screen.findByText(/SPB: 95 - Besi Siku & UNP/i),
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Daftar Barang \(9\)/i),
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId("http-error-view")).not.toBeInTheDocument();
+  });
+
+  it("filterSpbRowsByTitle mengembalikan array kosong jika judul yang diminta tidak ditemukan pada SPB tersebut", () => {
+    const rows = [
+      { id: 1, no_spb: "95", judul_spb: "Besi Siku & UNP" },
+      { id: 2, no_spb: "95", judul_spb: "Pipa Refrigent Single Split" },
+    ];
+    expect(filterSpbRowsByTitle(rows, "Judul Tidak Ada")).toEqual([]);
+  });
+
+  it("MELEMPAR AppHttpError(409) jika ada data dari NOMOR SPB LAIN tetapi JUDULNYA SAMA", async () => {
     mockSelect.mockReturnValueOnce({
       eq: vi.fn().mockResolvedValueOnce({
         data: [
@@ -178,53 +289,7 @@ describe("Strict SPB Matching & Validasi Tabel SPB (SPB 37)", () => {
     });
 
     await expect(fetchDetailBySpb("37", "AC&Alat kerja")).rejects.toThrow(
-      /Data tidak konsisten: Ditemukan data dari nomor SPB lain \(38\) dengan judul yang sama \("AC&Alat kerja"\)/i,
-    );
-  });
-
-  it("MELEMPAR ERROR jika NOMOR SPB SAMA tetapi ada JUDUL YANG BERBEDA di database", async () => {
-    mockSelect.mockReturnValueOnce({
-      eq: vi.fn().mockResolvedValueOnce({
-        data: [
-          {
-            id: 1,
-            no_spb: "37",
-            judul_spb: "AC&Alat kerja",
-            nama_barang_spb: "Kawat Las Perak",
-          },
-          {
-            id: 2,
-            no_spb: "37",
-            judul_spb: "Judul Lain",
-            nama_barang_spb: "Analizer",
-          },
-        ],
-        error: null,
-      }),
-    });
-
-    await expect(fetchDetailBySpb("37", "AC&Alat kerja")).rejects.toThrow(
-      /Data tidak konsisten: SPB 37 memiliki lebih dari satu judul/i,
-    );
-  });
-
-  it("MELEMPAR ERROR jika NOMOR SPB SAMA tetapi judul di database berbeda dengan judul yang diminta", async () => {
-    mockSelect.mockReturnValueOnce({
-      eq: vi.fn().mockResolvedValueOnce({
-        data: [
-          {
-            id: 517,
-            no_spb: "37",
-            judul_spb: "AC&Alat kerja",
-            nama_barang_spb: "Kawat Las Perak",
-          },
-        ],
-        error: null,
-      }),
-    });
-
-    await expect(fetchDetailBySpb("37", "Judul yang salah")).rejects.toThrow(
-      /Data tidak konsisten: Nomor SPB 37 memiliki judul "AC&Alat kerja" yang berbeda dengan judul yang diminta \("Judul yang salah"\)/i,
+      AppHttpError,
     );
   });
 
@@ -246,7 +311,9 @@ describe("Strict SPB Matching & Validasi Tabel SPB (SPB 37)", () => {
     ).toThrow(/bukan dari tabel SPB/i);
   });
 
-  it("MonitoringSPBDetailPage menampilkan pesan error di UI saat terjadi konflik nomor/judul SPB", async () => {
+  it("MonitoringSPBDetailPage hanya menampilkan status HTTP (409) di UI saat konflik data dan mencatat detail ke console", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
     mockSelect.mockReturnValueOnce({
       eq: vi.fn().mockResolvedValueOnce({
         data: [
@@ -273,11 +340,17 @@ describe("Strict SPB Matching & Validasi Tabel SPB (SPB 37)", () => {
       ),
     });
 
-    expect(await screen.findByText("Gagal memuat detail")).toBeInTheDocument();
+    const errorView = await screen.findByTestId("http-error-view");
+    expect(errorView).toHaveAttribute("data-http-status", "409");
+    expect(screen.getByText("HTTP 409")).toBeInTheDocument();
+    expect(screen.getByText("Conflict")).toBeInTheDocument();
+    // Detail teknis internal TIDAK boleh muncul di tampilan web
     expect(
-      screen.getByText(
-        /Data tidak konsisten: Ditemukan data dari nomor SPB lain \(38\) dengan judul yang sama/i,
-      ),
-    ).toBeInTheDocument();
+      screen.queryByText(/nomor SPB lain/i),
+    ).not.toBeInTheDocument();
+    // Detail teknis dicatat di console/server
+    expect(errorSpy).toHaveBeenCalled();
+
+    errorSpy.mockRestore();
   });
 });

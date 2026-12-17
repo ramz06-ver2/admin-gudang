@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { useGetIdentity } from "@refinedev/core";
 import {
-  Alert,
   Button,
-  Result,
   Space,
   Spin,
   Tag,
@@ -25,6 +23,8 @@ import { canAccessWorkProgress } from "../../../app/providers/accessControlProvi
 import { formatRupiah } from "../../../shared/lib/format";
 import type { UserRole } from "../../../shared/types";
 import { useWorkProgress } from "../useWorkProgress";
+import { HttpErrorView } from "../../../shared/components/HttpErrorView";
+import { reportErrorToServer } from "../../../shared/lib/httpError";
 import { BubbleStage } from "../components/BubbleStage";
 import { ZoneDetailDrawer } from "../components/ZoneDetailDrawer";
 import { FinalAccountModal } from "../components/FinalAccountModal";
@@ -77,10 +77,9 @@ export const WorkProgressPage = () => {
 
   if (!hasAccess) {
     return (
-      <Result
-        status="403"
-        title="Akses Ditolak"
-        subTitle="Hanya Super User yang dapat mengakses halaman Progress Pekerjaan."
+      <HttpErrorView
+        status={403}
+        context="WorkProgressPage:AccessDenied"
       />
     );
   }
@@ -93,7 +92,8 @@ export const WorkProgressPage = () => {
       action();
       if (successFeedback) message.success(successFeedback);
     } catch (err) {
-      message.error((err as Error)?.message ?? "Gagal memperbarui progress");
+      const report = reportErrorToServer(err, "WorkProgressPage:Action");
+      message.error(`HTTP ${report.status}`);
     }
   };
 
@@ -219,16 +219,11 @@ export const WorkProgressPage = () => {
       {/* Error Banner */}
       {isError && (
         <div style={{ padding: "12px 20px 0", position: "relative", zIndex: 10 }}>
-          <Alert
-            type="error"
-            showIcon
-            message="Gagal memuat data dari tabel progress_pekerjaan"
-            description={error?.message ?? "Terjadi kesalahan saat menghubungi database."}
-            action={
-              <Button size="small" onClick={() => refetch()}>
-                Coba Lagi
-              </Button>
-            }
+          <HttpErrorView
+            error={error}
+            context="WorkProgressPage:Fetch"
+            compact
+            onRetry={() => refetch()}
           />
         </div>
       )}

@@ -9,20 +9,19 @@ require("dotenv").config({
 // ================================
 // KONFIGURASI
 // ================================
-const OUTPUT_FILE = path.join(__dirname, "tabel_surat_jalan.json");
+const OUTPUT_DIR = path.join(__dirname, "surat_jalan");
 const TABLE_NAME = "surat_jalan";
 const PAGE_SIZE = 1000;
+const GROUP_SIZE = 10; // Setiap folder berisi maksimal 10 file Surat Jalan
 
 // ================================
-// EXPORT DATA SPB
+// EXPORT DATA SURAT JALAN
 // ================================
-async function exportSPB() {
+async function exportSuratJalan() {
   try {
-    // Ambil konfigurasi Supabase
     const supabaseUrl = process.env.VITE_SUPABASE_URL;
     const supabaseKey = process.env.VITE_SUPABASE_KEY;
 
-    // Validasi konfigurasi
     if (!supabaseUrl || !supabaseKey) {
       throw new Error(
         "VITE_SUPABASE_URL atau VITE_SUPABASE_KEY tidak ditemukan di .env.local"
@@ -30,67 +29,118 @@ async function exportSPB() {
     }
 
     console.log("Konfigurasi Supabase ditemukan.");
-    console.log("URL Supabase:", supabaseUrl);
-    console.log(`Mengambil seluruh data dari tabel ${TABLE_NAME}...`);
+    console.log(`Mengambil data tabel ${TABLE_NAME}...`);
 
-    // Membuat client Supabase
     const supabase = createClient(supabaseUrl, supabaseKey);
 
     const allData = [];
     let offset = 0;
 
-    // Mengambil data secara bertahap
+    // ================================
+    // 1. AMBIL SELURUH DATA
+    // ================================
     while (true) {
       console.log(
-        `Mengambil data dari baris ${offset + 1} sampai ${offset + PAGE_SIZE}...`
+        `Mengambil baris ${offset + 1} sampai ${offset + PAGE_SIZE}...`
       );
 
       const { data, error } = await supabase
         .from(TABLE_NAME)
         .select("*")
-        .order("id", { ascending: true })
+        .order("id", { ascending: true }) // Tetap pakai ID untuk paginasi
         .range(offset, offset + PAGE_SIZE - 1);
 
-      if (error) {
-        throw new Error(
-          `Gagal mengambil data dari tabel ${TABLE_NAME}: ${error.message}`
-        );
-      }
-
-      if (!data || data.length === 0) {
-        break;
-      }
+      if (error) throw new Error(`Gagal mengambil data: ${error.message}`);
+      if (!data || data.length === 0) break;
 
       allData.push(...data);
+      console.log(`Data halaman ini: ${data.length} | Total: ${allData.length}`);
 
-      console.log(`Data pada halaman ini: ${data.length}`);
-      console.log(`Total data terkumpul: ${allData.length}`);
-
-      // Jika jumlah data kurang dari batas halaman,
-      // berarti data sudah selesai diambil.
-      if (data.length < PAGE_SIZE) {
-        break;
-      }
-
+      if (data.length < PAGE_SIZE) break;
       offset += PAGE_SIZE;
     }
 
-    // Simpan seluruh data menjadi JSON
-    fs.writeFileSync(
-      OUTPUT_FILE,
-      JSON.stringify(allData, null, 2),
-      "utf8"
+    // ================================
+    // 2. KELOMPOKKAN DATA BERDASARKAN NO_SURAT_JALAN
+    // ================================
+    console.log("\nMengelompokkan data berdasarkan No Surat Jalan...");
+    const groupedData = {};
+
+    allData.forEach((item) => {
+      const noSj =
+        item.no_surat_jalan !== null &&
+        item.no_surat_jalan !== undefined &&
+        String(item.no_surat_jalan).trim() !== ""
+          ? String(item.no_surat_jalan).trim()
+          : "Tanpa-Surat-Jalan";
+      if (!groupedData[noSj]) {
+        groupedData[noSj] = [];
+      }
+      groupedData[noSj].push(item);
+    });
+
+    // Ambil daftar No Surat Jalan yang unik, lalu urutkan secara natural (1, 2, 10...)
+    const uniqueSjList = Object.keys(groupedData);
+    uniqueSjList.sort((a, b) =>
+      a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" })
     );
 
+    // Urutkan isi barang di dalam masing-masing Surat Jalan berdasarkan id
+    for (const sj of uniqueSjList) {
+      groupedData[sj].sort((a, b) => Number(a.id || 0) - Number(b.id || 0));
+    }
+
+    // ================================
+    // 3. BUAT FOLDER & SIMPAN FILE
+    // ================================
+    fs.mkdirSync(OUTPUT_DIR, { recursive: true });
+
+    let totalFiles = 0;
+    let counter = 1; // Counter untuk membagi folder (setiap 10 file)
+
+    for (const noSj of uniqueSjList) {
+      // Bersihkan no_surat_jalan dari karakter yang tidak valid untuk nama file
+      const safeNoSj = String(noSj).replace(/[^a-zA-Z0-9-_]/g, "_");
+
+      // Tentukan Folder berdasarkan counter (misal: file ke 1-10 masuk folder "1-10")
+      const startId = Math.floor((counter - 1) / GROUP_SIZE) * GROUP_SIZE + 1;
+      const endId = startId + GROUP_SIZE - 1;
+      const folderName = `${startId}-${endId}`;
+      const folderPath = path.join(OUTPUT_DIR, folderName);
+
+      fs.mkdirSync(folderPath, { recursive: true });
+
+      // Nama file: surat_jalan-1.json
+      const fileName = `surat_jalan-${safeNoSj}.json`;
+      const filePath = path.join(folderPath, fileName);
+
+      // Simpan array dari data barang ke dalam satu file
+      fs.writeFileSync(
+        filePath,
+        JSON.stringify(groupedData[noSj], null, 2),
+        "utf8"
+      );
+
+      totalFiles++;
+      console.log(`Berhasil (${groupedData[noSj].length} data): surat_jalan/${folderName}/${fileName}`);
+
+      counter++;
+    }
+
+    // ================================
+    // INFORMASI HASIL EXPORT
+    // ================================
     console.log("\n====================================");
-    console.log("EXPORT SPB BERHASIL");
+    console.log("EXPORT SURAT JALAN BERHASIL");
     console.log("====================================");
-    console.log(`Nama tabel : ${TABLE_NAME}`);
-    console.log(`Total data : ${allData.length}`);
-    console.log(`ID pertama : ${allData.length ? allData[0].id : "Tidak ada data"}`);
-    console.log(`ID terakhir: ${allData.length ? allData[allData.length - 1].id : "Tidak ada data"}`);
-    console.log(`File hasil : ${OUTPUT_FILE}`);
+    console.log(`Nama tabel             : ${TABLE_NAME}`);
+    console.log(`Total baris DB         : ${allData.length}`);
+    console.log(`Total file Surat Jalan : ${totalFiles} file`);
+    console.log(`No Surat Jalan awal    : ${uniqueSjList.length ? uniqueSjList[0] : "-"}`);
+    console.log(`No Surat Jalan akhir   : ${uniqueSjList.length ? uniqueSjList[uniqueSjList.length - 1] : "-"}`);
+    console.log(`Folder hasil           : ${OUTPUT_DIR}`);
     console.log("====================================");
+
   } catch (error) {
     console.error("\nEXPORT GAGAL!");
     console.error("Pesan error:", error.message);
@@ -98,5 +148,5 @@ async function exportSPB() {
   }
 }
 
-// Jalankan proses export
-exportSPB();
+// Jalankan export
+exportSuratJalan();

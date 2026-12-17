@@ -40,6 +40,18 @@ export const getCardStatusColor = (status?: string | null): string => {
 };
 
 /**
+ * Warna aksen hex untuk garis indikator status pada Card Monitoring SPB.
+ */
+export const getCardStatusAccent = (status?: string | null): string => {
+  if (status === "Belum Diproses") return "#722ed1";
+  if (status === "Belum PO") return "#fa8c16";
+  if (status === "Sudah PO") return "#1677ff";
+  if (status === "Datang") return "#52c41a";
+  if (status === "Selesai") return "#13c2c2";
+  return "#8c8c8c";
+};
+
+/**
  * Warna Tag status untuk halaman Detail SPB / PO.
  */
 export const getDetailStatusColor = (status?: string | null): string => {

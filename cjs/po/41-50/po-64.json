@@ -1,0 +1,18 @@
+[
+  {
+    "id": 357,
+    "no_po": "64",
+    "tanggal_po": "2026-10-08",
+    "nama_barang_po": "Kawat Las Perak",
+    "nama_supplier": "PT ADIMAS ISOLASITAMA",
+    "id_spb": 517,
+    "material_datang_tgl": "2026-10-24",
+    "material_datang_qty": 100,
+    "material_datang_satuan": "btg",
+    "id_surat_jalan": "331",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:54.410365+00:00",
+    "judul_po": null,
+    "source_file": null
+  }
+]

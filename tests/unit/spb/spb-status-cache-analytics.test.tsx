@@ -8,9 +8,15 @@ vi.mock("@/shared/lib/supabaseClient", () => ({
   supabaseClient: fakeSupabaseClient,
 }));
 
-import tabelSpb from "../../../cjs/tabel_spb.json";
-import tabelPo from "../../../cjs/tabel_po.json";
-import tabelSuratJalan from "../../../cjs/tabel_surat_jalan.json";
+import {
+  loadCjsPo,
+  loadCjsSpb,
+  loadCjsSuratJalan,
+} from "../../utils/loadCjsData";
+
+const tabelSpb = loadCjsSpb();
+const tabelPo = loadCjsPo();
+const tabelSuratJalan = loadCjsSuratJalan();
 import {
   DEFAULT_QUERY_OPTIONS,
   createAppQueryClient,

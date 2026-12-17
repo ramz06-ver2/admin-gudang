@@ -208,4 +208,71 @@ describe("MonitoringSPBPage - Fitur Pencarian, Filter, Sorting, dan Edit Judul",
       expect(screen.getByText(/- Proyek Renovasi Villa/)).toBeInTheDocument();
     });
   });
+
+  it("menampilkan 2 card terpisah untuk nomor SPB yang sama dengan judul berbeda (SPB 95)", () => {
+    mockUseMonitoringSPB.mockReturnValue({
+      data: [
+        {
+          id: "SPB_95::Besi Siku & UNP",
+          spbNo: "95",
+          spbTitle: "Besi Siku & UNP",
+          poNo: null,
+          poTitle: null,
+          suratJalanNo: null,
+          date: "2026-11-07",
+          itemsCount: 9,
+          sortNumber: 95,
+          status: "Belum PO",
+          itemNames: ["Besi UNP", "Siku Besi"],
+        },
+        {
+          id: "SPB_95::Pipa Refrigent Single Split",
+          spbNo: "95",
+          spbTitle: "Pipa Refrigent Single Split",
+          poNo: null,
+          poTitle: null,
+          suratJalanNo: null,
+          date: "2026-12-02",
+          itemsCount: 13,
+          sortNumber: 95,
+          status: "Belum PO",
+          itemNames: ["Pipa refrigent dia. 19.1mm"],
+        },
+      ] as any,
+      isLoading: false,
+      error: null,
+      refetch: vi.fn(),
+    });
+
+    render(<MonitoringSPBPage />, { wrapper: Wrapper });
+
+    const mainGrid = document.querySelector(".ant-row") as HTMLElement;
+    expect(within(mainGrid).getAllByText("95")).toHaveLength(2);
+    expect(within(mainGrid).getByText(/- Besi Siku & UNP/)).toBeInTheDocument();
+    expect(
+      within(mainGrid).getByText(/- Pipa Refrigent Single Split/),
+    ).toBeInTheDocument();
+  });
+
+  it("menampilkan HttpErrorView (hanya status HTTP) saat gagal memuat data tanpa membocorkan detail error", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    mockUseMonitoringSPB.mockReturnValue({
+      data: [],
+      isLoading: false,
+      error: new TypeError("Failed to fetch from internal-db-host:5432"),
+      refetch: vi.fn(),
+    });
+
+    render(<MonitoringSPBPage />, { wrapper: Wrapper });
+
+    const errorView = screen.getByTestId("http-error-view");
+    expect(errorView).toHaveAttribute("data-http-status", "503");
+    expect(screen.getByText("HTTP 503")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/internal-db-host:5432/i),
+    ).not.toBeInTheDocument();
+    expect(errorSpy).toHaveBeenCalled();
+
+    errorSpy.mockRestore();
+  });
 });

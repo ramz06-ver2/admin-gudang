@@ -1,0 +1,18 @@
+[
+  {
+    "id": 340,
+    "no_po": "35",
+    "tanggal_po": "2026-09-22",
+    "nama_barang_po": "Trafo Oil Immersed 1000kVA 20kV/0, 4kV 50Hz Dyn5 Indoor AL-AL ISD",
+    "nama_supplier": "PT BAMBANG DJADJA",
+    "id_spb": 1132,
+    "material_datang_tgl": null,
+    "material_datang_qty": 0,
+    "material_datang_satuan": "unit",
+    "id_surat_jalan": null,
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:54.410365+00:00",
+    "judul_po": "",
+    "source_file": "https://drive.google.com/file/d/17Mjoc9bEvNQiDm9ww2XTiOMnLtG319CJ/view?usp=drive_link"
+  }
+]

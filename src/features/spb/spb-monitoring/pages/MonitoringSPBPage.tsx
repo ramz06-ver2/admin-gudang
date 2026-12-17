@@ -1,15 +1,19 @@
-// src/features/spb/pages/MonitoringSPBPage.tsx
+// src/features/spb/spb-monitoring/pages/MonitoringSPBPage.tsx
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
-import { Alert, Col, Empty, Row, Spin, Grid } from "antd"; // 🔧 Tambahkan Grid
+import { Col, Empty, Grid, Row, Spin } from "antd";
 import { useGetIdentity } from "@refinedev/core";
 import { canEditData } from "../../../../app/providers/accessControlProvider";
+import { HttpErrorView } from "../../../../shared/components/HttpErrorView";
 import { getVerifiedUser } from "../../../../shared/lib/authGuard";
 import type { SPBDocumentGroup, UserRole } from "../../../../shared/types";
 import { canViewRestrictedSpb } from "../accessRules";
 import { EditDocumentTitleModal } from "../components/EditDocumentTitleModal";
 import { MonitoringSPBCard } from "../components/MonitoringSPBCard";
-import { MonitoringSPBHeader } from "../components/MonitoringSPBHeader";
+import {
+  MonitoringSPBHeader,
+  type MonitoringStatusCounts,
+} from "../components/MonitoringSPBHeader";
 import { MonitoringSPBRecentList } from "../components/MonitoringSPBRecentList";
 import { MonitoringSPBToolbar } from "../components/MonitoringSPBToolbar";
 import { useEditDocumentTitle } from "../hooks/useEditDocumentTitle";
@@ -20,12 +24,12 @@ import {
   filterAndSortSpbDocuments,
   getRecentSpbDocuments,
 } from "../utils/filterAndSortSpb";
+import { buildLocalTitleKey } from "../utils/titleOverrides";
 
 export default function MonitoringSPBPage() {
   const { data, isLoading, error, refetch } = useMonitoringSPB();
   const navigate = useNavigate();
-  
-  // 🔧 PERBAIKAN: Deteksi layar mobile/desktop
+
   const screens = Grid.useBreakpoint();
   const isMobile = Boolean((screens.xs || screens.sm) && !screens.md);
 
@@ -58,6 +62,24 @@ export default function MonitoringSPBPage() {
 
   const recentItems = useMemo(() => getRecentSpbDocuments(data, 10), [data]);
 
+  const statusCounts = useMemo<MonitoringStatusCounts>(() => {
+    const counts: MonitoringStatusCounts = {
+      belumDiproses: 0,
+      belumPo: 0,
+      sudahPo: 0,
+      datang: 0,
+      selesai: 0,
+    };
+    for (const doc of data) {
+      if (doc.status === "Belum Diproses") counts.belumDiproses += 1;
+      else if (doc.status === "Belum PO") counts.belumPo += 1;
+      else if (doc.status === "Sudah PO") counts.sudahPo += 1;
+      else if (doc.status === "Datang") counts.datang += 1;
+      else if (doc.status === "Selesai") counts.selesai += 1;
+    }
+    return counts;
+  }, [data]);
+
   const filteredAndSortedData = useMemo(
     () =>
       filterAndSortSpbDocuments({
@@ -75,7 +97,10 @@ export default function MonitoringSPBPage() {
     const params = new URLSearchParams();
     if (item.spbNo) {
       params.set("spb", String(item.spbNo));
-      if (item.spbTitle) params.set("judul", String(item.spbTitle));
+      const spbKey = buildLocalTitleKey("spb", item.spbNo, item.spbTitle);
+      const resolvedTitle =
+        localTitles[spbKey] !== undefined ? localTitles[spbKey] : item.spbTitle;
+      if (resolvedTitle) params.set("judul", String(resolvedTitle));
     } else if (item.poNo && item.poNo !== "NO_PO" && item.poNo !== "-") {
       params.set("po", String(item.poNo));
     } else if (item.suratJalanNo) {
@@ -86,7 +111,7 @@ export default function MonitoringSPBPage() {
 
   if (isLoading) {
     return (
-      <div style={{ textAlign: "center", padding: 50 }}>
+      <div style={{ textAlign: "center", padding: 64 }}>
         <Spin size="large" />
       </div>
     );
@@ -94,11 +119,10 @@ export default function MonitoringSPBPage() {
 
   if (error) {
     return (
-      <Alert
-        type="error"
-        showIcon
-        message="Gagal memuat data SPB"
-        description={(error as Error)?.message ?? "Coba muat ulang halaman"}
+      <HttpErrorView
+        error={error}
+        context="MonitoringSPBPage"
+        onRetry={() => refetch?.()}
       />
     );
   }
@@ -109,11 +133,14 @@ export default function MonitoringSPBPage() {
         width: "100%",
         maxWidth: "100%",
         overflowX: "hidden",
-        paddingBottom: 32,
       }}
     >
-      <div style={{ maxWidth: 1000, margin: "0 auto" }}>
-        <MonitoringSPBHeader totalDocuments={data.length} />
+      <div className="spb-page-container">
+        <MonitoringSPBHeader
+          totalDocuments={data.length}
+          statusCounts={statusCounts}
+          canViewRestricted={canViewRestricted}
+        />
 
         <MonitoringSPBRecentList
           items={recentItems}
@@ -130,6 +157,8 @@ export default function MonitoringSPBPage() {
           sortBy={sortBy}
           onSortByChange={setSortBy}
           canViewRestricted={canViewRestricted}
+          filteredCount={filteredAndSortedData.length}
+          totalCount={data.length}
         />
 
         <Row gutter={[16, 16]}>
@@ -141,14 +170,14 @@ export default function MonitoringSPBPage() {
                 localTitles={localTitles}
                 onCardClick={handleCardClick}
                 onEditTitle={openEditModal}
-                isMobile={isMobile} // 🔧 PERBAIKAN: Kirim prop isMobile
+                isMobile={isMobile}
               />
             </Col>
           ))}
         </Row>
 
         {filteredAndSortedData.length === 0 && (
-          <div style={{ textAlign: "center", padding: 40, width: "100%" }}>
+          <div style={{ textAlign: "center", padding: 48, width: "100%" }}>
             <Empty description="Tidak ada data yang cocok dengan pencarian/filter." />
           </div>
         )}

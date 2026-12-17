@@ -1,8 +1,10 @@
-// src/features/spb/components/MonitoringSPBToolbar.tsx
-import { Input, Segmented, Select, Space } from "antd";
+// src/features/spb/spb-monitoring/components/MonitoringSPBToolbar.tsx
+import { Input, Segmented, Select, Space, Typography, theme } from "antd";
 import { SearchOutlined } from "@ant-design/icons";
 import { RESTRICTED_FILTER_LABEL } from "../accessRules";
 import type { FilterType, SearchMode, SortBy } from "../types";
+
+const { Text } = Typography;
 
 export interface MonitoringSPBToolbarProps {
   searchMode: SearchMode;
@@ -14,6 +16,8 @@ export interface MonitoringSPBToolbarProps {
   sortBy: SortBy;
   onSortByChange: (sortBy: SortBy) => void;
   canViewRestricted: boolean;
+  filteredCount?: number;
+  totalCount?: number;
 }
 
 export const MonitoringSPBToolbar = ({
@@ -26,7 +30,11 @@ export const MonitoringSPBToolbar = ({
   sortBy,
   onSortByChange,
   canViewRestricted,
+  filteredCount,
+  totalCount,
 }: MonitoringSPBToolbarProps) => {
+  const { token } = theme.useToken();
+
   const filterOptions: FilterType[] = [
     "Semua",
     ...(canViewRestricted ? [RESTRICTED_FILTER_LABEL as FilterType] : []),
@@ -38,58 +46,91 @@ export const MonitoringSPBToolbar = ({
 
   return (
     <div
+      className="spb-toolbar-shell"
       style={{
         display: "flex",
-        flexWrap: "wrap",
-        gap: 16,
+        flexDirection: "column",
+        gap: 12,
         marginBottom: 20,
-        alignItems: "center",
+        padding: "14px 16px",
+        borderRadius: 14,
+        background: token.colorBgContainer,
+        border: `1px solid ${token.colorBorderSecondary}`,
+        boxShadow: token.boxShadowTertiary,
       }}
     >
-      <Space.Compact style={{ width: "100%", maxWidth: 400 }}>
-        <Select<SearchMode>
-          value={searchMode}
-          onChange={onSearchModeChange}
-          style={{ width: 130 }}
-          aria-label="Mode Pencarian"
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: 12,
+          alignItems: "center",
+          justifyContent: "space-between",
+        }}
+      >
+        <Space.Compact style={{ flex: "1 1 280px", maxWidth: 440 }}>
+          <Select<SearchMode>
+            value={searchMode}
+            onChange={onSearchModeChange}
+            style={{ width: 130 }}
+            aria-label="Mode Pencarian"
+          >
+            <Select.Option value="no">No / Judul</Select.Option>
+            <Select.Option value="barang">Nama Barang</Select.Option>
+          </Select>
+          <Input
+            placeholder={
+              searchMode === "no"
+                ? "Cari No SPB/PO/SJ..."
+                : "Cari Nama Barang..."
+            }
+            prefix={<SearchOutlined style={{ color: token.colorTextTertiary }} />}
+            value={searchTerm}
+            onChange={(e) => onSearchTermChange(e.target.value)}
+            allowClear
+          />
+        </Space.Compact>
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 12,
+            flexWrap: "wrap",
+          }}
         >
-          <Select.Option value="no">No / Judul</Select.Option>
-          <Select.Option value="barang">Nama Barang</Select.Option>
-        </Select>
-        <Input
-          placeholder={
-            searchMode === "no"
-              ? "Cari No SPB/PO/SJ..."
-              : "Cari Nama Barang..."
-          }
-          prefix={<SearchOutlined />}
-          value={searchTerm}
-          onChange={(e) => onSearchTermChange(e.target.value)}
-          allowClear
+          {typeof filteredCount === "number" &&
+            typeof totalCount === "number" && (
+              <Text type="secondary" style={{ fontSize: 12 }}>
+                Menampilkan{" "}
+                <strong style={{ color: token.colorText }}>{filteredCount}</strong>{" "}
+                dari {totalCount}
+              </Text>
+            )}
+          <Select<SortBy>
+            value={sortBy}
+            onChange={onSortByChange}
+            style={{ width: 165 }}
+            aria-label="Urutan Data"
+            options={[
+              { value: "status", label: "Urut: Status" },
+              { value: "number", label: "Urut: Nomor" },
+              { value: "oldest", label: "Urut: Paling Lama" },
+              { value: "newest", label: "Urut: Paling Baru" },
+            ]}
+          />
+        </div>
+      </div>
+
+      <div style={{ overflowX: "auto", paddingBottom: 2 }}>
+        <Segmented<FilterType>
+          size="middle"
+          options={filterOptions}
+          value={filter}
+          onChange={onFilterChange}
+          style={{ padding: 3, fontWeight: 500 }}
         />
-      </Space.Compact>
-
-      <Segmented<FilterType>
-        size="middle"
-        options={filterOptions}
-        value={filter}
-        onChange={onFilterChange}
-        style={{ padding: 4, fontWeight: 500, overflowX: "auto" }}
-      />
-
-      <Select<SortBy>
-        value={sortBy}
-        onChange={onSortByChange}
-        style={{ width: 150 }}
-        aria-label="Urutan Data"
-        options={[
-          { value: "status", label: "Urut: Status" },
-          { value: "number", label: "Urut: Nomor" },
-          { value: "oldest", label: "Urut: Paling Lama" },
-          { value: "newest", label: "Urut: Paling Baru" },
-        ]}
-      />
+      </div>
     </div>
   );
 };
-

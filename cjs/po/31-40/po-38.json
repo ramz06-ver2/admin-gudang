@@ -1,0 +1,50 @@
+[
+  {
+    "id": 330,
+    "no_po": "38",
+    "tanggal_po": "2026-08-31",
+    "nama_barang_po": "Copper rod",
+    "nama_supplier": "PT SURYA KENCANA ELECTRIC",
+    "id_spb": 460,
+    "material_datang_tgl": "2026-10-24",
+    "material_datang_qty": 42,
+    "material_datang_satuan": "btg",
+    "id_surat_jalan": "222",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:54.410365+00:00",
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/15V4v-pl60hv0G_rRj0SBDGRX8Ypb7mn7/view?usp=drive_link"
+  },
+  {
+    "id": 331,
+    "no_po": "38",
+    "tanggal_po": "2026-08-31",
+    "nama_barang_po": "Shock copper rod",
+    "nama_supplier": "PT SURYA KENCANA ELECTRIC",
+    "id_spb": 461,
+    "material_datang_tgl": "2026-10-24",
+    "material_datang_qty": 60,
+    "material_datang_satuan": "pcs",
+    "id_surat_jalan": "223",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:54.410365+00:00",
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/15V4v-pl60hv0G_rRj0SBDGRX8Ypb7mn7/view?usp=drive_link"
+  },
+  {
+    "id": 332,
+    "no_po": "38",
+    "tanggal_po": "2026-08-31",
+    "nama_barang_po": "Clamp copper rod",
+    "nama_supplier": "PT SURYA KENCANA ELECTRIC",
+    "id_spb": 462,
+    "material_datang_tgl": "2026-10-24",
+    "material_datang_qty": 10,
+    "material_datang_satuan": "bh",
+    "id_surat_jalan": "224",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:54.410365+00:00",
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/15V4v-pl60hv0G_rRj0SBDGRX8Ypb7mn7/view?usp=drive_link"
+  }
+]

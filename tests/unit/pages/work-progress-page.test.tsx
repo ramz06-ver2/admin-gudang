@@ -77,7 +77,8 @@ describe("WorkProgressPage (Superuser Only)", () => {
       expect(acl.can).toBe(false);
 
       const { unmount } = renderWithProviders(<WorkProgressPage />);
-      expect(screen.getByText("Akses Ditolak")).toBeInTheDocument();
+      expect(screen.getByText("HTTP 403")).toBeInTheDocument();
+      expect(screen.getByText("Forbidden")).toBeInTheDocument();
       expect(screen.queryByTestId("work-progress-stage")).not.toBeInTheDocument();
       unmount();
     }
@@ -167,7 +168,8 @@ describe("WorkProgressPage (Superuser Only)", () => {
     expect(await screen.findByText("PEKERJAAN KOLAM POND")).toBeInTheDocument();
   });
 
-  it("displays an error alert when fetching progress_pekerjaan fails", async () => {
+  it("displays an HTTP status error view when fetching progress_pekerjaan fails without leaking internal error details", async () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     fakeDb.errors.progress_pekerjaan = { message: "Koneksi gagal" };
     setStoredUser({
       id: "su-1",
@@ -178,9 +180,11 @@ describe("WorkProgressPage (Superuser Only)", () => {
 
     renderWithProviders(<WorkProgressPage />);
 
-    expect(
-      await screen.findByText("Gagal memuat data dari tabel progress_pekerjaan"),
-    ).toBeInTheDocument();
-    expect(screen.getByText("Koneksi gagal")).toBeInTheDocument();
+    const errorView = await screen.findByTestId("http-error-view");
+    expect(errorView).toHaveAttribute("data-http-status", "500");
+    expect(screen.getByText("HTTP 500")).toBeInTheDocument();
+    expect(screen.queryByText("Koneksi gagal")).not.toBeInTheDocument();
+    expect(errorSpy).toHaveBeenCalled();
+    errorSpy.mockRestore();
   });
 });

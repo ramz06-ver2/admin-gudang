@@ -1,0 +1,18 @@
+[
+  {
+    "id": 120,
+    "no_po": "6",
+    "tanggal_po": "2026-07-06",
+    "nama_barang_po": "Inbow doos",
+    "nama_supplier": "PT MITRA SUKSES ABADI",
+    "id_spb": 150,
+    "material_datang_tgl": "2026-08-01",
+    "material_datang_qty": 200,
+    "material_datang_satuan": "bh",
+    "id_surat_jalan": "7",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:53.211467+00:00",
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/1H_WF8_DPB_mxwkmEoUTbu3w8T_ETkVsu/view?usp=drive_link"
+  }
+]

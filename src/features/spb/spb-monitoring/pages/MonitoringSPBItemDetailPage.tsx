@@ -1,8 +1,9 @@
-// src/features/spb/pages/MonitoringSPBItemDetailPage.tsx
+// src/features/spb/spb-monitoring/pages/MonitoringSPBItemDetailPage.tsx
 import type { ReactNode } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { Button, Card, Grid, Space, Spin, Table, Typography } from "antd";
 import { ArrowLeftOutlined } from "@ant-design/icons";
+import { HttpErrorView } from "../../../../shared/components/HttpErrorView";
 import { buildItemDetailRows } from "../components/ItemDetailRowsBuilder";
 import { useSPBItem } from "../hooks/useSPBItem";
 import type { DetailRow } from "../types";
@@ -61,14 +62,18 @@ export const MonitoringSPBItemDetailPage = () => {
         </div>
       )}
       {!isLoading && error && (
-        <div style={{ textAlign: "center", padding: 50, color: "#ff4d4f" }}>
-          Gagal memuat: {error.message}
-        </div>
+        <HttpErrorView
+          error={error}
+          context={`MonitoringSPBItemDetailPage(${type}:${id ?? "unknown"})`}
+          onBack={() => navigate(-1)}
+        />
       )}
       {!isLoading && !item && !error && (
-        <div style={{ textAlign: "center", padding: 50 }}>
-          Data tidak ditemukan.
-        </div>
+        <HttpErrorView
+          status={404}
+          context={`MonitoringSPBItemDetailPage:NotFound(${type}:${id ?? "unknown"})`}
+          onBack={() => navigate(-1)}
+        />
       )}
 
       {!isLoading && item && (

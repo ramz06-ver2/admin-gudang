@@ -1,0 +1,50 @@
+[
+  {
+    "id": 826,
+    "no_po": "93",
+    "tanggal_po": "2026-11-16",
+    "nama_barang_po": "T-Dus Cab. 3 Conduit 25mm Putih Lesso",
+    "nama_supplier": "PT. SUMBER ANUGERAH BERKAH ABADI",
+    "id_spb": 1266,
+    "material_datang_tgl": null,
+    "material_datang_qty": null,
+    "material_datang_satuan": null,
+    "id_surat_jalan": null,
+    "keterangan": null,
+    "created_at": null,
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/1MA3Ez5WWDZgPVaN2npE0JhiaaFG_jpB3/view?usp=drivesdk"
+  },
+  {
+    "id": 827,
+    "no_po": "93",
+    "tanggal_po": "2026-11-16",
+    "nama_barang_po": "Klem Omega Conduit 25mm Putih Lesso",
+    "nama_supplier": "PT. SUMBER ANUGERAH BERKAH ABADI",
+    "id_spb": 1269,
+    "material_datang_tgl": null,
+    "material_datang_qty": null,
+    "material_datang_satuan": null,
+    "id_surat_jalan": null,
+    "keterangan": null,
+    "created_at": null,
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/1MA3Ez5WWDZgPVaN2npE0JhiaaFG_jpB3/view?usp=drivesdk"
+  },
+  {
+    "id": 828,
+    "no_po": "93",
+    "tanggal_po": "2026-11-16",
+    "nama_barang_po": "Sock Conduit 25mm Warna Putih Lesso",
+    "nama_supplier": "PT. SUMBER ANUGERAH BERKAH ABADI",
+    "id_spb": 1271,
+    "material_datang_tgl": null,
+    "material_datang_qty": null,
+    "material_datang_satuan": null,
+    "id_surat_jalan": null,
+    "keterangan": null,
+    "created_at": null,
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/1MA3Ez5WWDZgPVaN2npE0JhiaaFG_jpB3/view?usp=drivesdk"
+  }
+]

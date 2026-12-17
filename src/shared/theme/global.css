@@ -247,3 +247,53 @@ body {
 .wp-final-account-btn:active {
   transform: scale(0.97);
 }
+
+/* ============================================================================
+   Monitoring SPB Visual Enhancements
+   ============================================================================ */
+.spb-page-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4px 4px 40px;
+}
+
+.spb-doc-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.2s ease,
+    border-color 0.2s ease !important;
+}
+
+.spb-doc-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16) !important;
+}
+
+html[data-theme="dark"] .spb-doc-card:hover {
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45) !important;
+}
+
+.spb-recent-card {
+  transition:
+    transform 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease !important;
+}
+
+.spb-recent-card:hover {
+  transform: translateY(-2px);
+}
+
+.spb-stat-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spb-toolbar-shell {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}

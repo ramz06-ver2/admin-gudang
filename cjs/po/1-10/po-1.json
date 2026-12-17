@@ -1,0 +1,50 @@
+[
+  {
+    "id": 116,
+    "no_po": "1",
+    "tanggal_po": "2026-07-03",
+    "nama_barang_po": "Pipa Conduit",
+    "nama_supplier": "PT PEKSI ANDARU SAKTI",
+    "id_spb": 142,
+    "material_datang_tgl": "2026-08-01",
+    "material_datang_qty": 1025,
+    "material_datang_satuan": "btg",
+    "id_surat_jalan": "55",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:53.211467+00:00",
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/1rZz8aa75u3uJewrsRzV1NlY7udiRrjGx/view?usp=drive_link"
+  },
+  {
+    "id": 117,
+    "no_po": "1",
+    "tanggal_po": "2026-07-03",
+    "nama_barang_po": "Tee Doos Conduit cab 3",
+    "nama_supplier": "PT PEKSI ANDARU SAKTI",
+    "id_spb": 143,
+    "material_datang_tgl": "2026-08-01",
+    "material_datang_qty": 500,
+    "material_datang_satuan": "bh",
+    "id_surat_jalan": "56",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:53.211467+00:00",
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/1rZz8aa75u3uJewrsRzV1NlY7udiRrjGx/view?usp=drive_link"
+  },
+  {
+    "id": 118,
+    "no_po": "1",
+    "tanggal_po": "2026-07-03",
+    "nama_barang_po": "Cross Doos Conduit cab 4",
+    "nama_supplier": "PT PEKSI ANDARU SAKTI",
+    "id_spb": 144,
+    "material_datang_tgl": "2026-08-01",
+    "material_datang_qty": 200,
+    "material_datang_satuan": "bh",
+    "id_surat_jalan": "57",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:53.211467+00:00",
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/1rZz8aa75u3uJewrsRzV1NlY7udiRrjGx/view?usp=drive_link"
+  }
+]

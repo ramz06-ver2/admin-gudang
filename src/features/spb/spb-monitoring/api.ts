@@ -2,6 +2,7 @@
 import { supabaseClient } from "../../../shared/lib/supabaseClient";
 import { TABLES } from "../../../shared/lib/constants";
 import { requirePermission } from "../../../shared/lib/authGuard";
+import { AppHttpError } from "../../../shared/lib/httpError";
 import { appQueryClient } from "../../../shared/lib/queryClient";
 import { invalidateOnMutation } from "../../../shared/lib/queryKeys";
 import type { SPBItemDetail } from "../../../shared/types";
@@ -137,10 +138,14 @@ export const updateDocumentTitle = async (
 };
 
 /**
- * Validasi ketat baris SPB agar di card/detail Monitoring SPB hanya muncul data
- * dari tabel `spb` dengan `no_spb` dan `judul_spb` yang sesuai:
- * - Jika ada data dari nomor SPB lain (meskipun judulnya sama) -> lempar Error.
- * - Jika nomor SPB sama tetapi judulnya berbeda (baik antar-baris di DB maupun terhadap judul yang diminta) -> lempar Error.
+ * Validasi baris SPB agar di card/detail Monitoring SPB hanya muncul data
+ * dari tabel `spb` dengan `no_spb` yang sesuai:
+ * - Jika ada data bukan dari tabel `spb` (mis. `surat_jalan` atau `po`) -> lempar AppHttpError(409).
+ * - Jika ada data dari nomor SPB lain (meskipun judulnya sama) -> lempar AppHttpError(409).
+ *
+ * Catatan domain (lihat AGENTS.md):
+ * Satu `no_spb` SAH memiliki lebih dari satu `judul_spb` berbeda (contoh: SPB 95).
+ * Pemisahan per judul dilakukan melalui filter `(no_spb, judul_spb)`, BUKAN dianggap error.
  */
 export const validateStrictSpbRows = (
   rows: Row[],
@@ -152,51 +157,61 @@ export const validateStrictSpbRows = (
 
   for (const row of rows) {
     if (row.sumber && row.sumber !== "spb") {
-      throw new Error(
+      throw new AppHttpError(
+        409,
         `Data tidak konsisten: Ditemukan data bukan dari tabel SPB (sumber: ${row.sumber}) pada SPB ${spbNo}.`,
+        { context: "validateStrictSpbRows", code: "SPB_INVALID_SOURCE" },
       );
     }
 
     const rowNo = cleanDocNo(row.no_spb);
     const rowTitle = cleanDocNo(row.judul_spb);
 
-    // 1. Jika data berasal dari nomor SPB lain (termasuk yang judulnya sama)
+    // Jika data berasal dari nomor SPB lain (termasuk yang judulnya sama)
     if (rowNo !== expectedNo) {
       if (expectedTitle && rowTitle === expectedTitle) {
-        throw new Error(
+        throw new AppHttpError(
+          409,
           `Data tidak konsisten: Ditemukan data dari nomor SPB lain (${row.no_spb ?? "-"}) dengan judul yang sama ("${row.judul_spb ?? judulSpb}").`,
+          { context: "validateStrictSpbRows", code: "SPB_NUMBER_MISMATCH" },
         );
       }
-      throw new Error(
+      throw new AppHttpError(
+        409,
         `Data tidak konsisten: Ditemukan data dari nomor SPB lain (${row.no_spb ?? "-"}) pada SPB ${spbNo}.`,
+        { context: "validateStrictSpbRows", code: "SPB_NUMBER_MISMATCH" },
       );
-    }
-  }
-
-  // 2. Jika nomor SPB sama tetapi memiliki lebih dari satu judul berbeda di database
-  const uniqueTitles = new Set(rows.map((r) => cleanDocNo(r.judul_spb)));
-  if (uniqueTitles.size > 1) {
-    throw new Error(
-      `Data tidak konsisten: SPB ${spbNo} memiliki lebih dari satu judul yang berbeda di database (${Array.from(uniqueTitles).join(", ")}). Mohon periksa kembali data SPB.`,
-    );
-  }
-
-  // 3. Jika nomor SPB sama tetapi judul di database berbeda dengan judul yang diminta
-  if (expectedTitle && rows.length > 0) {
-    for (const row of rows) {
-      const rowTitle = cleanDocNo(row.judul_spb);
-      if (rowTitle !== expectedTitle) {
-        throw new Error(
-          `Data tidak konsisten: Nomor SPB ${spbNo} memiliki judul "${row.judul_spb ?? "-"}" yang berbeda dengan judul yang diminta ("${judulSpb}").`,
-        );
-      }
     }
   }
 };
 
 /**
- * Mengambil daftar barang detail berdasarkan nomor SPB dengan validasi STRICT.
- * Hanya mengembalikan baris dari tabel `spb` dengan `no_spb` dan `judul_spb` yang cocok.
+ * Menyaring baris SPB berdasarkan judul yang diminta tanpa menolak nomor SPB
+ * yang sah memiliki beberapa judul berbeda di database.
+ */
+export const filterSpbRowsByTitle = (
+  rows: Row[],
+  judulSpb: string | null = null,
+): Row[] => {
+  const expectedTitle = cleanDocNo(judulSpb);
+  if (!expectedTitle) return rows;
+
+  const nonEmptyTitles = new Set(
+    rows.map((r) => cleanDocNo(r.judul_spb)).filter((t): t is string => !!t),
+  );
+  const allowNullFallback =
+    nonEmptyTitles.size === 1 && nonEmptyTitles.has(expectedTitle);
+
+  return rows.filter((r) => {
+    const rowTitle = cleanDocNo(r.judul_spb);
+    if (rowTitle === expectedTitle) return true;
+    return allowNullFallback && !rowTitle;
+  });
+};
+
+/**
+ * Mengambil daftar barang detail berdasarkan nomor SPB (dan judul SPB jika diberikan).
+ * Hanya mengembalikan baris dari tabel `spb` dengan `no_spb` (dan `judul_spb`) yang cocok.
  */
 export const fetchDetailBySpb = async (
   spbNo: string,
@@ -211,14 +226,11 @@ export const fetchDetailBySpb = async (
 
   const allSpbRows = sortById(unwrap(await spbQuery));
 
-  // 2. Validasi STRICT: pastikan nomor SPB dan judul konsisten
+  // 2. Validasi asal tabel & kecocokan nomor SPB (multi-judul pada no_spb yang sama diperbolehkan)
   validateStrictSpbRows(allSpbRows, spbNo, judulSpb);
 
   // 3. Filter berdasarkan judul yang diminta (jika ada)
-  const spbRows = allSpbRows.filter((r) => {
-    if (!judulSpb) return true;
-    return cleanDocNo(r.judul_spb) === cleanDocNo(judulSpb);
-  });
+  const spbRows = filterSpbRowsByTitle(allSpbRows, judulSpb);
 
   const filteredSpbRows = filterVisibleSpbRows(spbRows, canViewRestricted);
   if (filteredSpbRows.length === 0) return [];

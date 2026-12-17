@@ -5,8 +5,7 @@ import routerBindings, {
   UnsavedChangesNotifier,
   DocumentTitleHandler,
 } from "@refinedev/react-router-v6";
-import { BrowserRouter, Routes, Route, Outlet, Navigate } from "react-router-dom";
-import { ErrorComponent } from "@refinedev/antd";
+import { BrowserRouter, Routes, Route, Outlet, Navigate, useNavigate } from "react-router-dom";
 import { dataProvider } from "@refinedev/supabase";
 import { App as AntdApp, Spin } from "antd";
 import {
@@ -25,6 +24,7 @@ import { ThemeProvider } from "../shared/theme/ThemeContext";
 import { authProvider } from "./providers/authProvider";
 import { accessControlProvider } from "./providers/accessControlProvider";
 import { AdminLayout } from "../shared/layout/AdminLayout";
+import { HttpErrorView } from "../shared/components/HttpErrorView";
 
 const DashboardPage = lazy(() => import("../features/dashboard/pages/DashboardPage"));
 const EntryPage = lazy(() => import("../features/stock-out/pages/EntryPage"));
@@ -52,6 +52,27 @@ const PageLoader = () => (
     <Spin size="large" />
   </div>
 );
+
+const NotFoundRoute = () => {
+  const navigate = useNavigate();
+  return (
+    <div
+      style={{
+        minHeight: "100vh",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <HttpErrorView
+        status={404}
+        context="Router:NotFound"
+        onBack={() => navigate(-1)}
+        onHome={() => navigate("/dashboard", { replace: true })}
+      />
+    </div>
+  );
+};
 
 function App() {
   return (
@@ -148,7 +169,7 @@ function App() {
                     <Route path="/notifications" element={<NotificationsPage />} />
                   </Route>
 
-                  <Route path="*" element={<ErrorComponent />} />
+                  <Route path="*" element={<NotFoundRoute />} />
                 </Routes>
               </Suspense>
               <UnsavedChangesNotifier />

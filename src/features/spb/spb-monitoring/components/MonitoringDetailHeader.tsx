@@ -1,6 +1,6 @@
-// src/features/spb/components/MonitoringDetailHeader.tsx
-import { Button, Card, Col, Row, Space, Typography } from "antd";
-import { ArrowLeftOutlined } from "@ant-design/icons";
+// src/features/spb/spb-monitoring/components/MonitoringDetailHeader.tsx
+import { Button, Card, Col, Row, Space, Tag, Typography, theme } from "antd";
+import { ArrowLeftOutlined, CheckCircleFilled } from "@ant-design/icons";
 import type { UniquePoInfo } from "../types";
 import { SourceFileLink } from "./SourceFileLink";
 
@@ -22,83 +22,107 @@ export const MonitoringDetailHeader = ({
   uniquePos,
   sjNo,
   onBack,
-}: MonitoringDetailHeaderProps) => (
-  <Space align="center" style={{ marginBottom: 16 }}>
-    <Button
-      type="text"
-      size="large"
-      icon={<ArrowLeftOutlined />}
-      onClick={onBack}
-    />
-    <div>
-      <Title level={3} style={{ margin: 0 }}>
-        Detail SPB / PO
-      </Title>
-      <div style={{ marginTop: 4 }}>
-        {/* Bagian Judul SPB */}
-        {spbNo && (
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <Text strong style={{ fontSize: 18 }}>
-              SPB: {spbNo} {spbTitle ? ` - ${spbTitle}` : ""}
-            </Text>
-            <SourceFileLink
-              url={spbSourceFile}
-              label={`Buka file asli SPB ${spbNo}`}
-              fontSize={18}
-              stopPropagation={false}
-            />
-          </div>
-        )}
+}: MonitoringDetailHeaderProps) => {
+  const { token } = theme.useToken();
 
-        {/* Bagian Daftar PO (Bisa lebih dari satu) */}
-        {uniquePos.length > 0 && (
-          <div
-            style={{
-              display: "flex",
-              flexWrap: "wrap",
-              alignItems: "center",
-              gap: 6,
-              marginTop: 4,
-            }}
-          >
-            <Text strong style={{ fontSize: 18 }}>
-              PO:{" "}
-            </Text>
-            {uniquePos.map((po, idx) => (
-              <span
-                key={po.no}
-                style={{ display: "flex", alignItems: "center", gap: 4 }}
-              >
-                <Text strong style={{ fontSize: 18 }}>
-                  {po.no}
+  return (
+    <div
+      style={{
+        marginBottom: 18,
+        padding: "16px 20px",
+        borderRadius: 16,
+        background: token.colorBgContainer,
+        border: `1px solid ${token.colorBorderSecondary}`,
+        boxShadow: token.boxShadowTertiary,
+      }}
+    >
+      <Space align="start" size={12} style={{ width: "100%" }}>
+        <Button
+          type="text"
+          size="large"
+          icon={<ArrowLeftOutlined />}
+          onClick={onBack}
+          aria-label="Kembali ke Monitoring SPB"
+          style={{ marginTop: 2 }}
+        />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <Title level={3} style={{ margin: 0, lineHeight: 1.25 }}>
+            Detail SPB / PO
+          </Title>
+          <div style={{ marginTop: 8, display: "flex", flexDirection: "column", gap: 6 }}>
+            {spbNo && (
+              <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
+                <Tag color="blue" style={{ margin: 0, fontWeight: 600 }}>
+                  SPB
+                </Tag>
+                <Text strong style={{ fontSize: 17 }}>
+                  SPB: {spbNo}
+                  {spbTitle ? ` - ${spbTitle}` : ""}
                 </Text>
                 <SourceFileLink
-                  url={po.file}
-                  label={`Buka file asli PO ${po.no}`}
+                  url={spbSourceFile}
+                  label={`Buka file asli SPB ${spbNo}`}
                   fontSize={18}
                   stopPropagation={false}
                 />
-                {idx < uniquePos.length - 1 && (
-                  <Text strong style={{ fontSize: 18, marginLeft: 2 }}>
-                    ,
-                  </Text>
-                )}
-              </span>
-            ))}
-          </div>
-        )}
+              </div>
+            )}
 
-        {sjNo && (
-          <div style={{ marginTop: 4 }}>
-            <Text strong style={{ fontSize: 18 }}>
-              Surat Jalan: {sjNo}
-            </Text>
+            {uniquePos.length > 0 && (
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  alignItems: "center",
+                  gap: 6,
+                }}
+              >
+                <Tag color="geekblue" style={{ margin: 0, fontWeight: 600 }}>
+                  PO
+                </Tag>
+                <Text strong style={{ fontSize: 16 }}>
+                  PO:{" "}
+                </Text>
+                {uniquePos.map((po, idx) => (
+                  <span
+                    key={po.no}
+                    style={{ display: "inline-flex", alignItems: "center", gap: 4 }}
+                  >
+                    <Text strong style={{ fontSize: 16 }}>
+                      {po.no}
+                    </Text>
+                    <SourceFileLink
+                      url={po.file}
+                      label={`Buka file asli PO ${po.no}`}
+                      fontSize={16}
+                      stopPropagation={false}
+                    />
+                    {idx < uniquePos.length - 1 && (
+                      <Text strong style={{ fontSize: 16, marginLeft: 2 }}>
+                        ,
+                      </Text>
+                    )}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            {sjNo && (
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <Tag color="cyan" style={{ margin: 0, fontWeight: 600 }}>
+                  SJ
+                </Tag>
+                <Text strong style={{ fontSize: 17 }}>
+                  Surat Jalan: {sjNo}
+                </Text>
+              </div>
+            )}
           </div>
-        )}
-      </div>
+        </div>
+      </Space>
     </div>
-  </Space>
-);
+  );
+};
 
 const StatusSummaryCard = ({
   title,
@@ -106,25 +130,33 @@ const StatusSummaryCard = ({
 }: {
   title: string;
   active: boolean;
-}) => (
-  <Card
-    size="small"
-    style={{
-      backgroundColor: active ? "#f6ffed" : "#f5f5f5",
-      borderColor: active ? "#b7eb8f" : "#d9d9d9",
-      textAlign: "center",
-    }}
-  >
-    <span
+}) => {
+  const { token } = theme.useToken();
+
+  return (
+    <Card
+      size="small"
       style={{
-        color: active ? "#52c41a" : "#8c8c8c",
-        fontWeight: active ? "bold" : "normal",
+        borderRadius: 12,
+        backgroundColor: active ? token.colorSuccessBg : token.colorFillAlter,
+        borderColor: active ? token.colorSuccessBorder : token.colorBorderSecondary,
+        textAlign: "center",
       }}
     >
-      {title}
-    </span>
-  </Card>
-);
+      <Space size={6}>
+        {active && <CheckCircleFilled style={{ color: token.colorSuccess }} />}
+        <span
+          style={{
+            color: active ? token.colorSuccess : token.colorTextTertiary,
+            fontWeight: active ? 700 : 500,
+          }}
+        >
+          {title}
+        </span>
+      </Space>
+    </Card>
+  );
+};
 
 export const MonitoringPoStatusRow = ({
   belumDiPo,
@@ -133,7 +165,7 @@ export const MonitoringPoStatusRow = ({
   belumDiPo: boolean;
   sudahDiPo: boolean;
 }) => (
-  <Row gutter={[8, 8]} style={{ marginBottom: 16 }}>
+  <Row gutter={[12, 12]} style={{ marginBottom: 16 }}>
     <Col xs={12} md={12}>
       <StatusSummaryCard title="Belum di PO" active={belumDiPo} />
     </Col>

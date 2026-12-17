@@ -1,0 +1,50 @@
+[
+  {
+    "id": 320,
+    "no_po": "43",
+    "tanggal_po": "2026-09-10",
+    "nama_barang_po": "pressure gauge",
+    "nama_supplier": "PT SINAR MAS ANDHIKA",
+    "id_spb": 450,
+    "material_datang_tgl": "2026-10-24",
+    "material_datang_qty": 4,
+    "material_datang_satuan": "bh",
+    "id_surat_jalan": "230",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:54.410365+00:00",
+    "judul_po": null,
+    "source_file": null
+  },
+  {
+    "id": 321,
+    "no_po": "43",
+    "tanggal_po": "2026-09-10",
+    "nama_barang_po": "Gate valve",
+    "nama_supplier": "PT SINAR MAS ANDHIKA",
+    "id_spb": 451,
+    "material_datang_tgl": "2026-10-24",
+    "material_datang_qty": 3,
+    "material_datang_satuan": "bh",
+    "id_surat_jalan": "231",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:54.410365+00:00",
+    "judul_po": null,
+    "source_file": null
+  },
+  {
+    "id": 322,
+    "no_po": "43",
+    "tanggal_po": "2026-09-10",
+    "nama_barang_po": "Gate valve",
+    "nama_supplier": "PT SINAR MAS ANDHIKA",
+    "id_spb": 452,
+    "material_datang_tgl": "2026-10-24",
+    "material_datang_qty": 3,
+    "material_datang_satuan": "bh",
+    "id_surat_jalan": "232",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:54.410365+00:00",
+    "judul_po": null,
+    "source_file": null
+  }
+]

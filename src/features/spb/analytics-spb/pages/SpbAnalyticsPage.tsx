@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
-import { Alert, Button, Card, Col, Empty, Row, Space, Spin, Statistic, Typography } from "antd";
+import { Button, Card, Col, Empty, Row, Space, Spin, Statistic, Typography } from "antd";
 import { ArrowLeftOutlined, BarChartOutlined, LineChartOutlined } from "@ant-design/icons";
+import { HttpErrorView } from "../../../../shared/components/HttpErrorView";
 import { useSpbAnalytics } from "../useSpbAnalytics";
 import { SpbBarChart } from "../components/SpbbarChart";
 import { SpbTimelineChart } from "../components/SpbTimelineChart";
@@ -18,7 +19,15 @@ export default function SpbAnalyticsPage() {
   const { data, isLoading, error } = useSpbAnalytics();
 
   if (isLoading) return <div style={{ textAlign: "center", padding: 60 }}><Spin size="large" /></div>;
-  if (error) return <Alert type="error" showIcon message="Gagal memuat analitik" description={(error as Error)?.message} />;
+  if (error) {
+    return (
+      <HttpErrorView
+        error={error}
+        context="SpbAnalyticsPage"
+        onBack={() => navigate("/monitoring-spb")}
+      />
+    );
+  }
   if (!data) return null;
 
   const totalPo = data.itemsWithPoNotArrived + data.itemsArrived;

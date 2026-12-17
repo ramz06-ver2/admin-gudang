@@ -1,0 +1,18 @@
+[
+  {
+    "id": 336,
+    "no_po": "40",
+    "tanggal_po": "2026-09-09",
+    "nama_barang_po": "Kabel UTP",
+    "nama_supplier": "PT INFOTECH DIGITAL SYSTEM",
+    "id_spb": 482,
+    "material_datang_tgl": "2026-10-24",
+    "material_datang_qty": 20,
+    "material_datang_satuan": "roll",
+    "id_surat_jalan": "225",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:54.410365+00:00",
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/1M7ETZQ8Gyj1l8K7CV3PHsHliv6QvKPpJ/view?usp=drive_link"
+  }
+]

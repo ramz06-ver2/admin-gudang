@@ -1,0 +1,18 @@
+[
+  {
+    "id": 19,
+    "no_po": "7 R1",
+    "tanggal_po": "2026-07-20",
+    "nama_barang_po": "Sepatu Boot Safety",
+    "nama_supplier": "PT BERKAT MITRA ANUGERAH",
+    "id_spb": 28,
+    "material_datang_tgl": "2026-08-01",
+    "material_datang_qty": 5,
+    "material_datang_satuan": "pak",
+    "id_surat_jalan": "10",
+    "keterangan": null,
+    "created_at": "2026-10-22T00:58:52.555348+00:00",
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/1iMC8WciIqsAZoSs47NR55HBPwVbANT35/view?usp=drive_link"
+  }
+]

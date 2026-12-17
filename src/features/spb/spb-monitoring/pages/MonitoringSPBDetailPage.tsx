@@ -1,7 +1,8 @@
-// src/features/spb/pages/MonitoringSPBDetailPage.tsx
+// src/features/spb/spb-monitoring/pages/MonitoringSPBDetailPage.tsx
 import { useMemo } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import { Empty, Grid, Result, Spin } from "antd";
+import { Empty, Grid, Spin } from "antd";
+import { HttpErrorView } from "../../../../shared/components/HttpErrorView";
 import {
   MonitoringDetailHeader,
   MonitoringPoStatusRow,
@@ -28,7 +29,7 @@ export const MonitoringSPBDetailPage = () => {
     judulSpb,
   );
 
-  const spbTitle = items.length > 0 ? items[0].judul_spb : null;
+  const spbTitle = items.length > 0 ? items[0].judul_spb : judulSpb;
   const spbSourceFile = items.length > 0 ? items[0].spbSourceFile : null;
 
   const uniquePos = useMemo<UniquePoInfo[]>(() => {
@@ -52,7 +53,7 @@ export const MonitoringSPBDetailPage = () => {
   }, [items]);
 
   return (
-    <div style={{ maxWidth: 1100, margin: "0 auto", paddingBottom: 32 }}>
+    <div style={{ maxWidth: 1140, margin: "0 auto", paddingBottom: 36 }}>
       <MonitoringDetailHeader
         spbNo={spbNo}
         spbTitle={spbTitle}
@@ -63,15 +64,15 @@ export const MonitoringSPBDetailPage = () => {
       />
 
       {isLoading && (
-        <div style={{ textAlign: "center", padding: 50 }}>
+        <div style={{ textAlign: "center", padding: 56 }}>
           <Spin size="large" />
         </div>
       )}
       {!isLoading && error && (
-        <Result
-          status="error"
-          title="Gagal memuat detail"
-          subTitle={error.message}
+        <HttpErrorView
+          error={error}
+          context={`MonitoringSPBDetailPage(${spbNo ?? poNo ?? sjNo ?? "unknown"})`}
+          onBack={() => navigate("/monitoring-spb")}
         />
       )}
       {!isLoading && !error && items.length === 0 && (

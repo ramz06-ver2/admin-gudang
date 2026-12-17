@@ -3,7 +3,7 @@ import { useState, useEffect, type PropsWithChildren } from "react";
 import { ThemedLayoutV2, ThemedSiderV2 } from "@refinedev/antd";
 import { useGetIdentity, useLogout } from "@refinedev/core";
 import { useNavigate } from "react-router-dom";
-import { Badge, Button, Space, Tag, Typography, theme } from "antd";
+import { Badge, Button, Popover, Space, Tag, Typography, theme } from "antd";
 import {
   LogoutOutlined,
   LoginOutlined,
@@ -86,11 +86,100 @@ const CustomLogoWithDropdown = ({ collapsed }: { collapsed?: boolean }) => {
     return "linear-gradient(135deg, #52c41a, #389e0d)";
   };
 
-  return (
-    <div style={{ width: "100%", userSelect: "none" }}>
+  const dropdownContent = (
+    <div style={{ width: 204 }}>
       <div
-        onClick={() => setOpenMenu((prev) => !prev)}
         style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 8,
+          marginBottom: 10,
+        }}
+      >
+        <Text style={{ fontSize: 12 }} strong ellipsis>
+          {identity?.name ?? stored?.name ?? "User"}
+        </Text>
+        <Tag
+          color={roleDef.color}
+          icon={
+            isSuper ? (
+              <CrownOutlined />
+            ) : isLoggedIn ? (
+              <SafetyCertificateOutlined />
+            ) : (
+              <UserOutlined />
+            )
+          }
+          style={{ margin: 0, fontSize: 11 }}
+        >
+          {isLoggedIn ? roleDef.label : "Public"}
+        </Tag>
+      </div>
+
+      <Space direction="vertical" size={6} style={{ width: "100%" }}>
+        <ThemeToggleButton block size="small" />
+
+        {canApproveAccounts(role) && (
+          <Badge count={pendingCount} size="small" style={{ width: "100%" }}>
+            <Button
+              size="small"
+              block
+              icon={<BellOutlined />}
+              onClick={() => {
+                setOpenMenu(false);
+                navigate("/notifications");
+              }}
+            >
+              Notifikasi Persetujuan
+            </Button>
+          </Badge>
+        )}
+
+        {isLoggedIn ? (
+          <Button
+            danger
+            type="primary"
+            size="small"
+            block
+            icon={<LogoutOutlined />}
+            onClick={() => {
+              setOpenMenu(false);
+              logout();
+            }}
+          >
+            Logout
+          </Button>
+        ) : (
+          <Button
+            type="primary"
+            size="small"
+            block
+            icon={<LoginOutlined />}
+            onClick={() => {
+              setOpenMenu(false);
+              navigate("/login");
+            }}
+          >
+            Login / Buat Akun
+          </Button>
+        )}
+      </Space>
+    </div>
+  );
+
+  return (
+    <Popover
+      open={!collapsed && openMenu}
+      onOpenChange={(visible) => setOpenMenu(visible)}
+      trigger="click"
+      placement="bottomLeft"
+      content={dropdownContent}
+    >
+      <div
+        style={{
+          width: "100%",
+          userSelect: "none",
           display: "flex",
           alignItems: "center",
           justifyContent: collapsed ? "center" : "space-between",
@@ -122,7 +211,6 @@ const CustomLogoWithDropdown = ({ collapsed }: { collapsed?: boolean }) => {
               <div style={{ fontWeight: 700, fontSize: 15, color: token.colorText }}>
                 Admin Stock
               </div>
-              {/* 🔧 PERBAIKAN: Hanya render elemen Text jika roleLabel tidak null */}
               {roleLabel && (
                 <Text type="secondary" style={{ fontSize: 11 }}>
                   {roleLabel}
@@ -137,96 +225,7 @@ const CustomLogoWithDropdown = ({ collapsed }: { collapsed?: boolean }) => {
           </span>
         )}
       </div>
-
-      {openMenu && !collapsed && (
-        <div
-          style={{
-            marginTop: 8,
-            padding: "10px 12px",
-            background: token.colorFillAlter,
-            borderRadius: 10,
-            border: `1px solid ${token.colorBorderSecondary}`,
-          }}
-        >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              marginBottom: 8,
-            }}
-          >
-            <Text style={{ fontSize: 12 }} strong ellipsis>
-              {identity?.name ?? stored?.name ?? "User"}
-            </Text>
-            <Tag
-              color={roleDef.color}
-              icon={
-                isSuper ? (
-                  <CrownOutlined />
-                ) : isLoggedIn ? (
-                  <SafetyCertificateOutlined />
-                ) : (
-                  <UserOutlined />
-                )
-              }
-              style={{ margin: 0, fontSize: 11 }}
-            >
-              {isLoggedIn ? roleDef.label : "Public"}
-            </Tag>
-          </div>
-
-          <Space direction="vertical" size={6} style={{ width: "100%" }}>
-            <ThemeToggleButton block size="small" />
-
-            {canApproveAccounts(role) && (
-              <Badge count={pendingCount} size="small" style={{ width: "100%" }}>
-                <Button
-                  size="small"
-                  block
-                  icon={<BellOutlined />}
-                  onClick={() => {
-                    setOpenMenu(false);
-                    navigate("/notifications");
-                  }}
-                >
-                  Notifikasi Persetujuan
-                </Button>
-              </Badge>
-            )}
-
-            {isLoggedIn ? (
-              <Button
-                danger
-                type="primary"
-                size="small"
-                block
-                icon={<LogoutOutlined />}
-                onClick={() => {
-                  setOpenMenu(false);
-                  logout();
-                }}
-              >
-                Logout
-              </Button>
-            ) : (
-              <Button
-                type="primary"
-                size="small"
-                block
-                icon={<LoginOutlined />}
-                onClick={() => {
-                  setOpenMenu(false);
-                  navigate("/login");
-                }}
-              >
-                Login / Buat Akun
-              </Button>
-            )}
-          </Space>
-        </div>
-      )}
-    </div>
+    </Popover>
   );
 };
 

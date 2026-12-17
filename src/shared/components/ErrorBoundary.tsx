@@ -1,7 +1,6 @@
-import { Component, ErrorInfo, ReactNode } from "react";
-import { Result, Button, Typography } from "antd";
-
-const { Paragraph, Text } = Typography;
+import { Component, type ErrorInfo, type ReactNode } from "react";
+import { reportErrorToServer } from "../lib/httpError";
+import { HttpErrorView } from "./HttpErrorView";
 
 interface Props {
   children: ReactNode;
@@ -20,30 +19,32 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error("Uncaught error:", error, errorInfo);
+    reportErrorToServer(
+      Object.assign(error, {
+        technicalDetail: errorInfo.componentStack ?? undefined,
+      }),
+      "ErrorBoundary",
+      500,
+    );
   }
 
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{ padding: 40, display: "flex", justifyContent: "center" }}>
-          <Result
-            status="500"
-            title="Terjadi Kesalahan (500)"
-            subTitle="Maaf, aplikasi mengalami masalah internal."
-            extra={
-              <Button type="primary" onClick={() => window.location.reload()}>
-                Muat Ulang Halaman
-              </Button>
-            }
-          >
-            <div style={{ textAlign: "left", background: "#f5f5f5", padding: 16, borderRadius: 8 }}>
-              <Text strong>Detail Error:</Text>
-              <Paragraph type="danger" copyable style={{ marginTop: 8 }}>
-                {this.state.error?.message}
-              </Paragraph>
-            </div>
-          </Result>
+        <div
+          style={{
+            minHeight: "100vh",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: 24,
+          }}
+        >
+          <HttpErrorView
+            status={500}
+            context="ErrorBoundary"
+            onRetry={() => window.location.reload()}
+          />
         </div>
       );
     }
