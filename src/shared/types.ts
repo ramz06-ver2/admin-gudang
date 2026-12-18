@@ -186,6 +186,7 @@ export interface SPBItemDetail {
   // Tambahan baru untuk link file
   spbSourceFile?: string | null;
   poSourceFile?: string | null;
+  sjSourceFile?: string | null;
 }
 
 export interface ChatMessage {

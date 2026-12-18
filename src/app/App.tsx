@@ -145,7 +145,6 @@ function App() {
                     <Route path="/inventory" element={<InventoryPage />} />
 
                     <Route path="/monitoring-spb" element={<MonitoringSPBPage />} />
-                    <Route path="/monitoring-spb/analytics" element={<SpbAnalyticsPage />} />
                     <Route path="/monitoring-spb/detail" element={<MonitoringSPBDetailPage />} />
                     <Route path="/monitoring-spb/item/:id" element={<MonitoringSPBItemDetailPage />} />
                   </Route>
@@ -163,6 +162,7 @@ function App() {
                       </Authenticated>
                     }
                   >
+                    <Route path="/monitoring-spb/analytics" element={<SpbAnalyticsPage />} />
                     <Route path="/progress-pekerjaan" element={<WorkProgressPage />} />
                     <Route path="/products/create" element={<ProductCreatePage />} />
                     <Route path="/entry" element={<EntryPage />} />

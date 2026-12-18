@@ -61,9 +61,11 @@ const spbStatus = (
 export const mapSpbRow = (
   row: Row,
   fallbackPo: Row | null,
+  linkedSj: Row | null = null,
 ): MonitoringDetailItem => {
   const joinedPo = first(row.po);
   const poNo = cleanDocNo(joinedPo?.no_po) ?? cleanDocNo(fallbackPo?.no_po);
+  const sjNo = cleanDocNo(linkedSj?.no_surat_jalan);
   const req = numOrZero(row.qty_permintaan);
   const arr = numOrZero(row.material_datang_qty);
   const tgl: string | null = row.material_datang_tgl || null;
@@ -88,18 +90,24 @@ export const mapSpbRow = (
     satuan: row.satuan ?? null,
     no_po: poNo ?? "-",
     tanggal_po: joinedPo?.tanggal_po ?? fallbackPo?.tanggal_po ?? null,
+    no_surat_jalan: sjNo ?? null,
     tanggal_datang: tgl,
     qty_datang: arr,
     status,
     spbSourceFile: row.source_file,
     poSourceFile: joinedPo?.source_file ?? fallbackPo?.source_file,
+    sjSourceFile: linkedSj?.source_file ?? null,
   };
 };
 
-export const mapPoRow = (row: Row): MonitoringDetailItem => {
+export const mapPoRow = (
+  row: Row,
+  linkedSj: Row | null = null,
+): MonitoringDetailItem => {
   const tgl: string | null = row.material_datang_tgl || null;
   const arr = numOrZero(row.material_datang_qty);
   const status = tgl ? "Datang" : "Sudah PO";
+  const sjNo = cleanDocNo(linkedSj?.no_surat_jalan);
 
   return {
     key: `po-${row.id}`,
@@ -111,10 +119,12 @@ export const mapPoRow = (row: Row): MonitoringDetailItem => {
     satuan: row.material_datang_satuan ?? row.satuan ?? null,
     no_po: cleanDocNo(row.no_po) ?? "-",
     tanggal_po: row.tanggal_po ?? null,
+    no_surat_jalan: sjNo ?? null,
     tanggal_datang: tgl,
     qty_datang: arr,
     status,
     poSourceFile: row.source_file,
+    sjSourceFile: linkedSj?.source_file ?? null,
   };
 };
 
@@ -149,18 +159,23 @@ export const mapSjRow = (row: Row): MonitoringDetailItem => {
     status: resolveArrivalStatus(req, arr, tgl, "Belum Datang"),
     spbSourceFile: spb?.source_file,
     poSourceFile: po?.source_file,
+    sjSourceFile: row.source_file ?? null,
   };
 };
 
 /**
  * Memetakan baris tunggal dari tabel `po` menjadi `SPBItemDetail`.
  */
-export const mapSinglePoItem = (data: Row): SPBItemDetail => {
+export const mapSinglePoItem = (
+  data: Row,
+  dataSj?: Row | null,
+): SPBItemDetail => {
   const spbRel = first(data.spb); // 🔧 Ambil relasi SPB
   const tglDatang = data.material_datang_tgl || null;
   const arr = data.material_datang_qty ?? 0;
   const satuanDatang = data.material_datang_satuan || data.satuan || "-";
   const req = spbRel?.qty_permintaan ?? null;
+  const sjNo = cleanDocNo(dataSj?.no_surat_jalan);
 
   return {
     ...data,
@@ -172,6 +187,7 @@ export const mapSinglePoItem = (data: Row): SPBItemDetail => {
     satuan: data.satuan || data.material_datang_satuan || "-",
     no_po: data.no_po || "-",
     tanggal_po: data.tanggal_po || null,
+    no_surat_jalan: sjNo ?? "-",
     supplier: data.nama_supplier || data.supplier || "-",
     merk: data.merk || "-",
     spesifikasi_teknis: data.spesifikasi_teknis || data.spesifikasi || "-",
@@ -185,6 +201,7 @@ export const mapSinglePoItem = (data: Row): SPBItemDetail => {
     keterangan: data.keterangan || "-",
     status: resolveArrivalStatus(req, Number(arr), tglDatang, "Sudah PO"),
     poSourceFile: data.source_file,
+    sjSourceFile: dataSj?.source_file ?? null,
   } as SPBItemDetail;
 };
 
@@ -227,15 +244,17 @@ export const mapSingleSjItem = (data: Row): SPBItemDetail => {
     status: resolveArrivalStatus(req, Number(arr), tgl, "Belum Datang"),
     spbSourceFile: spbRel?.source_file,
     poSourceFile: poRel?.source_file,
+    sjSourceFile: data.source_file ?? null,
   } as SPBItemDetail;
 };
 
 /**
- * Memetakan baris tunggal dari tabel `spb` (+ relasi `po`) menjadi `SPBItemDetail`.
+ * Memetakan baris tunggal dari tabel `spb` (+ relasi `po` dan `surat_jalan`) menjadi `SPBItemDetail`.
  */
 export const mapSingleSpbItem = (
   data: Row,
   dataPo: Row | null | undefined,
+  dataSj?: Row | null,
 ): SPBItemDetail => {
   const req = data.qty_permintaan ?? 0;
   const arr = data.material_datang_qty ?? data.qty_datang ?? 0;
@@ -243,6 +262,7 @@ export const mapSingleSpbItem = (
   const tglSpb = data.tgl_spb || data.tanggal_pembuatan_spb || null;
   const tglPo = dataPo?.tanggal_po || null;
   const rawStatus = String(data.status || "").toLowerCase().trim();
+  const sjNo = cleanDocNo(dataSj?.no_surat_jalan);
 
   let status = "Belum PO";
   if (tglDatang) {
@@ -276,6 +296,7 @@ export const mapSingleSpbItem = (
     satuan: data.satuan || "-",
     no_po: dataPo?.no_po || "-",
     tanggal_po: tglPo,
+    no_surat_jalan: sjNo ?? "-",
     supplier:
       dataPo?.nama_supplier || dataPo?.supplier || data.supplier || "-",
     merk: data.merk || "-",
@@ -292,5 +313,6 @@ export const mapSingleSpbItem = (
     status,
     spbSourceFile: data.source_file,
     poSourceFile: dataPo?.source_file,
+    sjSourceFile: dataSj?.source_file ?? null,
   } as SPBItemDetail;
 };

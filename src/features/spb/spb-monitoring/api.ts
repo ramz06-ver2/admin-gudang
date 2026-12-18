@@ -209,9 +209,134 @@ export const filterSpbRowsByTitle = (
   });
 };
 
+const fetchLinkedSuratJalanForSpbRows = async (
+  spbRows: Row[],
+  poBySpbId: Map<string, Row>,
+): Promise<{ sjById: Map<string, Row>; sjBySpbId: Map<string, Row> }> => {
+  const sjById = new Map<string, Row>();
+  const sjBySpbId = new Map<string, Row>();
+
+  const spbIds = unique(spbRows.map((r) => r.id).filter(hasValue));
+  if (spbIds.length === 0) return { sjById, sjBySpbId };
+
+  const ingestRows = (rows: Row[]) => {
+    for (const sj of rows) {
+      if (isIgnoredSuratJalan(sj.no_surat_jalan)) continue;
+      if (hasValue(sj.id)) sjById.set(String(sj.id), sj);
+      if (hasValue(sj.id_spb)) {
+        const key = String(sj.id_spb);
+        const existing = sjBySpbId.get(key);
+        if (!existing || (!existing.source_file && sj.source_file)) {
+          sjBySpbId.set(key, sj);
+        }
+      }
+    }
+  };
+
+  try {
+    const bySpbRes = await supabaseClient
+      .from("surat_jalan")
+      .select("id, no_surat_jalan, id_spb, id_po, source_file")
+      .in("id_spb", spbIds);
+    if (bySpbRes && !bySpbRes.error && Array.isArray(bySpbRes.data)) {
+      ingestRows(bySpbRes.data as Row[]);
+    }
+  } catch {
+    // Abaikan jika mock tidak menyediakan tabel surat_jalan
+  }
+
+  const directSjIds = unique(
+    [
+      ...spbRows.map((r) => r.id_surat_jalan),
+      ...Array.from(poBySpbId.values()).map((p) => p.id_surat_jalan),
+    ]
+      .filter(hasValue)
+      .filter((id) => !sjById.has(String(id))),
+  );
+
+  if (directSjIds.length > 0) {
+    try {
+      const byIdRes = await supabaseClient
+        .from("surat_jalan")
+        .select("id, no_surat_jalan, id_spb, id_po, source_file")
+        .in("id", directSjIds);
+      if (byIdRes && !byIdRes.error && Array.isArray(byIdRes.data)) {
+        ingestRows(byIdRes.data as Row[]);
+      }
+    } catch {
+      // Abaikan fallback error non-kritis
+    }
+  }
+
+  return { sjById, sjBySpbId };
+};
+
+const fetchLinkedSuratJalanForSingleItem = async (params: {
+  idSuratJalan?: unknown;
+  idSpb?: unknown;
+  idPo?: unknown;
+}): Promise<Row | null> => {
+  const pickValid = (rows: Row[]): Row | null => {
+    const valid = rows.filter(
+      (r) => cleanDocNo(r.no_surat_jalan) && !isIgnoredSuratJalan(r.no_surat_jalan),
+    );
+    if (valid.length === 0) return null;
+    return valid.find((r) => Boolean(r.source_file)) ?? valid[0];
+  };
+
+  if (hasValue(params.idSuratJalan)) {
+    try {
+      const res = await supabaseClient
+        .from("surat_jalan")
+        .select("id, no_surat_jalan, source_file")
+        .eq("id", params.idSuratJalan)
+        .single();
+      if (res && !res.error && res.data) {
+        const picked = pickValid([res.data as Row]);
+        if (picked) return picked;
+      }
+    } catch {
+      // Lanjut ke fallback berikutnya
+    }
+  }
+
+  if (hasValue(params.idSpb)) {
+    try {
+      const res = await supabaseClient
+        .from("surat_jalan")
+        .select("id, no_surat_jalan, source_file")
+        .eq("id_spb", params.idSpb);
+      if (res && !res.error && Array.isArray(res.data)) {
+        const picked = pickValid(res.data as Row[]);
+        if (picked) return picked;
+      }
+    } catch {
+      // Lanjut ke fallback berikutnya
+    }
+  }
+
+  if (hasValue(params.idPo)) {
+    try {
+      const res = await supabaseClient
+        .from("surat_jalan")
+        .select("id, no_surat_jalan, source_file")
+        .eq("id_po", params.idPo);
+      if (res && !res.error && Array.isArray(res.data)) {
+        const picked = pickValid(res.data as Row[]);
+        if (picked) return picked;
+      }
+    } catch {
+      // Abaikan fallback error non-kritis
+    }
+  }
+
+  return null;
+};
+
 /**
  * Mengambil daftar barang detail berdasarkan nomor SPB (dan judul SPB jika diberikan).
- * Hanya mengembalikan baris dari tabel `spb` dengan `no_spb` (dan `judul_spb`) yang cocok.
+ * Hanya mengembalikan baris dari tabel `spb` dengan `no_spb` (dan `judul_spb`) yang cocok,
+ * disertai metadata PO & Surat Jalan terkait (tanpa menggandakan baris).
  */
 export const fetchDetailBySpb = async (
   spbNo: string,
@@ -239,7 +364,7 @@ export const fetchDetailBySpb = async (
 
   const poRes = await supabaseClient
     .from("po")
-    .select("id, no_po, tanggal_po, id_spb, source_file")
+    .select("id, no_po, tanggal_po, id_spb, id_surat_jalan, source_file")
     .in("id_spb", spbIds);
 
   const poBySpbId = new Map<string, Row>();
@@ -248,9 +373,22 @@ export const fetchDetailBySpb = async (
     if (cleanDocNo(p.no_po) && !poBySpbId.has(key)) poBySpbId.set(key, p);
   });
 
-  return filteredSpbRows.map((r) =>
-    mapSpbRow(r, poBySpbId.get(String(r.id)) ?? null),
+  const { sjById, sjBySpbId } = await fetchLinkedSuratJalanForSpbRows(
+    filteredSpbRows,
+    poBySpbId,
   );
+
+  return filteredSpbRows.map((r) => {
+    const fallbackPo = poBySpbId.get(String(r.id)) ?? null;
+    const linkedSj =
+      (hasValue(r.id_surat_jalan) ? sjById.get(String(r.id_surat_jalan)) : null) ??
+      sjBySpbId.get(String(r.id)) ??
+      (hasValue(fallbackPo?.id_surat_jalan)
+        ? sjById.get(String(fallbackPo?.id_surat_jalan))
+        : null) ??
+      null;
+    return mapSpbRow(r, fallbackPo, linkedSj);
+  });
 };
 
 /**
@@ -290,10 +428,53 @@ export const fetchDetailByPo = async (
     (hasValue(p.id_spb) && existingParentSpb.has(String(p.id_spb))) ||
     poIdsUsedBySpb.has(String(p.id));
 
-  const poItems = poRows.filter((p) => !isLinkedToSpb(p)).map(mapPoRow);
-  const sjItems = sortById(unwrap(sjRes))
-    .filter((sj) => !isIgnoredSuratJalan(sj.no_surat_jalan))
-    .map(mapSjRow);
+  const rawSjRows = sortById(unwrap(sjRes)).filter(
+    (sj) => !isIgnoredSuratJalan(sj.no_surat_jalan),
+  );
+  const sjById = new Map<string, Row>();
+  const sjByPoId = new Map<string, Row>();
+  rawSjRows.forEach((sj) => {
+    if (hasValue(sj.id)) sjById.set(String(sj.id), sj);
+    if (hasValue(sj.id_po) && !sjByPoId.has(String(sj.id_po))) {
+      sjByPoId.set(String(sj.id_po), sj);
+    }
+  });
+
+  const missingPoSjIds = unique(
+    poRows
+      .filter((p) => !isLinkedToSpb(p))
+      .map((p) => p.id_surat_jalan)
+      .filter(hasValue)
+      .filter((id) => !sjById.has(String(id))),
+  );
+  if (missingPoSjIds.length > 0) {
+    try {
+      const extraSjRes = await supabaseClient
+        .from("surat_jalan")
+        .select("id, no_surat_jalan, id_po, source_file")
+        .in("id", missingPoSjIds);
+      if (extraSjRes && !extraSjRes.error && Array.isArray(extraSjRes.data)) {
+        (extraSjRes.data as Row[]).forEach((sj) => {
+          if (!isIgnoredSuratJalan(sj.no_surat_jalan) && hasValue(sj.id)) {
+            sjById.set(String(sj.id), sj);
+          }
+        });
+      }
+    } catch {
+      // Abaikan fallback error non-kritis
+    }
+  }
+
+  const poItems = poRows
+    .filter((p) => !isLinkedToSpb(p))
+    .map((p) => {
+      const linkedSj =
+        (hasValue(p.id_surat_jalan) ? sjById.get(String(p.id_surat_jalan)) : null) ??
+        sjByPoId.get(String(p.id)) ??
+        null;
+      return mapPoRow(p, linkedSj);
+    });
+  const sjItems = rawSjRows.map(mapSjRow);
 
   return [...poItems, ...sjItems];
 };
@@ -333,7 +514,12 @@ export const fetchSingleItemById = async (
       .single();
     if (error) throw error;
     if (!data) return null;
-    return mapSinglePoItem(data);
+    const dataSj = await fetchLinkedSuratJalanForSingleItem({
+      idSuratJalan: data.id_surat_jalan,
+      idSpb: data.id_spb,
+      idPo: data.id,
+    });
+    return mapSinglePoItem(data, dataSj);
   }
 
   if (type === "sj") {
@@ -351,7 +537,7 @@ export const fetchSingleItemById = async (
 
   const { data, error } = await supabaseClient
     .from(TABLES.spb)
-    .select(`*, po (no_po, tanggal_po, nama_supplier, source_file)`)
+    .select(`*, po (id, no_po, tanggal_po, nama_supplier, id_surat_jalan, source_file)`)
     .eq("id", id)
     .single();
 
@@ -368,7 +554,7 @@ export const fetchSingleItemById = async (
     try {
       const fallbackRes = await supabaseClient
         .from("po")
-        .select("no_po, tanggal_po, nama_supplier, source_file")
+        .select("id, no_po, tanggal_po, nama_supplier, id_surat_jalan, source_file")
         .eq("id_spb", data.id)
         .single();
       if (fallbackRes?.data) {
@@ -379,5 +565,11 @@ export const fetchSingleItemById = async (
     }
   }
 
-  return mapSingleSpbItem(data, dataPo);
+  const dataSj = await fetchLinkedSuratJalanForSingleItem({
+    idSuratJalan: data.id_surat_jalan ?? dataPo?.id_surat_jalan,
+    idSpb: data.id,
+    idPo: dataPo?.id ?? data.id_po,
+  });
+
+  return mapSingleSpbItem(data, dataPo, dataSj);
 };

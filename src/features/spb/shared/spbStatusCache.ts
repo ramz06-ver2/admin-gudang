@@ -327,11 +327,17 @@ export const getSpbStatusCache = async (
   }
 
   const pending = inflight.get(scope);
+  if (opts.signal?.aborted) {
+    throw typeof DOMException !== "undefined"
+      ? new DOMException("Request dibatalkan", "AbortError")
+      : Object.assign(new Error("Request dibatalkan"), { name: "AbortError" });
+  }
+
   if (pending) return pending;
 
   const job = (async () => {
     try {
-      const fresh = await buildCache(canView, opts.signal);
+      const fresh = await buildCache(canView);
       memory.set(scope, fresh);
       writeStorage(fresh);
       return fresh;

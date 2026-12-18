@@ -27,6 +27,7 @@ export type MonitoringDetailItem = SPBItemDetail & {
   no_surat_jalan?: string | null;
   spbSourceFile?: string | null;
   poSourceFile?: string | null;
+  sjSourceFile?: string | null;
 };
 
 export interface DetailRow {
@@ -36,6 +37,11 @@ export interface DetailRow {
 }
 
 export interface UniquePoInfo {
+  no: string;
+  file?: string | null;
+}
+
+export interface UniqueSuratJalanInfo {
   no: string;
   file?: string | null;
 }

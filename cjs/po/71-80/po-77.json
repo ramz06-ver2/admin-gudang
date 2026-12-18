@@ -1,0 +1,34 @@
+[
+  {
+    "id": 538,
+    "no_po": "77",
+    "tanggal_po": "2026-10-20",
+    "nama_barang_po": "Dynaset M12",
+    "nama_supplier": "PT. SURYA KENCANA ELECTRIC",
+    "id_spb": 876,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 2000,
+    "material_datang_satuan": "bh",
+    "id_surat_jalan": "395",
+    "keterangan": null,
+    "created_at": null,
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/1PdzQ3NMsz1nUDrGzohQGjTAhpNLlsFHQ/view?usp=drive_link"
+  },
+  {
+    "id": 539,
+    "no_po": "77",
+    "tanggal_po": "2026-10-20",
+    "nama_barang_po": "Dynaset M12",
+    "nama_supplier": "PT. SURYA KENCANA ELECTRIC",
+    "id_spb": 892,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 1383,
+    "material_datang_satuan": "bh",
+    "id_surat_jalan": "396",
+    "keterangan": null,
+    "created_at": null,
+    "judul_po": null,
+    "source_file": "https://drive.google.com/file/d/1PdzQ3NMsz1nUDrGzohQGjTAhpNLlsFHQ/view?usp=drive_link"
+  }
+]

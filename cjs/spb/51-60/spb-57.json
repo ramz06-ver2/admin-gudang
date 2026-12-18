@@ -12,8 +12,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": "Instalasi AIR panas Wellness",
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 100,
     "material_datang_satuan": "btg",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -21,7 +21,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 346,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -37,8 +37,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 80,
     "material_datang_satuan": "btg",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -46,7 +46,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 348,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -62,8 +62,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 10,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -71,7 +71,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 349,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -87,8 +87,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 15,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -96,7 +96,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 351,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -112,8 +112,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 15,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -121,7 +121,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 353,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -137,8 +137,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 20,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -146,7 +146,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 354,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -162,8 +162,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 30,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -171,7 +171,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 356,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -187,8 +187,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 10,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -196,7 +196,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 357,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -212,8 +212,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 10,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -221,7 +221,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 359,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -237,8 +237,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 10,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -246,7 +246,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 360,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -262,8 +262,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 10,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -271,7 +271,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 362,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -287,8 +287,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 15,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -296,7 +296,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 367,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -312,8 +312,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 10,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -321,7 +321,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 366,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -337,8 +337,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 15,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -346,7 +346,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 364,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -362,8 +362,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 10,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -371,7 +371,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 363,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -387,8 +387,8 @@
     "spesifikasi_teknis": "PN 20",
     "lokasi_pemasangan": "Instalasi Air panas PresSuite",
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 100,
     "material_datang_satuan": "btg",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -396,7 +396,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 347,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -412,8 +412,8 @@
     "spesifikasi_teknis": "PN 20",
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 10,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -421,7 +421,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 350,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -437,8 +437,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 15,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -446,7 +446,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 352,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -462,8 +462,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 20,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -471,7 +471,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 355,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -487,8 +487,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 20,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.558553+00:00",
@@ -496,7 +496,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 361,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -512,8 +512,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 20,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.558553+00:00",
@@ -521,7 +521,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 358,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -537,8 +537,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 24,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.558553+00:00",
@@ -546,7 +546,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 368,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -562,8 +562,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 20,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.558553+00:00",
@@ -571,7 +571,7 @@
     "judul_spb": "Pipa PPR",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 365,
     "source_file": "https://docs.google.com/spreadsheets/d/1vqSbtG0RwsX-02T16Pkfxv1m9Fv5nz_n/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {

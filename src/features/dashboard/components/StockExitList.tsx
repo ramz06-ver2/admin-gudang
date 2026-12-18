@@ -1,5 +1,9 @@
-import { Card, Empty, Space, Tag, Typography, Skeleton, theme } from "antd";
-import { UserOutlined, SendOutlined } from "@ant-design/icons";
+import { Card, Empty, Skeleton, Space, Tag, Typography, theme } from "antd";
+import {
+  ClockCircleOutlined,
+  SendOutlined,
+  UserOutlined,
+} from "@ant-design/icons";
 import { formatNumber } from "../../../shared/lib/format";
 import type { StockExit } from "../../../shared/types";
 
@@ -13,12 +17,28 @@ interface Props {
 export const StockExitList = ({ exits, loading }: Props) => {
   const { token } = theme.useToken();
 
+  const cardTitle = (
+    <Space size={8}>
+      <SendOutlined style={{ color: token.colorError }} />
+      <span>Barang Keluar Hari Ini</span>
+      <Tag color={exits.length > 0 ? "volcano" : "default"} style={{ margin: 0, borderRadius: 6, fontWeight: 600 }}>
+        {exits.length}
+      </Tag>
+    </Space>
+  );
+
   if (loading) {
     return (
       <Card
-        title="📤 Barang Keluar Hari Ini"
+        title={cardTitle}
         variant="borderless"
-        style={{ borderRadius: 12 }}
+        style={{
+          borderRadius: 16,
+          background: token.colorBgContainer,
+          border: `1px solid ${token.colorBorderSecondary}`,
+          boxShadow: token.boxShadowTertiary,
+          height: "100%",
+        }}
       >
         <Skeleton active paragraph={{ rows: 6 }} />
       </Card>
@@ -27,13 +47,19 @@ export const StockExitList = ({ exits, loading }: Props) => {
 
   return (
     <Card
-      title="📤 Barang Keluar Hari Ini"
+      title={cardTitle}
       variant="borderless"
-      style={{ borderRadius: 12, height: "100%" }}
+      style={{
+        borderRadius: 16,
+        background: token.colorBgContainer,
+        border: `1px solid ${token.colorBorderSecondary}`,
+        boxShadow: token.boxShadowTertiary,
+        height: "100%",
+      }}
       styles={{
         body: {
-          padding: exits.length ? 12 : 24,
-          maxHeight: 600,
+          padding: exits.length ? 12 : 28,
+          maxHeight: 520,
           overflowY: "auto",
         },
       }}
@@ -44,44 +70,60 @@ export const StockExitList = ({ exits, loading }: Props) => {
           image={Empty.PRESENTED_IMAGE_SIMPLE}
         />
       ) : (
-        <Space direction="vertical" size={8} style={{ width: "100%" }}>
+        <Space direction="vertical" size={10} style={{ width: "100%" }}>
           {exits.map((exit) => (
             <Card
               key={exit.id}
               size="small"
               style={{
-                borderRadius: 8,
+                borderRadius: 12,
                 background: token.colorFillAlter,
                 border: `1px solid ${token.colorBorderSecondary}`,
               }}
-              styles={{ body: { padding: 10 } }}
+              styles={{ body: { padding: "10px 12px" } }}
             >
-              {/* Header: jam + nama pekerja */}
               <div
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
                   marginBottom: 4,
+                  gap: 8,
                 }}
               >
-                <Text strong style={{ fontSize: 14, color: "#1677ff" }}>
-                  {exit.time}
-                </Text>
-                <Tag color="blue" style={{ margin: 0, fontSize: 11 }}>
+                <Space size={5}>
+                  <ClockCircleOutlined style={{ fontSize: 12, color: token.colorPrimary }} />
+                  <Text strong className="font-mono-num" style={{ fontSize: 13, color: token.colorPrimary }}>
+                    {exit.time}
+                  </Text>
+                </Space>
+                <Tag color="blue" style={{ margin: 0, fontSize: 11, borderRadius: 6 }}>
                   <UserOutlined /> {exit.person}
                 </Tag>
               </div>
 
-              {/* Tujuan */}
               {exit.destination && (
-                <div style={{ fontSize: 12, color: token.colorTextSecondary, marginBottom: 6 }}>
-                  <SendOutlined /> {exit.destination}
+                <div
+                  style={{
+                    fontSize: 12,
+                    color: token.colorTextSecondary,
+                    marginBottom: 6,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 5,
+                  }}
+                >
+                  <SendOutlined style={{ fontSize: 11 }} />
+                  <span>{exit.destination}</span>
                 </div>
               )}
 
-              {/* Items */}
-              <div style={{ borderTop: `1px dashed ${token.colorBorder}`, paddingTop: 6 }}>
+              <div
+                style={{
+                  borderTop: `1px dashed ${token.colorBorderSecondary}`,
+                  paddingTop: 6,
+                }}
+              >
                 {exit.items.map((item, idx) => (
                   <div
                     key={idx}
@@ -104,7 +146,8 @@ export const StockExitList = ({ exits, loading }: Props) => {
                     </Text>
                     <Text
                       strong
-                      style={{ fontSize: 12, color: "#ff4d4f", flexShrink: 0 }}
+                      className="font-mono-num"
+                      style={{ fontSize: 12, color: token.colorError, flexShrink: 0 }}
                     >
                       {formatNumber(item.quantity)} {item.unit}
                     </Text>

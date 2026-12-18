@@ -1,13 +1,19 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Col, Row, Typography } from "antd";
-import { AppstoreOutlined, InboxOutlined, ArrowDownOutlined, ArrowUpOutlined } from "@ant-design/icons";
+import { Button, Col, Row, Space, Typography, theme } from "antd";
+import {
+  AppstoreOutlined,
+  ArrowDownOutlined,
+  ArrowUpOutlined,
+  DashboardOutlined,
+  FileTextOutlined,
+  InboxOutlined,
+} from "@ant-design/icons";
 import { SetupWizard } from "../../stock-out/components/SetupWizard";
 import { QuickEntryPanel } from "../components/QuickPanel";
 import { StatCard } from "../components/StatCard";
 import { StockTable } from "../components/StockTable";
 import { StockExitList } from "../components/StockExitList";
-import { LowStockTable } from "../components/LowStockTable";
 import { StockInChart } from "../components/StockInChart";
 import { useEntryFlow } from "../../stock-out/hooks/useEntryFlow";
 import { useProducts } from "../../products/useProducts";
@@ -21,6 +27,7 @@ const { Title, Text } = Typography;
 
 export default function DashboardPage() {
   const navigate = useNavigate();
+  const { token } = theme.useToken();
   const { products, isLoading: isLoadingProducts } = useProducts();
   const { stats, isLoading: isLoadingStats } = useDashboardStats();
 
@@ -28,9 +35,12 @@ export default function DashboardPage() {
   const { exits, isLoading: isLoadingExits } = useStockExits({ onlyToday: true });
   const flow = useEntryFlow();
 
-  // ✅ PERBAIKAN: Ganti Tab dengan Alt+M (Standard A11y)
+  // Pintasan keyboard Alt+M untuk membuka wizard pengeluaran barang
   useKeyboardShortcut({
-    key: "m", altKey: true, ignoreInputs: true, enabled: !flow.wizardOpen,
+    key: "m",
+    altKey: true,
+    ignoreInputs: true,
+    enabled: !flow.wizardOpen,
     handler: () => flow.openWizard(),
   });
 
@@ -44,32 +54,140 @@ export default function DashboardPage() {
   }, [flow, navigate]);
 
   return (
-    <>
-      <SetupWizard open={flow.wizardOpen} step={flow.step === "done" ? "person" : (flow.step as "person" | "workplace")} title={flow.currentWizardData?.title ?? ""} placeholder={flow.currentWizardData?.placeholder ?? ""} options={flow.currentWizardData?.options ?? []} onSelect={flow.selectWizardValue} onBack={flow.step !== "person" ? flow.backWizard : undefined} onClose={() => flow.closeWizard()} />
+    <div style={{ maxWidth: 1240, margin: "0 auto", paddingBottom: 36 }}>
+      <SetupWizard
+        open={flow.wizardOpen}
+        step={flow.step === "done" ? "person" : (flow.step as "person" | "workplace")}
+        title={flow.currentWizardData?.title ?? ""}
+        placeholder={flow.currentWizardData?.placeholder ?? ""}
+        options={flow.currentWizardData?.options ?? []}
+        onSelect={flow.selectWizardValue}
+        onBack={flow.step !== "person" ? flow.backWizard : undefined}
+        onClose={() => flow.closeWizard()}
+      />
 
-      <div style={{ marginBottom: 16 }}>
-        <Title level={3} style={{ marginBottom: 4 }}>Dashboard</Title>
-        <Text type="secondary">{formatFullDate(new Date())}</Text>
+      {/* Hero Header Banner */}
+      <div
+        style={{
+          marginBottom: 20,
+          padding: "20px 22px",
+          borderRadius: 16,
+          background: token.colorBgContainer,
+          border: `1px solid ${token.colorBorderSecondary}`,
+          boxShadow: token.boxShadowTertiary,
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 16,
+        }}
+      >
+        <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+          <div
+            style={{
+              width: 46,
+              height: 46,
+              borderRadius: 12,
+              background: "linear-gradient(135deg, #1677ff 0%, #0958d9 100%)",
+              color: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 21,
+              boxShadow: "0 6px 16px rgba(22, 119, 255, 0.28)",
+              flexShrink: 0,
+            }}
+          >
+            <DashboardOutlined />
+          </div>
+          <div>
+            <Title level={3} style={{ margin: 0, lineHeight: 1.25 }}>
+              Dashboard
+            </Title>
+            <Text type="secondary" style={{ fontSize: 13 }}>
+              Ringkasan operasional gudang · {formatFullDate(new Date())}
+            </Text>
+          </div>
+        </div>
+
+        <Space wrap size={8}>
+          <Button
+            icon={<FileTextOutlined />}
+            onClick={() => navigate("/monitoring-spb")}
+            style={{ borderRadius: 10 }}
+          >
+            Monitoring SPB
+          </Button>
+          <Button
+            icon={<AppstoreOutlined />}
+            onClick={() => navigate("/inventory")}
+            style={{ borderRadius: 10 }}
+          >
+            Inventory
+          </Button>
+        </Space>
       </div>
 
+      {/* Quick Entry Action Bar */}
       <QuickEntryPanel onTriggerStart={() => flow.openWizard()} />
 
-      <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
-        <Col xs={24} sm={12} lg={6}><StatCard title="Total Barang" value={stats.totalProducts} icon={<AppstoreOutlined />} color={COLORS.primary} suffix="item" loading={isLoadingStats} /></Col>
-        <Col xs={24} sm={12} lg={6}><StatCard title="Total Stok" value={stats.totalStock} icon={<InboxOutlined />} color={COLORS.success} loading={isLoadingStats} /></Col>
-        <Col xs={24} sm={12} lg={6}><StatCard title="Masuk Hari Ini" value={stats.todayInbound} icon={<ArrowDownOutlined />} color={COLORS.warning} loading={isLoadingStats} /></Col>
-        <Col xs={24} sm={12} lg={6}><StatCard title="Keluar Hari Ini" value={stats.todayOutbound} icon={<ArrowUpOutlined />} color={COLORS.danger} loading={isLoadingStats} /></Col>
+      {/* 4 KPI Stat Cards */}
+      <Row gutter={[16, 16]} style={{ marginBottom: 20 }}>
+        <Col xs={24} sm={12} lg={6}>
+          <StatCard
+            title="Total Barang"
+            value={stats.totalProducts}
+            icon={<AppstoreOutlined />}
+            color={COLORS.primary}
+            suffix="item"
+            loading={isLoadingStats}
+          />
+        </Col>
+        <Col xs={24} sm={12} lg={6}>
+          <StatCard
+            title="Total Stok"
+            value={stats.totalStock}
+            icon={<InboxOutlined />}
+            color={COLORS.success}
+            loading={isLoadingStats}
+          />
+        </Col>
+        <Col xs={24} sm={12} lg={6}>
+          <StatCard
+            title="Masuk Hari Ini"
+            value={stats.todayInbound}
+            icon={<ArrowDownOutlined />}
+            color={COLORS.warning}
+            loading={isLoadingStats}
+          />
+        </Col>
+        <Col xs={24} sm={12} lg={6}>
+          <StatCard
+            title="Keluar Hari Ini"
+            value={stats.todayOutbound}
+            icon={<ArrowUpOutlined />}
+            color={COLORS.danger}
+            loading={isLoadingStats}
+          />
+        </Col>
       </Row>
 
-      <Row gutter={[16, 16]} style={{ marginBottom: 16 }}>
-        <Col xs={24} lg={16}><StockTable products={materialProducts} loading={isLoadingProducts} /></Col>
-        <Col xs={24} lg={8}><StockExitList exits={exits} loading={isLoadingExits} /></Col>
+      {/* Main Operational Row: Stok Persediaan + Barang Keluar Hari Ini */}
+      <Row gutter={[16, 16]} style={{ marginBottom: 20 }}>
+        <Col xs={24} lg={15}>
+          <StockTable products={materialProducts} loading={isLoadingProducts} />
+        </Col>
+        <Col xs={24} lg={9}>
+          <StockExitList exits={exits} loading={isLoadingExits} />
+        </Col>
       </Row>
 
+      {/* Full-Width 30-Day Inbound Trend Chart (tanpa bagian Stok Menipis) */}
       <Row gutter={[16, 16]}>
-        <Col xs={24} lg={14}><StockInChart /></Col>
-        <Col xs={24} lg={10}><LowStockTable /></Col>
+        <Col xs={24}>
+          <StockInChart />
+        </Col>
       </Row>
-    </>
+    </div>
   );
 }

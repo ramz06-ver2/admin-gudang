@@ -1,4 +1,4 @@
-import { Card, Statistic, Typography } from "antd";
+import { Card, Statistic, Typography, theme } from "antd";
 import type { ReactNode } from "react";
 
 const { Text } = Typography;
@@ -22,24 +22,41 @@ export const StatCard = ({
   prefix,
   loading = false,
 }: StatCardProps) => {
+  const { token } = theme.useToken();
+
   return (
     <Card
       variant="borderless"
+      className="spb-doc-card"
       style={{
         height: "100%",
-        borderRadius: 12,
-        boxShadow: "0 1px 3px rgba(0,0,0,0.04)",
+        borderRadius: 16,
+        background: token.colorBgContainer,
+        border: `1px solid ${token.colorBorderSecondary}`,
+        boxShadow: token.boxShadowTertiary,
       }}
-      styles={{ body: { padding: 16 } }}
+      styles={{ body: { padding: "18px 18px 16px" } }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 3,
+          background: color,
+        }}
+      />
+      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
         {icon && (
           <div
             style={{
               width: 48,
               height: 48,
               borderRadius: 12,
-              background: `${color}15`,
+              background: `${color}1a`,
+              border: `1px solid ${color}33`,
               color,
               display: "flex",
               alignItems: "center",
@@ -52,7 +69,10 @@ export const StatCard = ({
           </div>
         )}
         <div style={{ flex: 1, minWidth: 0 }}>
-          <Text type="secondary" style={{ fontSize: 13 }}>
+          <Text
+            type="secondary"
+            style={{ fontSize: 12, fontWeight: 500, display: "block" }}
+          >
             {title}
           </Text>
           <Statistic
@@ -60,11 +80,12 @@ export const StatCard = ({
             prefix={prefix}
             suffix={suffix}
             valueStyle={{
-              color,
-              fontWeight: 600,
-              fontSize: 22,
-              lineHeight: 1.2,
+              color: token.colorText,
+              fontWeight: 700,
+              fontSize: 24,
+              lineHeight: 1.25,
             }}
+            className="font-mono-num"
             loading={loading}
           />
         </div>

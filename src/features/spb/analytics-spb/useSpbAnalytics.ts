@@ -40,12 +40,18 @@ export const BAR_COLORS = {
   datang: "#52c41a", // Hijau
 } as const;
 
-export const useSpbAnalytics = () => {
+export interface UseSpbAnalyticsOptions {
+  enabled?: boolean;
+}
+
+export const useSpbAnalytics = (options?: UseSpbAnalyticsOptions) => {
   const canViewRestricted = canViewRestrictedSpb();
+  const enabled = options?.enabled ?? true;
 
   return useQuery<SpbAnalyticsData>({
     queryKey: QUERY_KEYS.spbAnalytics(canViewRestricted),
     staleTime: STALE_TIMES.SPB_ANALYTICS,
+    enabled,
     queryFn: async ({ signal }): Promise<SpbAnalyticsData> => {
       // Status diambil dari cache; distribusi bar menggunakan entri SPB,
       // sedangkan timeline "Barang Datang" menggunakan seluruh kedatangan aktual (SJ + SPB langsung).

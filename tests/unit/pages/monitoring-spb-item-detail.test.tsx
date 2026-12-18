@@ -1,18 +1,34 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { App as AntdApp, ConfigProvider } from "antd";
 import type { ReactNode } from "react";
 
-// Mock Supabase
-const mockSingle = vi.fn();
-const mockEq = vi.fn(() => ({ single: mockSingle }));
-const mockSelect = vi.fn(() => ({ eq: mockEq }));
+// Mock Supabase per tabel
+const mockSpbSingle = vi.fn();
+const mockPoSingle = vi.fn();
+const mockSjSingle = vi.fn();
+const mockSjList = vi.fn();
 
 vi.mock("@/shared/lib/supabaseClient", () => ({
   supabaseClient: {
-    from: vi.fn(() => ({ select: mockSelect })),
+    from: vi.fn((table: string) => ({
+      select: vi.fn(() => ({
+        eq: vi.fn((col: string) => {
+          if (table === "surat_jalan") {
+            if (col === "id") {
+              return { single: mockSjSingle };
+            }
+            return mockSjList();
+          }
+          if (table === "po") {
+            return { single: mockPoSingle };
+          }
+          return { single: mockSpbSingle };
+        }),
+      })),
+    })),
   },
 }));
 
@@ -35,31 +51,37 @@ function Wrapper({ children, route }: { children: ReactNode; route: string }) {
   );
 }
 
-describe("MonitoringSPBItemDetailPage - Render Rincian (20 Baris)", () => {
+describe("MonitoringSPBItemDetailPage - Render Rincian (21 Baris + No Surat Jalan & File Biru)", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockSjSingle.mockResolvedValue({ data: null, error: null });
+    mockSjList.mockResolvedValue({ data: [], error: null });
   });
 
-  it("harus menampilkan 20 baris rincian dengan benar saat membuka item dari SPB (type=spb)", async () => {
-    mockSingle.mockResolvedValueOnce({
+  it("harus menampilkan 21 baris rincian termasuk No Surat Jalan & ikon file biru saat membuka item dari SPB (type=spb)", async () => {
+    mockSpbSingle.mockResolvedValueOnce({
       data: {
-        id: 198,
-        no_spb: "18 #R1",
-        tgl_spb: "2026-08-18",
-        nama_barang_spb: "Bola lampu sorot 100 Watt",
-        ukuran: "100W",
+        id: 911,
+        no_spb: "76",
+        tgl_spb: "2026-10-23",
+        nama_barang_spb: "Gate valve",
+        ukuran: "Ø100(4\")",
         qty_permintaan: 2,
         satuan: "bh",
-        merk: "Philips",
-        spesifikasi_teknis: "IP65 Outdoor",
-        lokasi_pemasangan: "Area Proyek",
-        rencana_pemasangan: "Segera",
+        merk: "Strike Fire",
+        spesifikasi_teknis: "PN16",
+        lokasi_pemasangan: "Site Plant",
+        rencana_pemasangan: "Instalasi Pemadam",
+        id_surat_jalan: 555,
+        source_file: "https://drive.google.com/file/d/spb76/view",
         po: {
-          no_po: "36",
-          tanggal_po: "2026-09-29",
+          id: 864,
+          no_po: "98",
+          tanggal_po: "2026-10-25",
           nama_supplier: "CV. Samudra Raya",
+          source_file: "https://drive.google.com/file/d/po98/view",
         },
-        material_datang_tgl: "2026-10-05",
+        material_datang_tgl: "2026-10-28",
         material_datang_qty: 2,
         material_datang_satuan: "bh",
         keterangan: "Sesuai pesanan",
@@ -67,24 +89,52 @@ describe("MonitoringSPBItemDetailPage - Render Rincian (20 Baris)", () => {
       error: null,
     });
 
+    mockSjSingle.mockResolvedValueOnce({
+      data: {
+        id: 555,
+        no_surat_jalan: 5,
+        source_file: "https://drive.google.com/file/d/sj5/view",
+      },
+      error: null,
+    });
+
     const { container } = render(<MonitoringSPBItemDetailPage />, {
       wrapper: ({ children }) => (
-        <Wrapper route="/monitoring-spb/item/198?type=spb">{children}</Wrapper>
+        <Wrapper route="/monitoring-spb/item/911?type=spb">{children}</Wrapper>
       ),
     });
 
     await waitFor(() => {
-      expect(screen.getByText("Bola lampu sorot 100 Watt")).toBeInTheDocument();
-      expect(screen.getByText("36")).toBeInTheDocument();
-      expect(screen.getByText("CV. Samudra Raya")).toBeInTheDocument();
-      expect(screen.getByText("Datang Sesuai")).toBeInTheDocument();
+      expect(screen.getAllByText("Gate valve").length).toBeGreaterThan(0);
+      expect(screen.getAllByText("98").length).toBeGreaterThan(0);
+      expect(screen.getAllByText("CV. Samudra Raya").length).toBeGreaterThan(0);
+      expect(screen.getAllByText("Datang Sesuai").length).toBeGreaterThan(0);
     });
 
-    // Pastikan tepat 20 baris rincian informasi ditampilkan
+    // Pastikan tepat 21 baris rincian informasi ditampilkan
     const bodyRows = container.querySelectorAll(".ant-table-tbody tr.ant-table-row");
-    expect(bodyRows).toHaveLength(20);
+    expect(bodyRows).toHaveLength(21);
 
-    // Pastikan semua label 20 baris tampil sesuai web produksi
+    // Pastikan No Surat Jalan tampil beserta ikon file biru di tabel & hero header
+    const sjRow = screen.getByText("No Surat Jalan").closest("tr");
+    expect(sjRow).toHaveTextContent("5");
+    expect(screen.getByTestId("item-source-file-sj")).toHaveAttribute(
+      "href",
+      "https://drive.google.com/file/d/sj5/view",
+    );
+    expect(screen.getByTestId("hero-source-file-sj")).toHaveAttribute(
+      "href",
+      "https://drive.google.com/file/d/sj5/view",
+    );
+    expect(screen.getByTestId("item-source-file-spb")).toHaveAttribute(
+      "href",
+      "https://drive.google.com/file/d/spb76/view",
+    );
+    expect(screen.getByTestId("item-source-file-po")).toHaveAttribute(
+      "href",
+      "https://drive.google.com/file/d/po98/view",
+    );
+
     const expectedLabels = [
       "No SPB",
       "Tanggal SPB",
@@ -94,6 +144,7 @@ describe("MonitoringSPBItemDetailPage - Render Rincian (20 Baris)", () => {
       "Satuan",
       "No PO",
       "Tanggal PO",
+      "No Surat Jalan",
       "Supplier",
       "Merk",
       "Spesifikasi Teknis",
@@ -107,13 +158,14 @@ describe("MonitoringSPBItemDetailPage - Render Rincian (20 Baris)", () => {
       "Keterangan",
       "Status",
     ];
+    const tableBody = container.querySelector(".ant-table-tbody") as HTMLElement;
     for (const label of expectedLabels) {
-      expect(screen.getByText(label)).toBeInTheDocument();
+      expect(within(tableBody).getByText(label)).toBeInTheDocument();
     }
   });
 
   it("harus menampilkan data dengan benar saat membuka item dari PO tanpa SPB (type=po)", async () => {
-    mockSingle.mockResolvedValueOnce({
+    mockPoSingle.mockResolvedValueOnce({
       data: {
         id: 152,
         no_po: "10 REV",
@@ -134,24 +186,25 @@ describe("MonitoringSPBItemDetailPage - Render Rincian (20 Baris)", () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByText("Stang las karbit")).toBeInTheDocument();
-      expect(screen.getByText("10 REV")).toBeInTheDocument();
+      expect(screen.getAllByText("Stang las karbit").length).toBeGreaterThan(0);
+      expect(screen.getAllByText("10 REV").length).toBeGreaterThan(0);
       const spbRow = screen.getByText("No SPB").closest("tr");
       expect(spbRow).toHaveTextContent("-");
     });
 
     const bodyRows = container.querySelectorAll(".ant-table-tbody tr.ant-table-row");
-    expect(bodyRows).toHaveLength(20);
+    expect(bodyRows).toHaveLength(21);
   });
 
   it("harus menampilkan data dengan benar saat membuka item Surat Jalan (type=sj)", async () => {
-    mockSingle.mockResolvedValueOnce({
+    mockSjSingle.mockResolvedValueOnce({
       data: {
         id: 4,
-        no_surat_jalan: "3",
+        no_surat_jalan: "4",
         nama_barang: "Lampu LED 15 Watt",
         material_datang_qty: 10,
         material_datang_tgl: "2026-10-20",
+        source_file: "https://drive.google.com/file/d/sj4/view",
         spb: null,
         po: null,
       },
@@ -165,16 +218,19 @@ describe("MonitoringSPBItemDetailPage - Render Rincian (20 Baris)", () => {
     });
 
     await waitFor(() => {
-      expect(screen.getByText("Lampu LED 15 Watt")).toBeInTheDocument();
-      expect(screen.getByText("Datang")).toBeInTheDocument();
+      expect(screen.getAllByText("Lampu LED 15 Watt").length).toBeGreaterThan(0);
+      expect(screen.getAllByText("Datang").length).toBeGreaterThan(0);
       const sjRow = screen.getByText("No Surat Jalan").closest("tr");
-      expect(sjRow).toHaveTextContent("3");
-      // Surat Jalan murni: tidak punya SPB maupun PO
+      expect(sjRow).toHaveTextContent("4");
+      expect(screen.getByTestId("item-source-file-sj")).toHaveAttribute(
+        "href",
+        "https://drive.google.com/file/d/sj4/view",
+      );
       expect(screen.getByText("No SPB").closest("tr")).toHaveTextContent("-");
       expect(screen.getByText("No PO").closest("tr")).toHaveTextContent("-");
     });
 
     const bodyRows = container.querySelectorAll(".ant-table-tbody tr.ant-table-row");
-    expect(bodyRows).toHaveLength(20);
+    expect(bodyRows).toHaveLength(21);
   });
 });

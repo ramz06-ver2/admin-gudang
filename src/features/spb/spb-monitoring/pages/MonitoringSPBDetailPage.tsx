@@ -8,7 +8,7 @@ import {
   MonitoringPoStatusRow,
 } from "../components/MonitoringDetailHeader";
 import { MonitoringDetailTable } from "../components/MonitoringDetailTable";
-import type { UniquePoInfo } from "../types";
+import type { UniquePoInfo, UniqueSuratJalanInfo } from "../types";
 import { useMonitoringSPBDetail } from "../useMonitoringSPBDetail";
 
 export const MonitoringSPBDetailPage = () => {
@@ -44,6 +44,26 @@ export const MonitoringSPBDetailPage = () => {
     return Array.from(map.entries()).map(([no, file]) => ({ no, file }));
   }, [items]);
 
+  const uniqueSjs = useMemo<UniqueSuratJalanInfo[]>(() => {
+    const map = new Map<string, string | null | undefined>();
+    items.forEach((item) => {
+      const sjNumber =
+        item.no_surat_jalan !== undefined && item.no_surat_jalan !== null
+          ? String(item.no_surat_jalan).trim()
+          : "";
+      if (sjNumber && sjNumber !== "-") {
+        if (!map.has(sjNumber) || !map.get(sjNumber)) {
+          map.set(sjNumber, item.sjSourceFile);
+        }
+      }
+    });
+    return Array.from(map.entries())
+      .sort(([a], [b]) =>
+        a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }),
+      )
+      .map(([no, file]) => ({ no, file }));
+  }, [items]);
+
   const showPoStatus = !!(spbNo || poNo);
 
   const statuses = useMemo(() => {
@@ -59,6 +79,7 @@ export const MonitoringSPBDetailPage = () => {
         spbTitle={spbTitle}
         spbSourceFile={spbSourceFile}
         uniquePos={uniquePos}
+        uniqueSjs={uniqueSjs}
         sjNo={sjNo}
         onBack={() => navigate("/monitoring-spb")}
       />

@@ -143,4 +143,67 @@ describe("MonitoringSPBDetailPage - card SPB dan PO", () => {
     expect(screen.getByText("Besi 12mm")).toBeInTheDocument();
     expect(screen.getByText("Sudah di PO")).toBeInTheDocument();
   });
+
+  it("header Detail SPB menampilkan daftar Surat Jalan di bawah PO beserta ikon file biru masing-masing SJ tanpa menduplikasi baris tabel", async () => {
+    fakeDb.tables.spb = [
+      {
+        id: 911,
+        no_spb: "76",
+        judul_spb: "Material Pemadam Kebakaran",
+        nama_barang_spb: "Gate valve",
+        qty_permintaan: 2,
+        satuan: "bh",
+        id_surat_jalan: 555,
+        source_file: "https://drive.google.com/file/d/spb76/view",
+        po: { no_po: "98", source_file: "https://drive.google.com/file/d/po98/view" },
+      },
+      {
+        id: 912,
+        no_spb: "76",
+        judul_spb: "Material Pemadam Kebakaran",
+        nama_barang_spb: "Check valve",
+        qty_permintaan: 1,
+        satuan: "bh",
+        id_surat_jalan: 500,
+        source_file: "https://drive.google.com/file/d/spb76/view",
+        po: { no_po: "97", source_file: "https://drive.google.com/file/d/po97/view" },
+      },
+    ];
+    fakeDb.tables.surat_jalan = [
+      {
+        id: 500,
+        no_surat_jalan: "4",
+        id_spb: 912,
+        nama_barang: "Check valve SJ4",
+        source_file: "https://drive.google.com/file/d/sj4/view",
+      },
+      {
+        id: 555,
+        no_surat_jalan: "5",
+        id_spb: 911,
+        nama_barang: "Gate valve SJ5",
+        source_file: "https://drive.google.com/file/d/sj5/view",
+      },
+    ];
+
+    renderAt("/monitoring-spb/detail?spb=76&judul=Material+Pemadam+Kebakaran");
+
+    expect(await screen.findByText("Daftar Barang (2)")).toBeInTheDocument();
+
+    const sjHeader = screen.getByTestId("detail-header-surat-jalan");
+    expect(sjHeader).toHaveTextContent("Surat Jalan:");
+    expect(sjHeader).toHaveTextContent("4");
+    expect(sjHeader).toHaveTextContent("5");
+    expect(screen.getByTestId("source-file-sj-4")).toHaveAttribute(
+      "href",
+      "https://drive.google.com/file/d/sj4/view",
+    );
+    expect(screen.getByTestId("source-file-sj-5")).toHaveAttribute(
+      "href",
+      "https://drive.google.com/file/d/sj5/view",
+    );
+    // Baris tabel tetap hanya 2 barang dari tabel spb (tidak terduplikasi)
+    expect(screen.queryByText("Check valve SJ4")).not.toBeInTheDocument();
+    expect(screen.queryByText("Gate valve SJ5")).not.toBeInTheDocument();
+  });
 });

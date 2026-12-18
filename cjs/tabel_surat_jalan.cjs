@@ -12,7 +12,17 @@ require("dotenv").config({
 const OUTPUT_DIR = path.join(__dirname, "surat_jalan");
 const TABLE_NAME = "surat_jalan";
 const PAGE_SIZE = 1000;
-const GROUP_SIZE = 10; // Setiap folder berisi maksimal 10 file Surat Jalan
+const GROUP_SIZE = 10; // Rentang nomor dokumen per folder (1-10, 11-20, dst.)
+
+function getFolderNameByDocNo(docNo) {
+  const match = String(docNo || "").match(/\d+/);
+  if (!match) return "lainnya";
+  const num = parseInt(match[0], 10);
+  if (!Number.isFinite(num) || num <= 0) return "lainnya";
+  const startId = Math.floor((num - 1) / GROUP_SIZE) * GROUP_SIZE + 1;
+  const endId = startId + GROUP_SIZE - 1;
+  return `${startId}-${endId}`;
+}
 
 // ================================
 // EXPORT DATA SURAT JALAN
@@ -91,21 +101,19 @@ async function exportSuratJalan() {
     }
 
     // ================================
-    // 3. BUAT FOLDER & SIMPAN FILE
+    // 3. BERSIHKAN FOLDER LAMA & SIMPAN FILE
     // ================================
+    fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
     fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
     let totalFiles = 0;
-    let counter = 1; // Counter untuk membagi folder (setiap 10 file)
 
     for (const noSj of uniqueSjList) {
       // Bersihkan no_surat_jalan dari karakter yang tidak valid untuk nama file
       const safeNoSj = String(noSj).replace(/[^a-zA-Z0-9-_]/g, "_");
 
-      // Tentukan Folder berdasarkan counter (misal: file ke 1-10 masuk folder "1-10")
-      const startId = Math.floor((counter - 1) / GROUP_SIZE) * GROUP_SIZE + 1;
-      const endId = startId + GROUP_SIZE - 1;
-      const folderName = `${startId}-${endId}`;
+      // Tentukan folder berdasarkan rentang nomor Surat Jalan sebenarnya
+      const folderName = getFolderNameByDocNo(noSj);
       const folderPath = path.join(OUTPUT_DIR, folderName);
 
       fs.mkdirSync(folderPath, { recursive: true });
@@ -123,8 +131,6 @@ async function exportSuratJalan() {
 
       totalFiles++;
       console.log(`Berhasil (${groupedData[noSj].length} data): surat_jalan/${folderName}/${fileName}`);
-
-      counter++;
     }
 
     // ================================

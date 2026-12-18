@@ -22,7 +22,7 @@
     "status": null,
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 846,
@@ -37,17 +37,17 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": "INSTALASI PEMADAM KEBAKARAN ROYAL WELLNESS",
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
-    "material_datang_satuan": "set",
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 300,
+    "material_datang_satuan": null,
     "keterangan": null,
     "created_at": "2026-10-21T09:08:07.147973+00:00",
     "id_po": 546,
     "judul_spb": "Intalasi PK Wellness (R1)",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
-    "source_file": null
+    "id_surat_jalan": 409,
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 847,
@@ -62,8 +62,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 300,
     "material_datang_satuan": "set",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:07.147973+00:00",
@@ -71,8 +71,8 @@
     "judul_spb": "Intalasi PK Wellness (R1)",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
-    "source_file": null
+    "id_surat_jalan": 411,
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 848,
@@ -87,8 +87,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 5,
     "material_datang_satuan": "mtr",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:07.147973+00:00",
@@ -96,8 +96,8 @@
     "judul_spb": "Intalasi PK Wellness (R1)",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
-    "source_file": null
+    "id_surat_jalan": 406,
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 849,
@@ -122,7 +122,7 @@
     "status": null,
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 850,
@@ -147,7 +147,7 @@
     "status": null,
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 851,
@@ -172,7 +172,7 @@
     "status": null,
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 852,
@@ -197,7 +197,7 @@
     "status": null,
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 853,
@@ -222,7 +222,7 @@
     "status": null,
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 854,
@@ -237,17 +237,17 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
-    "material_datang_satuan": "set",
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 2,
+    "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:07.147973+00:00",
     "id_po": 541,
     "judul_spb": "Intalasi PK Wellness (R1)",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
-    "source_file": null
+    "id_surat_jalan": 398,
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 855,
@@ -262,17 +262,17 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
-    "material_datang_satuan": "pcs",
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 8,
+    "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:07.147973+00:00",
     "id_po": 543,
     "judul_spb": "Intalasi PK Wellness (R1)",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
-    "source_file": null
+    "id_surat_jalan": 399,
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 856,
@@ -287,8 +287,8 @@
     "spesifikasi_teknis": "kode 155",
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 3,
     "material_datang_satuan": "pail",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:07.147973+00:00",
@@ -296,8 +296,8 @@
     "judul_spb": "Intalasi PK Wellness (R1)",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
-    "source_file": null
+    "id_surat_jalan": 401,
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 857,
@@ -312,8 +312,8 @@
     "spesifikasi_teknis": "kode KF-43",
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 4,
     "material_datang_satuan": "pail",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:07.147973+00:00",
@@ -321,8 +321,8 @@
     "judul_spb": "Intalasi PK Wellness (R1)",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
-    "source_file": null
+    "id_surat_jalan": 403,
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 858,
@@ -337,17 +337,17 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
-    "material_datang_satuan": "ltr",
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 3,
+    "material_datang_satuan": "jrgn",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:07.147973+00:00",
     "id_po": 558,
     "judul_spb": "Intalasi PK Wellness (R1)",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
-    "source_file": null
+    "id_surat_jalan": 404,
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 943,
@@ -372,7 +372,7 @@
     "status": "sudah diproses",
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 945,
@@ -397,7 +397,7 @@
     "status": "sudah diproses",
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 988,
@@ -422,7 +422,7 @@
     "status": "sudah diproses",
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 990,
@@ -447,7 +447,7 @@
     "status": "sudah diproses",
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 991,
@@ -472,7 +472,7 @@
     "status": "sudah diproses",
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 992,
@@ -497,7 +497,7 @@
     "status": "sudah diproses",
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   },
   {
     "id": 993,
@@ -522,6 +522,6 @@
     "status": "sudah diproses",
     "keterangan_barang": null,
     "id_surat_jalan": null,
-    "source_file": null
+    "source_file": "https://docs.google.com/spreadsheets/d/1HFOX3rL1BSUP5eDW--SBoactTpK7rwRF/edit?usp=drivesdk&ouid=115322880875448490070&rtpof=true&sd=true"
   }
 ]

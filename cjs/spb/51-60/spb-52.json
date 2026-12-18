@@ -162,8 +162,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 15,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -171,7 +171,7 @@
     "judul_spb": "Kolam renang wellness",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 344,
     "source_file": "https://docs.google.com/spreadsheets/d/1hBzlL4BDtyRV8pn5qNgsQgV3941fgFpc/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -187,8 +187,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 20,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -196,7 +196,7 @@
     "judul_spb": "Kolam renang wellness",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 342,
     "source_file": "https://docs.google.com/spreadsheets/d/1hBzlL4BDtyRV8pn5qNgsQgV3941fgFpc/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -212,8 +212,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 5,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -221,7 +221,7 @@
     "judul_spb": "Kolam renang wellness",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 343,
     "source_file": "https://docs.google.com/spreadsheets/d/1hBzlL4BDtyRV8pn5qNgsQgV3941fgFpc/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {
@@ -237,8 +237,8 @@
     "spesifikasi_teknis": null,
     "lokasi_pemasangan": null,
     "rencana_pemasangan": null,
-    "material_datang_tgl": null,
-    "material_datang_qty": 0,
+    "material_datang_tgl": "2026-10-30",
+    "material_datang_qty": 8,
     "material_datang_satuan": "bh",
     "keterangan": null,
     "created_at": "2026-10-21T09:08:06.154649+00:00",
@@ -246,7 +246,7 @@
     "judul_spb": "Kolam renang wellness",
     "status": "sudah diproses",
     "keterangan_barang": null,
-    "id_surat_jalan": null,
+    "id_surat_jalan": 345,
     "source_file": "https://docs.google.com/spreadsheets/d/1hBzlL4BDtyRV8pn5qNgsQgV3941fgFpc/edit?usp=drive_link&ouid=114725890684060270833&rtpof=true&sd=true"
   },
   {

@@ -210,6 +210,9 @@ export const canAccessNotifications = (role?: UserRole | string | null): boolean
 export const canAccessWorkProgress = (role?: UserRole | string | null): boolean =>
   isSuperUser(role);
 
+export const canAccessSpbAnalytics = (role?: UserRole | string | null): boolean =>
+  isSuperUser(role);
+
 /**
  * Mengedit data (CRUD barang, edit judul SPB/PO, barang masuk/keluar):
  * Super User, Supervisor, Admin, serta role login tambahan semuanya dapat mengedit.
@@ -234,6 +237,13 @@ export const accessControlProvider: AccessControlProvider = {
       return {
         can: canAccessWorkProgress(role),
         reason: "Hanya Super User yang memiliki akses ke halaman Progress Pekerjaan",
+      };
+    }
+
+    if (resource === "spb_analytics" || resource === "analytics") {
+      return {
+        can: canAccessSpbAnalytics(role),
+        reason: "Hanya Super User yang memiliki akses ke halaman Analitik SPB",
       };
     }
 
