@@ -81,8 +81,8 @@ export const fetchMonitoringRawData = async (signal?: AbortSignal) => {
     fetchAllRows(
       "spb",
       `id, no_spb, judul_spb, tgl_spb, material_datang_tgl, id_po,
-       qty_permintaan, material_datang_qty, nama_barang_spb, status,
-       source_file,
+       qty_permintaan, material_datang_qty, nama_barang_spb, ukuran, merk,
+       spesifikasi_teknis, status, source_file,
        po:po!id_po (no_po, tanggal_po)`,
       signal,
     ),
@@ -94,8 +94,9 @@ export const fetchMonitoringRawData = async (signal?: AbortSignal) => {
     ),
     fetchAllRows(
       "surat_jalan",
-      `id, no_surat_jalan, id_spb, id_po, nama_barang, jumlah, satuan,
-       tanggal_surat_jalan, material_datang_tgl, material_datang_qty, material_datang_satuan,
+      `id, no_surat_jalan, id_spb, id_po, nama_barang, ukuran, spesifikasi,
+       jumlah, satuan, tanggal_surat_jalan, material_datang_tgl,
+       material_datang_qty, material_datang_satuan,
        spb:spb!id_spb (no_spb, judul_spb, tgl_spb, qty_permintaan, material_datang_tgl),
        po:po!id_po (no_po, tanggal_po, material_datang_tgl)`,
       signal,

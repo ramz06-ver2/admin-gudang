@@ -14,7 +14,6 @@ import { QuickEntryPanel } from "../components/QuickPanel";
 import { StatCard } from "../components/StatCard";
 import { StockTable } from "../components/StockTable";
 import { StockExitList } from "../components/StockExitList";
-import { StockInChart } from "../components/StockInChart";
 import { useEntryFlow } from "../../stock-out/hooks/useEntryFlow";
 import { useProducts } from "../../products/useProducts";
 import { useStockExits } from "../../stock-out/useStockExits";
@@ -46,10 +45,15 @@ export default function DashboardPage() {
 
   useEffect(() => {
     if (flow.isReady && flow.person && flow.workplace) {
-      const personName = encodeURIComponent(flow.person.name);
-      const workplaceName = encodeURIComponent(flow.workplace.name);
+      const params = new URLSearchParams({
+        person: flow.person.name,
+        workplace: flow.workplace.name,
+      });
+      if (flow.jobType?.name) {
+        params.set("job", flow.jobType.name);
+      }
       flow.resetSession();
-      navigate(`/entry?person=${personName}&workplace=${workplaceName}`);
+      navigate(`/entry?${params.toString()}`);
     }
   }, [flow, navigate]);
 
@@ -57,7 +61,7 @@ export default function DashboardPage() {
     <div style={{ maxWidth: 1240, margin: "0 auto", paddingBottom: 36 }}>
       <SetupWizard
         open={flow.wizardOpen}
-        step={flow.step === "done" ? "person" : (flow.step as "person" | "workplace")}
+        step={flow.step === "done" ? "person" : flow.step}
         title={flow.currentWizardData?.title ?? ""}
         placeholder={flow.currentWizardData?.placeholder ?? ""}
         options={flow.currentWizardData?.options ?? []}
@@ -154,8 +158,8 @@ export default function DashboardPage() {
         </Col>
         <Col xs={24} sm={12} lg={6}>
           <StatCard
-            title="Masuk Hari Ini"
-            value={stats.todayInbound}
+            title="Masuk 30 Hari Terakhir"
+            value={stats.inbound30Days ?? stats.todayInbound}
             icon={<ArrowDownOutlined />}
             color={COLORS.warning}
             loading={isLoadingStats}
@@ -163,8 +167,8 @@ export default function DashboardPage() {
         </Col>
         <Col xs={24} sm={12} lg={6}>
           <StatCard
-            title="Keluar Hari Ini"
-            value={stats.todayOutbound}
+            title="Keluar 30 Hari Terakhir"
+            value={stats.outbound30Days ?? stats.todayOutbound}
             icon={<ArrowUpOutlined />}
             color={COLORS.danger}
             loading={isLoadingStats}
@@ -173,19 +177,18 @@ export default function DashboardPage() {
       </Row>
 
       {/* Main Operational Row: Stok Persediaan + Barang Keluar Hari Ini */}
-      <Row gutter={[16, 16]} style={{ marginBottom: 20 }}>
+      <Row gutter={[16, 16]}>
         <Col xs={24} lg={15}>
           <StockTable products={materialProducts} loading={isLoadingProducts} />
         </Col>
         <Col xs={24} lg={9}>
-          <StockExitList exits={exits} loading={isLoadingExits} />
-        </Col>
-      </Row>
-
-      {/* Full-Width 30-Day Inbound Trend Chart (tanpa bagian Stok Menipis) */}
-      <Row gutter={[16, 16]}>
-        <Col xs={24}>
-          <StockInChart />
+          <StockExitList
+            exits={exits}
+            loading={isLoadingExits}
+            title="Barang Keluar Hari Ini"
+            emptyText="Belum ada barang keluar hari ini"
+            showDate={false}
+          />
         </Col>
       </Row>
     </div>

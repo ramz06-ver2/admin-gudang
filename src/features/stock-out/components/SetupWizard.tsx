@@ -9,30 +9,36 @@ import {
   Steps,
   Tag,
   Typography,
+  theme,
 } from "antd";
 import {
-  SearchOutlined,
-  UserOutlined,
   EnvironmentOutlined,
+  SearchOutlined,
+  SettingOutlined,
+  UserOutlined,
 } from "@ant-design/icons";
-import type { Person, Workplace } from "../../../shared/types";
+import type { JobType, Person, Workplace } from "../../../shared/types";
 
 const { Title, Text } = Typography;
 
+export type SetupWizardStep = "person" | "job" | "workplace";
+export type SetupWizardOption = Person | JobType | Workplace;
+
 interface Props {
   open: boolean;
-  step: "person" | "workplace";
+  step: SetupWizardStep;
   title: string;
   placeholder: string;
-  options: readonly (Person | Workplace)[];
-  onSelect: (value: Person | Workplace) => void;
+  options: readonly SetupWizardOption[];
+  onSelect: (value: SetupWizardOption) => void;
   onBack?: () => void;
   onClose: () => void;
 }
 
-const STEP_INDEX: Record<"person" | "workplace", number> = {
+const STEP_INDEX: Record<SetupWizardStep, number> = {
   person: 0,
-  workplace: 1,
+  job: 1,
+  workplace: 2,
 };
 
 export const SetupWizard = ({
@@ -45,6 +51,7 @@ export const SetupWizard = ({
   onBack,
   onClose,
 }: Props) => {
+  const { token } = theme.useToken();
   const [keyword, setKeyword] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -73,21 +80,25 @@ export const SetupWizard = ({
       closable
       maskClosable
       keyboard
-      width={520}
+      width={560}
       styles={{ body: { padding: 0 } }}
       style={{ top: 80 }}
     >
       <Card
         variant="borderless"
-        style={{ borderRadius: 16 }}
+        style={{
+          borderRadius: 16,
+          background: token.colorBgContainer,
+        }}
         styles={{ body: { padding: 24 } }}
       >
         <Steps
           current={STEP_INDEX[step]}
           size="small"
           items={[
-            { title: "Nama Pekerja", icon: <UserOutlined /> },
-            { title: "Lokasi Pekerjaan", icon: <EnvironmentOutlined /> },
+            { title: "Pekerja", icon: <UserOutlined /> },
+            { title: "Pekerjaan", icon: <SettingOutlined /> },
+            { title: "Lokasi", icon: <EnvironmentOutlined /> },
           ]}
           style={{ marginBottom: 20 }}
         />
@@ -106,7 +117,7 @@ export const SetupWizard = ({
               data: o,
             }))}
             onSelect={(_, option) => {
-              const data = (option as { data: Person | Workplace }).data;
+              const data = (option as { data: SetupWizardOption }).data;
               onSelect(data);
             }}
             style={{ width: "100%" }}
@@ -115,7 +126,7 @@ export const SetupWizard = ({
             <Input
               ref={inputRef as never}
               size="large"
-              prefix={<SearchOutlined />}
+              prefix={<SearchOutlined style={{ color: token.colorTextTertiary }} />}
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
                   e.preventDefault();
@@ -156,7 +167,7 @@ export const SetupWizard = ({
                 Esc / Kembali
               </Tag>
               <Text type="secondary" style={{ fontSize: 12 }}>
-                kembali ke pilih nama
+                kembali ke langkah sebelumnya
               </Text>
             </>
           )}

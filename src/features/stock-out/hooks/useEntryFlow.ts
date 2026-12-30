@@ -1,8 +1,9 @@
 import { useCallback, useState } from "react";
-import { mockWorkplaces } from "../../../mocks/entry";
+import { JOB_TYPES, WORKPLACE_OPTIONS } from "../constants";
 import { usePersons } from "../usePersons";
 import type {
   EntryLine,
+  JobType,
   Person,
   Product,
   SetupStep,
@@ -14,6 +15,7 @@ export type EntryPhase = "search" | "quantity";
 export const useEntryFlow = () => {
   const [step, setStep] = useState<SetupStep>("person");
   const [person, setPerson] = useState<Person | null>(null);
+  const [jobType, setJobType] = useState<JobType | null>(null);
   const [workplace, setWorkplace] = useState<Workplace | null>(null);
   const [wizardOpen, setWizardOpen] = useState(false);
 
@@ -32,9 +34,15 @@ export const useEntryFlow = () => {
       placeholder: "Ketik atau pilih nama pekerja...",
       title: "Pilih Nama Pekerja",
     },
+    job: {
+      value: jobType,
+      options: JOB_TYPES,
+      placeholder: "Ketik atau pilih jenis pekerjaan...",
+      title: "Pilih Jenis Pekerjaan",
+    },
     workplace: {
       value: workplace,
-      options: mockWorkplaces,
+      options: WORKPLACE_OPTIONS,
       placeholder: "Ketik atau pilih lokasi pekerjaan...",
       title: "Pilih Lokasi Pekerjaan",
     },
@@ -43,7 +51,7 @@ export const useEntryFlow = () => {
   const currentWizardData =
     step === "done"
       ? { value: null, title: "", placeholder: "", options: [] }
-      : wizardData[step as "person" | "workplace"];
+      : wizardData[step as "person" | "job" | "workplace"];
 
   const openWizard = useCallback(() => {
     setStep("person");
@@ -53,9 +61,14 @@ export const useEntryFlow = () => {
   const closeWizard = useCallback(() => setWizardOpen(false), []);
 
   const selectWizardValue = useCallback(
-    (value: Person | Workplace) => {
+    (value: Person | JobType | Workplace) => {
       if (step === "person") {
         setPerson(value as Person);
+        setJobType(null);
+        setWorkplace(null);
+        setStep("job");
+      } else if (step === "job") {
+        setJobType(value as JobType);
         setWorkplace(null);
         setStep("workplace");
       } else if (step === "workplace") {
@@ -70,6 +83,7 @@ export const useEntryFlow = () => {
   const resetSession = useCallback(() => {
     setStep("person");
     setPerson(null);
+    setJobType(null);
     setWorkplace(null);
     setPhase("search");
     setActiveItem(null);
@@ -81,6 +95,9 @@ export const useEntryFlow = () => {
   const backWizard = useCallback(() => {
     if (step === "workplace") {
       setWorkplace(null);
+      setStep("job");
+    } else if (step === "job") {
+      setJobType(null);
       setStep("person");
     }
   }, [step]);
@@ -134,6 +151,7 @@ export const useEntryFlow = () => {
   return {
     step,
     person,
+    jobType,
     workplace,
     currentWizardData,
     selectWizardValue,

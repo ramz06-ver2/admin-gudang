@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { screen } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
+import dayjs from "dayjs";
 
 vi.mock("@/shared/lib/supabaseClient", async () => {
   const m = await import("../../utils/fakeSupabase");
@@ -18,11 +19,12 @@ import {
   canAccessSpbAnalytics,
 } from "@/app/providers/accessControlProvider";
 import { invalidateSpbStatusCache } from "@/features/spb/shared/spbStatusCache";
+import { computeInboundTotals } from "@/features/dashboard/useDashboardStats";
 import DashboardPage from "@/features/dashboard/pages/DashboardPage";
 import SpbAnalyticsPage from "@/features/spb/analytics-spb/pages/SpbAnalyticsPage";
 import { SpbAnalyticsButton } from "@/features/spb/analytics-spb/components/SpbAnalyticsButton";
 
-describe("DashboardPage (Tanpa Stok Menipis) & Akses Analitik Khusus Superuser", () => {
+describe("DashboardPage (KPI 30 Hari + Barang Keluar Hari Ini) & Akses Analitik Khusus Superuser", () => {
   beforeEach(() => {
     fakeDb.reset();
     localStorage.clear();
@@ -30,20 +32,72 @@ describe("DashboardPage (Tanpa Stok Menipis) & Akses Analitik Khusus Superuser",
     invalidateSpbStatusCache();
   });
 
-  it("DashboardPage menampilkan KPI, Stok Persediaan, Barang Keluar, & Tren Barang Masuk tanpa bagian Stok Menipis", async () => {
+  it("computeInboundTotals menghitung dari barang_masuk dan fallback ke surat_jalan jika barang_masuk kosong", () => {
+    const start30 = "2026-11-25";
+    const today = "2026-12-24";
+
+    // 1. Jika barang_masuk kosong (mis. RLS anon), fallback ke surat_jalan (SJ 5 tgl 3 Des = 6349)
+    const fallbackResult = computeInboundTotals(
+      [],
+      [
+        { material_datang_tgl: "2026-10-30", material_datang_qty: 11557 },
+        { material_datang_tgl: "2026-12-03", material_datang_qty: 6349 },
+      ],
+      start30,
+      today,
+    );
+    expect(fallbackResult.inbound30Days).toBe(6349);
+    expect(fallbackResult.todayInbound).toBe(0);
+
+    // 2. Jika barang_masuk tersedia, gunakan barang_masuk tanpa double count dengan surat_jalan
+    const primaryResult = computeInboundTotals(
+      [
+        { tanggal_pengiriman: "2026-12-03", jumlah_barang_masuk: 6349 },
+        { tanggal_pengiriman: "2026-12-24", jumlah_barang_masuk: 10 },
+      ],
+      [{ material_datang_tgl: "2026-12-03", material_datang_qty: 6349 }],
+      start30,
+      today,
+    );
+    expect(primaryResult.inbound30Days).toBe(6359);
+    expect(primaryResult.todayInbound).toBe(10);
+  });
+
+  it("DashboardPage menampilkan KPI 30 hari terakhir, fallback inbound dari surat_jalan, dan panel besar Barang Keluar Hari Ini", async () => {
+    const recentDate = dayjs().subtract(5, "day").format("YYYY-MM-DD");
+
     fakeDb.tables.barang = [
       {
         id: 1,
-        kode_barang: "BRG-01",
-        nama_barang: "Pipa Tembaga",
-        ukuran: "1/2 inch",
-        stok: 2,
-        stok_minimum: 10,
-        satuan: "roll",
-        kategori: { nama_kategori: "Material" },
+        kode: "PIPA-BS-006",
+        nama: "Pipa BS SCH 40",
+        ukuran: '6"',
+        spesifikasi: "Spindo",
+        stok: 25,
+        satuan: "btg",
+        kategori: "Material",
+      },
+      {
+        id: 2,
+        kode: "CONDUIT-001",
+        nama: "Pipa Conduit",
+        ukuran: "20mm",
+        spesifikasi: "Andaru",
+        stok: 500,
+        satuan: "btg",
+        kategori: "Material",
       },
     ];
     fakeDb.tables.barang_masuk = [];
+    fakeDb.tables.surat_jalan = [
+      {
+        id: 500,
+        no_surat_jalan: "5",
+        material_datang_tgl: recentDate,
+        material_datang_qty: 6349,
+        jumlah: 6349,
+      },
+    ];
     fakeDb.tables.barang_keluar = [];
 
     renderWithProviders(<DashboardPage />);
@@ -51,16 +105,31 @@ describe("DashboardPage (Tanpa Stok Menipis) & Akses Analitik Khusus Superuser",
     expect(screen.getByText("Dashboard")).toBeInTheDocument();
     expect(screen.getByText("Total Barang")).toBeInTheDocument();
     expect(screen.getByText("Total Stok")).toBeInTheDocument();
-    expect(screen.getByText("Masuk Hari Ini")).toBeInTheDocument();
-    expect(screen.getByText("Keluar Hari Ini")).toBeInTheDocument();
+    expect(screen.getByText("Masuk 30 Hari Terakhir")).toBeInTheDocument();
+    expect(screen.getByText("Keluar 30 Hari Terakhir")).toBeInTheDocument();
     expect(screen.getByText("Stok Persediaan Barang")).toBeInTheDocument();
     expect(screen.getByText("Barang Keluar Hari Ini")).toBeInTheDocument();
-    expect(
-      screen.getByText("Tren Barang Masuk (30 Hari Terakhir)"),
-    ).toBeInTheDocument();
 
-    // Bagian Stok Menipis sudah dihapus dari Dashboard
+    // Nilai Masuk 30 Hari Terakhir terhitung dari fallback surat_jalan (6,349)
+    await waitFor(() => {
+      expect(screen.getByText(/6[,.]349/)).toBeInTheDocument();
+    });
+
+    // Bagian Tren Barang Masuk dan Stok Menipis sudah dihapus dari Dashboard
+    expect(screen.queryByText(/Tren Barang Masuk/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/Stok Menipis/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Barang Keluar 30 Hari Terakhir"),
+    ).not.toBeInTheDocument();
+
+    // Smart search di StockTable Dashboard (nama + ukuran)
+    const stockSearchInput = screen.getByLabelText("Cari Stok Persediaan Barang");
+    fireEvent.change(stockSearchInput, { target: { value: "pipa bs 6..." } });
+
+    await waitFor(() => {
+      expect(screen.getAllByText("Pipa BS SCH 40").length).toBeGreaterThan(0);
+      expect(screen.queryByText("Pipa Conduit")).not.toBeInTheDocument();
+    });
   });
 
   it("Analitik SPB (halaman & tombol floating) HANYA dapat diakses oleh Superuser", async () => {

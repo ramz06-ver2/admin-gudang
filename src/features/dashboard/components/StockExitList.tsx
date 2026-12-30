@@ -4,7 +4,7 @@ import {
   SendOutlined,
   UserOutlined,
 } from "@ant-design/icons";
-import { formatNumber } from "../../../shared/lib/format";
+import { formatDate, formatNumber } from "../../../shared/lib/format";
 import type { StockExit } from "../../../shared/types";
 
 const { Text } = Typography;
@@ -12,16 +12,28 @@ const { Text } = Typography;
 interface Props {
   exits: StockExit[];
   loading?: boolean;
+  title?: string;
+  emptyText?: string;
+  showDate?: boolean;
 }
 
-export const StockExitList = ({ exits, loading }: Props) => {
+export const StockExitList = ({
+  exits,
+  loading,
+  title = "Barang Keluar Hari Ini",
+  emptyText = "Belum ada barang keluar hari ini",
+  showDate = false,
+}: Props) => {
   const { token } = theme.useToken();
 
   const cardTitle = (
     <Space size={8}>
       <SendOutlined style={{ color: token.colorError }} />
-      <span>Barang Keluar Hari Ini</span>
-      <Tag color={exits.length > 0 ? "volcano" : "default"} style={{ margin: 0, borderRadius: 6, fontWeight: 600 }}>
+      <span>{title}</span>
+      <Tag
+        color={exits.length > 0 ? "volcano" : "default"}
+        style={{ margin: 0, borderRadius: 6, fontWeight: 600 }}
+      >
         {exits.length}
       </Tag>
     </Space>
@@ -66,7 +78,7 @@ export const StockExitList = ({ exits, loading }: Props) => {
     >
       {exits.length === 0 ? (
         <Empty
-          description="Belum ada barang keluar hari ini"
+          description={emptyText}
           image={Empty.PRESENTED_IMAGE_SIMPLE}
         />
       ) : (
@@ -92,12 +104,23 @@ export const StockExitList = ({ exits, loading }: Props) => {
                 }}
               >
                 <Space size={5}>
-                  <ClockCircleOutlined style={{ fontSize: 12, color: token.colorPrimary }} />
-                  <Text strong className="font-mono-num" style={{ fontSize: 13, color: token.colorPrimary }}>
-                    {exit.time}
+                  <ClockCircleOutlined
+                    style={{ fontSize: 12, color: token.colorPrimary }}
+                  />
+                  <Text
+                    strong
+                    className="font-mono-num"
+                    style={{ fontSize: 13, color: token.colorPrimary }}
+                  >
+                    {showDate && exit.date
+                      ? `${formatDate(exit.date)} · ${exit.time}`
+                      : exit.time}
                   </Text>
                 </Space>
-                <Tag color="blue" style={{ margin: 0, fontSize: 11, borderRadius: 6 }}>
+                <Tag
+                  color="blue"
+                  style={{ margin: 0, fontSize: 11, borderRadius: 6 }}
+                >
                   <UserOutlined /> {exit.person}
                 </Tag>
               </div>
@@ -147,7 +170,11 @@ export const StockExitList = ({ exits, loading }: Props) => {
                     <Text
                       strong
                       className="font-mono-num"
-                      style={{ fontSize: 12, color: token.colorError, flexShrink: 0 }}
+                      style={{
+                        fontSize: 12,
+                        color: token.colorError,
+                        flexShrink: 0,
+                      }}
                     >
                       {formatNumber(item.quantity)} {item.unit}
                     </Text>

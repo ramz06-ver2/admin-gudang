@@ -6,6 +6,7 @@ import { MIN_PASSWORD_LENGTH, registerAccountRequest } from "../accountRequests"
 import { getAssignableRoles } from "../../../app/providers/accessControlProvider";
 import { useTheme } from "../../../shared/theme/ThemeContext";
 import { ThemeToggleButton } from "../../../shared/theme/ThemeToggleButton";
+import { reportErrorToServer } from "../../../shared/lib/httpError";
 import type { UserRole } from "../../../shared/types";
 
 const { Title, Text } = Typography;
@@ -33,15 +34,27 @@ export const LoginPage = () => {
 
   const assignableRoles = getAssignableRoles();
 
-  const handleSubmitLogin = (values: LoginForm, e?: React.FormEvent) => {
-    if (e) e.preventDefault();
+  const handleSubmitLogin = (values: LoginForm) => {
     setErrorMsg(null);
     setSuccessMsg(null);
-    login(values, {
-      onError: (error) => {
-        setErrorMsg(error?.message ?? "Login gagal, coba lagi");
+    login(
+      {
+        username: values.username.trim(),
+        password: values.password,
       },
-    });
+      {
+        // Refine v4 mengembalikan { success: false, error } lewat onSuccess (bukan onError).
+        onSuccess: (data) => {
+          if (!data?.success) {
+            setErrorMsg(data?.error?.message ?? "Username atau password salah");
+          }
+        },
+        onError: (error) => {
+          reportErrorToServer(error, "LoginPage.handleSubmitLogin");
+          setErrorMsg(error?.message ?? "Login gagal, coba lagi");
+        },
+      },
+    );
   };
 
   const handleSubmitRegister = async (values: RegisterForm, e?: React.FormEvent) => {
@@ -100,12 +113,26 @@ export const LoginPage = () => {
 
         {mode === "login" ? (
           <Form<LoginForm> layout="vertical" onFinish={handleSubmitLogin} autoComplete="off" requiredMark={false}>
-            {/* 🔧 UBAH FORM EMAIL MENJADI USERNAME */}
-            <Form.Item name="username" label="Username" rules={[{ required: true, message: "Username wajib diisi" }]}>
-              <Input size="large" prefix={<UserOutlined />} placeholder="Masukkan username" autoFocus />
+            <Form.Item
+              name="username"
+              label="Username / Email"
+              rules={[{ required: true, message: "Username atau email wajib diisi" }]}
+            >
+              <Input
+                size="large"
+                prefix={<UserOutlined />}
+                placeholder="Masukkan username atau email"
+                autoComplete="username"
+                autoFocus
+              />
             </Form.Item>
             <Form.Item name="password" label="Password" rules={[{ required: true, message: "Password wajib diisi" }]}>
-              <Input.Password size="large" prefix={<LockOutlined />} placeholder="••••••••" />
+              <Input.Password
+                size="large"
+                prefix={<LockOutlined />}
+                placeholder="••••••••"
+                autoComplete="current-password"
+              />
             </Form.Item>
             <Form.Item style={{ marginBottom: 12 }}>
               <Button type="primary" htmlType="submit" size="large" block loading={isLoading}>Masuk</Button>

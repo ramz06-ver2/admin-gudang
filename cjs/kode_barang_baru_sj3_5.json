@@ -1,0 +1,3622 @@
+{
+  "ringkasan": {
+    "total_baris_sj_3_5": 353,
+    "total_item_unik_dihasilkan": 298,
+    "id_awal": 495,
+    "id_akhir": 792,
+    "sudah_punya_kode_di_tabel_barang": 12,
+    "belum_punya_kode_di_tabel_barang": 286,
+    "id_awal_kode_baru": 495,
+    "id_akhir_kode_baru": 780,
+    "total_material": 261,
+    "total_alat_bantu": 37
+  },
+  "sudah_ada_di_tabel_barang": [
+    {
+      "id_baru": 495,
+      "id_existing": 103,
+      "kode_existing": "LEM-001",
+      "nama": "Lem PVC",
+      "ukuran": "400gram",
+      "stok_existing": 15,
+      "tambahan_sj3_5": 4,
+      "sumber_sj": [
+        3
+      ],
+      "id_disamakan": 103,
+      "id_lama_di_tabel_barang": 103
+    },
+    {
+      "id_baru": 523,
+      "id_existing": 236,
+      "kode_existing": "GATE-VALVE-001",
+      "nama": "Gate Valve",
+      "ukuran": "1\"",
+      "stok_existing": 0,
+      "tambahan_sj3_5": 11,
+      "sumber_sj": [
+        3,
+        4
+      ],
+      "id_disamakan": 236,
+      "id_lama_di_tabel_barang": 236
+    },
+    {
+      "id_baru": 524,
+      "id_existing": 237,
+      "kode_existing": "GATE-VALVE-002",
+      "nama": "Gate Valve",
+      "ukuran": "1/2\"",
+      "stok_existing": 0,
+      "tambahan_sj3_5": 3,
+      "sumber_sj": [
+        3
+      ],
+      "id_disamakan": 237,
+      "id_lama_di_tabel_barang": 237
+    },
+    {
+      "id_baru": 525,
+      "id_existing": 257,
+      "kode_existing": "KABEL-ITC-001",
+      "nama": "Kabel ITC",
+      "ukuran": "2x2x0,6mm",
+      "stok_existing": 0,
+      "tambahan_sj3_5": 1500,
+      "sumber_sj": [
+        3
+      ],
+      "id_disamakan": 257,
+      "id_lama_di_tabel_barang": 257
+    },
+    {
+      "id_baru": 532,
+      "id_existing": 19,
+      "kode_existing": "MATA-GERINDA-002",
+      "nama": "Mata Gerinda Potong",
+      "ukuran": "14\"",
+      "stok_existing": 25,
+      "tambahan_sj3_5": 25,
+      "sumber_sj": [
+        3
+      ],
+      "id_disamakan": 19,
+      "id_lama_di_tabel_barang": 19
+    },
+    {
+      "id_baru": 537,
+      "id_existing": 18,
+      "kode_existing": "MATA-GERINDA-001",
+      "nama": "Mata Gerinda Potong",
+      "ukuran": "4in",
+      "stok_existing": 5,
+      "tambahan_sj3_5": 30,
+      "sumber_sj": [
+        3
+      ],
+      "id_disamakan": 18,
+      "id_lama_di_tabel_barang": 18
+    },
+    {
+      "id_baru": 606,
+      "id_existing": 17,
+      "kode_existing": "KAWAT-LAS-002",
+      "nama": "Kawat Las",
+      "ukuran": "LB52,2,6mm",
+      "stok_existing": 0,
+      "tambahan_sj3_5": 20,
+      "sumber_sj": [
+        3
+      ],
+      "id_disamakan": 17,
+      "id_lama_di_tabel_barang": 17
+    },
+    {
+      "id_baru": 642,
+      "id_existing": 20,
+      "kode_existing": "BESI-UNP-001",
+      "nama": "Besi UNP",
+      "ukuran": "100mm",
+      "stok_existing": 60,
+      "tambahan_sj3_5": 30,
+      "sumber_sj": [
+        4
+      ],
+      "id_disamakan": 20,
+      "id_lama_di_tabel_barang": 20
+    },
+    {
+      "id_baru": 643,
+      "id_existing": 22,
+      "kode_existing": "BESI-UNP-003",
+      "nama": "Besi UNP",
+      "ukuran": "50mm",
+      "stok_existing": 0,
+      "tambahan_sj3_5": 90,
+      "sumber_sj": [
+        4,
+        5
+      ],
+      "id_disamakan": 22,
+      "id_lama_di_tabel_barang": 22
+    },
+    {
+      "id_baru": 654,
+      "id_existing": 39,
+      "kode_existing": "DYNABOLT-002",
+      "nama": "Dynabolt",
+      "ukuran": "10mm x 5cm",
+      "stok_existing": 0,
+      "tambahan_sj3_5": 750,
+      "sumber_sj": [
+        4
+      ],
+      "id_disamakan": 39,
+      "id_lama_di_tabel_barang": 39
+    },
+    {
+      "id_baru": 789,
+      "id_existing": 24,
+      "kode_existing": "BESI-SIKU-002",
+      "nama": "Besi Siku",
+      "ukuran": "40mm",
+      "stok_existing": 0,
+      "tambahan_sj3_5": 60,
+      "sumber_sj": [
+        5
+      ],
+      "id_disamakan": 24,
+      "id_lama_di_tabel_barang": 24
+    },
+    {
+      "id_baru": 790,
+      "id_existing": 23,
+      "kode_existing": "BESI-SIKU-001",
+      "nama": "Besi Siku",
+      "ukuran": "50mm",
+      "stok_existing": 110,
+      "tambahan_sj3_5": 30,
+      "sumber_sj": [
+        5
+      ],
+      "id_disamakan": 23,
+      "id_lama_di_tabel_barang": 23
+    }
+  ],
+  "belum_ada_kode_di_tabel_barang": [
+    {
+      "id": 495,
+      "kode_baru": "ELBOW-PVC-001",
+      "nama": "Elbow PVC Class AW",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 70,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 496,
+      "kode_baru": "ELBOW-PVC-002",
+      "nama": "Elbow PVC Class AW",
+      "ukuran": "11/2\"",
+      "satuan": "bh",
+      "stok": 74,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 497,
+      "kode_baru": "ELBOW-PVC-003",
+      "nama": "Elbow PVC Class AW",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 98,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 498,
+      "kode_baru": "ELBOW-PVC-004",
+      "nama": "Elbow PVC Class AW",
+      "ukuran": "3/4\"",
+      "satuan": "bh",
+      "stok": 142,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 499,
+      "kode_baru": "ELBOW-PVC-005",
+      "nama": "Elbow PVC Class AW 45",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 28,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 500,
+      "kode_baru": "ELBOW-PVC-006",
+      "nama": "Elbow PVC Class D",
+      "ukuran": "4\"",
+      "satuan": "bh",
+      "stok": 6,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 501,
+      "kode_baru": "ELBOW-PVC-007",
+      "nama": "Elbow PVC Class D45",
+      "ukuran": "4\"",
+      "satuan": "bh",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 502,
+      "kode_baru": "TEE-PVC-012",
+      "nama": "Tee PVC Class AW",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 16,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 503,
+      "kode_baru": "TEE-PVC-013",
+      "nama": "Tee PVC Class AW",
+      "ukuran": "11/2\"",
+      "satuan": "bh",
+      "stok": 32,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 504,
+      "kode_baru": "TEE-PVC-014",
+      "nama": "Tee PVC Class AW",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 47,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 505,
+      "kode_baru": "TEE-PVC-015",
+      "nama": "Tee PVC Class AW",
+      "ukuran": "3/4\"",
+      "satuan": "bh",
+      "stok": 34,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 506,
+      "kode_baru": "TY-PVC-001",
+      "nama": "TY PVC Class D",
+      "ukuran": "4\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 507,
+      "kode_baru": "TY-PVC-002",
+      "nama": "TY PVC Class D",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 508,
+      "kode_baru": "REDUSER-PVC-001",
+      "nama": "Reduser PVC Class AW",
+      "ukuran": "2x1/1/2\"",
+      "satuan": "bh",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 509,
+      "kode_baru": "REDUSER-PVC-002",
+      "nama": "Reduser PVC Class AW",
+      "ukuran": "11/2\"x1\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 510,
+      "kode_baru": "REDUSER-PVC-003",
+      "nama": "Reduser PVC Class AW",
+      "ukuran": "1\"x3/4\"",
+      "satuan": "bh",
+      "stok": 37,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 511,
+      "kode_baru": "SOCK-PVC-001",
+      "nama": "Sock PVC Class AW",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 65,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 512,
+      "kode_baru": "SOCK-PVC-002",
+      "nama": "Sock PVC Class AW",
+      "ukuran": "3/4\"",
+      "satuan": "bh",
+      "stok": 60,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 513,
+      "kode_baru": "COPPER-ROD-002",
+      "nama": "Copper Rod",
+      "ukuran": "2M\"xdrat 2sisi x5/8\"",
+      "satuan": "btg",
+      "stok": 42,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 514,
+      "kode_baru": "SOCK-COPPER-001",
+      "nama": "Sock Copper Rod",
+      "ukuran": "5/8\"",
+      "satuan": "pcs",
+      "stok": 60,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 515,
+      "kode_baru": "KLEM-COPER-001",
+      "nama": "Klem Coper Rod",
+      "ukuran": "5/8\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 516,
+      "kode_baru": "KABEL-DATA-001",
+      "nama": "Kabel Data",
+      "ukuran": "UTP,CAT6,4Pair",
+      "satuan": "roll",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 517,
+      "kode_baru": "ISOLASI-PIPA-012",
+      "nama": "Isolasi Pipa PVC",
+      "ukuran": "2 1/8\"x13mm",
+      "satuan": "btg",
+      "stok": 32,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 518,
+      "kode_baru": "ISOLASI-PIPA-013",
+      "nama": "Isolasi Pipa PVC",
+      "ukuran": "1 5/8\"x13mm",
+      "satuan": "btg",
+      "stok": 32,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 519,
+      "kode_baru": "ISOLASI-PIPA-014",
+      "nama": "Isolasi Pipa PVC",
+      "ukuran": "1 1/8\"x13mm",
+      "satuan": "btg",
+      "stok": 128,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 520,
+      "kode_baru": "ISOLASI-PIPA-015",
+      "nama": "Isolasi Pipa PVC",
+      "ukuran": "7/8\"x13mm",
+      "satuan": "btg",
+      "stok": 84,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 521,
+      "kode_baru": "PRESSURE-GAUGE-002",
+      "nama": "Pressure Gauge",
+      "ukuran": "1/2\"x4\"x25K",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 522,
+      "kode_baru": "KLEM-GANTUNG-003",
+      "nama": "Klem Gantung",
+      "ukuran": null,
+      "satuan": "bh",
+      "stok": 180,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 523,
+      "kode_baru": "DYNASET-002",
+      "nama": "Dynaset",
+      "ukuran": null,
+      "satuan": "bh",
+      "stok": 400,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 524,
+      "kode_baru": "SELANG-AIR-002",
+      "nama": "Selang Air Serat",
+      "ukuran": "5/8\"",
+      "satuan": "M'",
+      "stok": 60,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 525,
+      "kode_baru": "METERAN-ROLL-002",
+      "nama": "Meteran Roll",
+      "ukuran": null,
+      "satuan": "M'",
+      "stok": 100,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 526,
+      "kode_baru": "TANG-CRAMPING-001",
+      "nama": "Tang Cramping",
+      "ukuran": "Cat 5e",
+      "satuan": "bh",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 527,
+      "kode_baru": "STANG-003",
+      "nama": "Stang Gergaji Besi",
+      "ukuran": "12\"",
+      "satuan": "bh",
+      "stok": 2,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 528,
+      "kode_baru": "CONNECTOR-001",
+      "nama": "Connector",
+      "ukuran": "RJ11",
+      "satuan": "bh",
+      "stok": 150,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 529,
+      "kode_baru": "CONNECTOR-002",
+      "nama": "Connector",
+      "ukuran": "RJ45",
+      "satuan": "bh",
+      "stok": 200,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 530,
+      "kode_baru": "CONNECTOR-003",
+      "nama": "Connector",
+      "ukuran": "RJ45e",
+      "satuan": "bh",
+      "stok": 800,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 531,
+      "kode_baru": "TRACK-PER-001",
+      "nama": "Track Per",
+      "ukuran": "15M'",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 532,
+      "kode_baru": "KACAMATA-SAFETY-001",
+      "nama": "Kacamata Safety Bening",
+      "ukuran": null,
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 533,
+      "kode_baru": "TANG-CRAMPING-002",
+      "nama": "Tang Cramping",
+      "ukuran": "Cat6",
+      "satuan": "bh",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 534,
+      "kode_baru": "TEST-PUMP-001",
+      "nama": "Test Pump Electric",
+      "ukuran": null,
+      "satuan": "unit",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 535,
+      "kode_baru": "PIPA-BS-013",
+      "nama": "Pipa BS Medium Las",
+      "ukuran": "2\"",
+      "satuan": "btg",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 536,
+      "kode_baru": "PIPA-BS-014",
+      "nama": "Pipa BS Medium Las",
+      "ukuran": "1 1/4\"",
+      "satuan": "btg",
+      "stok": 7,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 537,
+      "kode_baru": "PIPA-BS-015",
+      "nama": "Pipa BS Medium Las",
+      "ukuran": "1\"",
+      "satuan": "btg",
+      "stok": 6,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 538,
+      "kode_baru": "ELBOW-MEDIUM-001",
+      "nama": "Elbow Medium Las",
+      "ukuran": null,
+      "satuan": "bh",
+      "stok": 38,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 539,
+      "kode_baru": "PIPA-PVC-006",
+      "nama": "Pipa PVC Class AW Abu abu",
+      "ukuran": "2 1/2\"",
+      "satuan": "btg",
+      "stok": 55,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 540,
+      "kode_baru": "PIPA-PVC-007",
+      "nama": "Pipa PVC Class AW Abu abu",
+      "ukuran": "2\"",
+      "satuan": "btg",
+      "stok": 15,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 541,
+      "kode_baru": "PIPA-PVC-008",
+      "nama": "Pipa PVC Class AW Abu abu",
+      "ukuran": "1 1/2\"",
+      "satuan": "btg",
+      "stok": 22,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 542,
+      "kode_baru": "PIPA-PVC-009",
+      "nama": "Pipa PVC Class AW Abu abu",
+      "ukuran": "1\"",
+      "satuan": "btg",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 543,
+      "kode_baru": "PIPA-PVC-010",
+      "nama": "Pipa PVC Class AW Abu abu",
+      "ukuran": "3/4\"",
+      "satuan": "btg",
+      "stok": 15,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 544,
+      "kode_baru": "TY-PVC-003",
+      "nama": "TY PVC Class AW",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 545,
+      "kode_baru": "Y-PVC-001",
+      "nama": "Y PVC Clas AW",
+      "ukuran": "4\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 546,
+      "kode_baru": "Y-PVC-002",
+      "nama": "Y PVC Clas AW",
+      "ukuran": "4\"x3\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 547,
+      "kode_baru": "Y-PVC-003",
+      "nama": "Y PVC Clas AW",
+      "ukuran": "3\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 548,
+      "kode_baru": "Y-PVC-004",
+      "nama": "Y PVC Clas AW",
+      "ukuran": "2 1/2\"",
+      "satuan": "bh",
+      "stok": 6,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 549,
+      "kode_baru": "Y-PVC-005",
+      "nama": "Y PVC Clas AW",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 15,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 550,
+      "kode_baru": "Y-PVC-006",
+      "nama": "Y PVC Class D",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 551,
+      "kode_baru": "REDUSER-PVC-004",
+      "nama": "Reduser PVC Class AW",
+      "ukuran": "6\"x4\"",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 552,
+      "kode_baru": "REDUSER-PVC-005",
+      "nama": "Reduser PVC Class AW",
+      "ukuran": "3\"x2 1/2\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 553,
+      "kode_baru": "REDUSER-PVC-006",
+      "nama": "Reduser PVC Class AW",
+      "ukuran": "3\"x2\" 1/2\"",
+      "satuan": "bh",
+      "stok": 6,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 554,
+      "kode_baru": "REDUSER-PVC-007",
+      "nama": "Reduser PVC Class AW",
+      "ukuran": "2 1/2\"x2\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 555,
+      "kode_baru": "REDUSER-PVC-008",
+      "nama": "Reduser PVC Class AW",
+      "ukuran": "2\" 1 1/2\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 556,
+      "kode_baru": "DOP-PVC-001",
+      "nama": "Dop PVC Class AW",
+      "ukuran": "4\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 557,
+      "kode_baru": "ELBOW-PVC-008",
+      "nama": "Elbow PVC Class AW",
+      "ukuran": "4\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 558,
+      "kode_baru": "ELBOW-PVC-009",
+      "nama": "Elbow PVC Class AW",
+      "ukuran": "3\"",
+      "satuan": "bh",
+      "stok": 9,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 559,
+      "kode_baru": "ELBOW-PVC-010",
+      "nama": "Elbow PVC Class AW",
+      "ukuran": "2 1/2\"",
+      "satuan": "bh",
+      "stok": 40,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 560,
+      "kode_baru": "ELBOW-PVC-011",
+      "nama": "Elbow PVC Class 45",
+      "ukuran": "4\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 561,
+      "kode_baru": "ELBOW-PVC-012",
+      "nama": "Elbow PVC Class 45",
+      "ukuran": "3\"",
+      "satuan": "bh",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 562,
+      "kode_baru": "ELBOW-PVC-013",
+      "nama": "Elbow PVC Class 45",
+      "ukuran": "2 1/2\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 563,
+      "kode_baru": "ELBOW-PVC-014",
+      "nama": "Elbow PVC Class 45",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 564,
+      "kode_baru": "ELBOW-PVC-015",
+      "nama": "Elbow PVC Class 45",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 565,
+      "kode_baru": "TY-PVC-004",
+      "nama": "TY PVC Class AW",
+      "ukuran": "4\"",
+      "satuan": "bh",
+      "stok": 2,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 566,
+      "kode_baru": "TY-PVC-005",
+      "nama": "TY PVC Class AW",
+      "ukuran": "4\"x3\"",
+      "satuan": "bh",
+      "stok": 1,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 567,
+      "kode_baru": "TY-PVC-006",
+      "nama": "TY PVC Class AW",
+      "ukuran": "3\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 568,
+      "kode_baru": "TY-PVC-007",
+      "nama": "TY PVC Class AW",
+      "ukuran": "3\"x2\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 569,
+      "kode_baru": "TY-PVC-008",
+      "nama": "TY PVC Class AW",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 2,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 570,
+      "kode_baru": "TEE-PVC-016",
+      "nama": "Tee PVC Class AW",
+      "ukuran": "4x2\"",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 571,
+      "kode_baru": "TEE-PVC-017",
+      "nama": "Tee PVC Class AW",
+      "ukuran": "4\"x2 1/2\"",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 572,
+      "kode_baru": "TEE-PVC-018",
+      "nama": "Tee PVC Class AW",
+      "ukuran": "4\"x3\"",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 573,
+      "kode_baru": "TEE-PVC-019",
+      "nama": "Tee PVC Class AW",
+      "ukuran": "2\" x 1 1/2\"",
+      "satuan": "bh",
+      "stok": 3,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 574,
+      "kode_baru": "REDUSER-PVC-009",
+      "nama": "Reduser PVC Class AW",
+      "ukuran": "2\"x 1 1/2\"",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 575,
+      "kode_baru": "SEPATU-SAFETY-004",
+      "nama": "Sepatu Safety",
+      "ukuran": "41",
+      "satuan": "psg",
+      "stok": 3,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 576,
+      "kode_baru": "SEPATU-SAFETY-005",
+      "nama": "Sepatu Safety",
+      "ukuran": "42",
+      "satuan": "psg",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 577,
+      "kode_baru": "SEPATU-SAFETY-006",
+      "nama": "Sepatu Safety",
+      "ukuran": "43",
+      "satuan": "psg",
+      "stok": 2,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 578,
+      "kode_baru": "SEPATU-BOOT-002",
+      "nama": "Sepatu Boot Hijau",
+      "ukuran": "41",
+      "satuan": "psg",
+      "stok": 8,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 579,
+      "kode_baru": "SEPATU-BOOT-003",
+      "nama": "Sepatu Boot Hijau",
+      "ukuran": "43",
+      "satuan": "psg",
+      "stok": 10,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 580,
+      "kode_baru": "DOUBLE-NAPPLE-001",
+      "nama": "Double Napple BS Drat Medium",
+      "ukuran": "1/2\"",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 581,
+      "kode_baru": "DOUBLE-NAPPLE-002",
+      "nama": "Double Napple BS Drat Medium",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 582,
+      "kode_baru": "BHUSING-BS-001",
+      "nama": "Bhusing BS Drat Medium",
+      "ukuran": "1\"x1/2\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 583,
+      "kode_baru": "TEE-BS-014",
+      "nama": "Tee BS Drat Medium",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 55,
+      "kategori": "Material",
+      "sumber_sj": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": 584,
+      "kode_baru": "ELBOW-BS-001",
+      "nama": "Elbow BS Drat Medium",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 174,
+      "kategori": "Material",
+      "sumber_sj": [
+        3,
+        5
+      ]
+    },
+    {
+      "id": 585,
+      "kode_baru": "PLUG-BS-001",
+      "nama": "Plug BS Drat Medium",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 586,
+      "kode_baru": "PLUG-BS-002",
+      "nama": "Plug BS Drat Medium",
+      "ukuran": "1/2\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 587,
+      "kode_baru": "ANALIZER-002",
+      "nama": "Analizer",
+      "ukuran": "VMG-2-R410-B",
+      "satuan": "set",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 588,
+      "kode_baru": "CHARGING-VALVE-002",
+      "nama": "Charging Valve",
+      "ukuran": "R32 & R410",
+      "satuan": "bh",
+      "stok": 2,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 589,
+      "kode_baru": "CUTTER-PIPA-002",
+      "nama": "Cutter Pipa Tembaga",
+      "ukuran": "VTC32",
+      "satuan": "bh",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 590,
+      "kode_baru": "FLARING-PIPA-001",
+      "nama": "Flaring Pipa Tembaga",
+      "ukuran": "VFT-808 E",
+      "satuan": "set",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 591,
+      "kode_baru": "MARGER-INSTALASI-001",
+      "nama": "Marger Instalasi",
+      "ukuran": "3005A",
+      "satuan": "set",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 592,
+      "kode_baru": "PENTIL-PIPA-002",
+      "nama": "Pentil Pipa Tembaga",
+      "ukuran": "1/4\"",
+      "satuan": "bh",
+      "stok": 100,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 593,
+      "kode_baru": "KLEM-CINCIN-002",
+      "nama": "Klem Cincin",
+      "ukuran": "1/2\"",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 594,
+      "kode_baru": "BENDING-002",
+      "nama": "Bending Pipa Conduit",
+      "ukuran": "20mm",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 595,
+      "kode_baru": "TANG-PRES-001",
+      "nama": "Tang Pres Skun Manual",
+      "ukuran": "1.25mm sd 16mm",
+      "satuan": "bh",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 596,
+      "kode_baru": "TANG-AMPERE-002",
+      "nama": "Tang Ampere",
+      "ukuran": "2007",
+      "satuan": "bh",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 597,
+      "kode_baru": "KUNCI-INGGRIS-004",
+      "nama": "Kunci Inggris",
+      "ukuran": "8\"",
+      "satuan": "bh",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 598,
+      "kode_baru": "KUAS-CAT-003",
+      "nama": "Kuas Cat",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 599,
+      "kode_baru": "FACE-SHIELD-002",
+      "nama": "Face Shield Transparan",
+      "ukuran": null,
+      "satuan": "bh",
+      "stok": 2,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 600,
+      "kode_baru": "SIKU-MAGNET-001",
+      "nama": "Siku Magnet",
+      "ukuran": "3\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 601,
+      "kode_baru": "PER-BENDING-001",
+      "nama": "Per Bending",
+      "ukuran": "1/4\" sd 5/8\"",
+      "satuan": "set",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 602,
+      "kode_baru": "WRAPPING-PIPA-001",
+      "nama": "Wrapping Pipa Besi",
+      "ukuran": "150mmx10M'",
+      "satuan": "roll",
+      "stok": 75,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 603,
+      "kode_baru": "MESIN-VACUM-002",
+      "nama": "Mesin Vacum AC c/w Oli",
+      "ukuran": "VE1200N",
+      "satuan": "unit",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 604,
+      "kode_baru": "KAWAT-LAS-008",
+      "nama": "Kawat Las Perak",
+      "ukuran": null,
+      "satuan": "btg",
+      "stok": 100,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 605,
+      "kode_baru": "TANG-PRES-002",
+      "nama": "Tang Pres Skun Hidrolik",
+      "ukuran": "16mmsd 500mm",
+      "satuan": "set",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 606,
+      "kode_baru": "AUTOMATIC-002",
+      "nama": "Automatic Air Vent",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 2,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 607,
+      "kode_baru": "SWING-CHECK-001",
+      "nama": "Swing Check Valve",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 608,
+      "kode_baru": "AC-SPLIT-001",
+      "nama": "AC Split",
+      "ukuran": "1PK",
+      "satuan": "set",
+      "stok": 2,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 609,
+      "kode_baru": "INDOOR-001",
+      "nama": "- Indoor",
+      "ukuran": "1PK",
+      "satuan": "unit",
+      "stok": 2,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 610,
+      "kode_baru": "OUTDOOR-001",
+      "nama": "- Outdoor",
+      "ukuran": "1PK",
+      "satuan": "unit",
+      "stok": 2,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 611,
+      "kode_baru": "PIPA-TEMBAGA-001",
+      "nama": "- Pipa Tembaga",
+      "ukuran": "3/8x3M\"",
+      "satuan": "roll",
+      "stok": 2,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 612,
+      "kode_baru": "BARANG-001",
+      "nama": "-",
+      "ukuran": "1PK",
+      "satuan": "roll",
+      "stok": 2,
+      "kategori": "Material",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 613,
+      "kode_baru": "KURSI-KANTOR-001",
+      "nama": "Kursi Kantor",
+      "ukuran": null,
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        3
+      ]
+    },
+    {
+      "id": 614,
+      "kode_baru": "SOCK-DRAT-001",
+      "nama": "Sock Drat Luar PVC",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 615,
+      "kode_baru": "BALL-VALVE-004",
+      "nama": "Ball Valve PVC",
+      "ukuran": "2 1/2\"",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 616,
+      "kode_baru": "BALL-VALVE-005",
+      "nama": "Ball Valve PVC",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 617,
+      "kode_baru": "BALL-VALVE-006",
+      "nama": "Ball Valve PVC",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 15,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 618,
+      "kode_baru": "WATER-MUR-003",
+      "nama": "Water Mur PVC",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 619,
+      "kode_baru": "PIPA-PPR-001",
+      "nama": "Pipa PPR PN 20",
+      "ukuran": "1 1/2\"",
+      "satuan": "btg",
+      "stok": 200,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 620,
+      "kode_baru": "PIPA-PPR-002",
+      "nama": "Pipa PPR PN 20",
+      "ukuran": "1\"",
+      "satuan": "btg",
+      "stok": 80,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 621,
+      "kode_baru": "TEE-PPR-001",
+      "nama": "Tee PPR PN 25",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 622,
+      "kode_baru": "SOCK-PPR-001",
+      "nama": "Sock PPR PN 25",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 30,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 623,
+      "kode_baru": "SOCK-PPR-002",
+      "nama": "Sock PPR PN 25",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 15,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 624,
+      "kode_baru": "ELBOW-PPR-001",
+      "nama": "Elbow PPR PN 25",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 40,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 625,
+      "kode_baru": "ELBOW-PPR-002",
+      "nama": "Elbow PPR PN 25",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 30,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 626,
+      "kode_baru": "SOCK-DRAT-002",
+      "nama": "Sock Drat Luar PPR",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 30,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 627,
+      "kode_baru": "SOCK-DRAT-003",
+      "nama": "Sock Drat Luar PPR",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 628,
+      "kode_baru": "SOCK-DRAT-004",
+      "nama": "Sock Drat Dalam PPR",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 30,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 629,
+      "kode_baru": "SOCK-DRAT-005",
+      "nama": "Sock Drat Dalam PPR",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 630,
+      "kode_baru": "SOCK-DRAT-006",
+      "nama": "Sock Drat Luar PVC",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 631,
+      "kode_baru": "SOCK-DRAT-007",
+      "nama": "Sock Drat Luar PVC",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 35,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 632,
+      "kode_baru": "SOCK-DRAT-008",
+      "nama": "Sock Drat Dalam PVC",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 633,
+      "kode_baru": "SOCK-DRAT-009",
+      "nama": "Sock Drat Dalam PVC",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 39,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 634,
+      "kode_baru": "BESI-UNP-004",
+      "nama": "Besi UNP",
+      "ukuran": "150mm",
+      "satuan": "btg",
+      "stok": 6,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 635,
+      "kode_baru": "BESI-SIKU-003",
+      "nama": "Besi Siku Full",
+      "ukuran": "50mm",
+      "satuan": "btg",
+      "stok": 45,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 636,
+      "kode_baru": "BESI-SIKU-004",
+      "nama": "Besi Siku Non Full",
+      "ukuran": "40mm",
+      "satuan": "btg",
+      "stok": 75,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 637,
+      "kode_baru": "BESI-SIKU-005",
+      "nama": "Besi Siku Non Full",
+      "ukuran": "30mm",
+      "satuan": "btg",
+      "stok": 80,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 638,
+      "kode_baru": "KLEM-GANTUNG-004",
+      "nama": "Klem Gantung Komplit",
+      "ukuran": "4\"",
+      "satuan": "set",
+      "stok": 150,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 639,
+      "kode_baru": "KLEM-GANTUNG-005",
+      "nama": "Klem Gantung Komplit",
+      "ukuran": "3\"",
+      "satuan": "set",
+      "stok": 100,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 640,
+      "kode_baru": "KLEM-GANTUNG-006",
+      "nama": "Klem Gantung Komplit",
+      "ukuran": "2 1/2\"",
+      "satuan": "set",
+      "stok": 250,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 641,
+      "kode_baru": "KLEM-GANTUNG-007",
+      "nama": "Klem Gantung Komplit",
+      "ukuran": "2\"",
+      "satuan": "set",
+      "stok": 316,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 642,
+      "kode_baru": "KLEM-GANTUNG-008",
+      "nama": "Klem Gantung Komplit",
+      "ukuran": "1 1/2\"",
+      "satuan": "set",
+      "stok": 626,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 643,
+      "kode_baru": "KLEM-GANTUNG-009",
+      "nama": "Klem Gantung Komplit",
+      "ukuran": "1 1/4\"",
+      "satuan": "set",
+      "stok": 889,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 644,
+      "kode_baru": "KLEM-GANTUNG-010",
+      "nama": "Klem Gantung Komplit",
+      "ukuran": "1\"",
+      "satuan": "set",
+      "stok": 1462,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 645,
+      "kode_baru": "DYNASET-003",
+      "nama": "Dynaset",
+      "ukuran": "M10",
+      "satuan": "bh",
+      "stok": 600,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 646,
+      "kode_baru": "DYNABOLT-003",
+      "nama": "Dynabolt",
+      "ukuran": "M12 x 50mm",
+      "satuan": "bh",
+      "stok": 500,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 647,
+      "kode_baru": "DYNABOLT-004",
+      "nama": "Dynabolt",
+      "ukuran": "M12 x 70mm",
+      "satuan": "bh",
+      "stok": 550,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 648,
+      "kode_baru": "DYNASET-004",
+      "nama": "Dynaset",
+      "ukuran": "M12",
+      "satuan": "bh",
+      "stok": 3383,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 649,
+      "kode_baru": "AIR-VENT-001",
+      "nama": "Air Vent BR",
+      "ukuran": "1/2\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 650,
+      "kode_baru": "CAT-ZINROMATE-001",
+      "nama": "Cat Zinromate",
+      "ukuran": "20kg",
+      "satuan": "pail",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 651,
+      "kode_baru": "CAT-WARNA-001",
+      "nama": "Cat Warna Merah",
+      "ukuran": "20kg",
+      "satuan": "pail",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 652,
+      "kode_baru": "THINNER-003",
+      "nama": "Thinner",
+      "ukuran": "20 ltr",
+      "satuan": "jrgn",
+      "stok": 3,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 653,
+      "kode_baru": "KARET-002",
+      "nama": "Karet Packing",
+      "ukuran": "4mm",
+      "satuan": "mtr",
+      "stok": 9,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 654,
+      "kode_baru": "GUNTING-PPR-001",
+      "nama": "Gunting PPR",
+      "ukuran": "42mm",
+      "satuan": "bh",
+      "stok": 2,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 655,
+      "kode_baru": "MUR-BAUT-001",
+      "nama": "Mur Baut c/w ring per & ring plat",
+      "ukuran": "16mm x 3\"",
+      "satuan": "bh",
+      "stok": 500,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 656,
+      "kode_baru": "MUR-BAUT-002",
+      "nama": "Mur Baut c/w ring per & ring plat",
+      "ukuran": "M20 x 3\"",
+      "satuan": "set",
+      "stok": 500,
+      "kategori": "Material",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 657,
+      "kode_baru": "ELEMENT-PPR-001",
+      "nama": "Element PPR",
+      "ukuran": "20 sd 63mm",
+      "satuan": "set",
+      "stok": 2,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 658,
+      "kode_baru": "SENTER-LED-001",
+      "nama": "Senter Led",
+      "ukuran": "MT3-050",
+      "satuan": "bh",
+      "stok": 2,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 659,
+      "kode_baru": "SENTER-KEPALA-001",
+      "nama": "Senter Kepala",
+      "ukuran": null,
+      "satuan": "bh",
+      "stok": 2,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 660,
+      "kode_baru": "LASER-LIGHT-001",
+      "nama": "Laser Light Pointer",
+      "ukuran": "303 Hijau",
+      "satuan": "bh",
+      "stok": 2,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 661,
+      "kode_baru": "REGULATOR-GAS-001",
+      "nama": "Regulator Gas Oxygen",
+      "ukuran": null,
+      "satuan": "bh",
+      "stok": 1,
+      "kategori": "Alat Bantu",
+      "sumber_sj": [
+        4
+      ]
+    },
+    {
+      "id": 662,
+      "kode_baru": "TEDUS-CAB-001",
+      "nama": "Tedus Cab 4",
+      "ukuran": "20mm",
+      "satuan": "bh",
+      "stok": 600,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 663,
+      "kode_baru": "SOCK-CONDUIT-001",
+      "nama": "Sock Conduit",
+      "ukuran": "20mm",
+      "satuan": "bh",
+      "stok": 3000,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 664,
+      "kode_baru": "TEE-BS-015",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "2 1/2\" x 1 1/2\"",
+      "satuan": "bh",
+      "stok": 22,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 665,
+      "kode_baru": "TEE-BS-016",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "2 1/2\" x 1 1/4\"",
+      "satuan": "bh",
+      "stok": 22,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 666,
+      "kode_baru": "TEE-BS-017",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "2 1/2\" x 1\"",
+      "satuan": "bh",
+      "stok": 30,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 667,
+      "kode_baru": "REDUSER-BS-005",
+      "nama": "Reduser BS SCH 40",
+      "ukuran": "6\" x 4\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 668,
+      "kode_baru": "REDUSER-BS-006",
+      "nama": "Reduser BS SCH 40",
+      "ukuran": "6\" x 2\"",
+      "satuan": "bh",
+      "stok": 6,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 669,
+      "kode_baru": "REDUSER-BS-007",
+      "nama": "Reduser BS SCH 40",
+      "ukuran": "4\" x 3\"",
+      "satuan": "bh",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 670,
+      "kode_baru": "REDUSER-BS-008",
+      "nama": "Reduser BS SCH 40",
+      "ukuran": "4\" x 2 1/2\"",
+      "satuan": "bh",
+      "stok": 14,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 671,
+      "kode_baru": "REDUSER-BS-009",
+      "nama": "Reduser BS SCH 40",
+      "ukuran": "2 1/2\" x 2\"",
+      "satuan": "bh",
+      "stok": 30,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 672,
+      "kode_baru": "REDUSER-BS-010",
+      "nama": "Reduser BS SCH 40",
+      "ukuran": "2 1/2\" x 1 1/2\"",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 673,
+      "kode_baru": "REDUSER-BS-011",
+      "nama": "Reduser BS SCH 40",
+      "ukuran": "6\" x 2 1/2\"",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 674,
+      "kode_baru": "ELBOW-BS-002",
+      "nama": "Elbow BS SCH 40",
+      "ukuran": "6\"",
+      "satuan": "bh",
+      "stok": 15,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 675,
+      "kode_baru": "ELBOW-BS-003",
+      "nama": "Elbow BS SCH 40",
+      "ukuran": "4\"",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 676,
+      "kode_baru": "ELBOW-BS-004",
+      "nama": "Elbow BS SCH 40",
+      "ukuran": "3\"",
+      "satuan": "bh",
+      "stok": 22,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 677,
+      "kode_baru": "ELBOW-BS-005",
+      "nama": "Elbow BS SCH 40",
+      "ukuran": "2 1/2\"",
+      "satuan": "bh",
+      "stok": 38,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 678,
+      "kode_baru": "TEE-BS-018",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "6\"",
+      "satuan": "bh",
+      "stok": 21,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 679,
+      "kode_baru": "TEE-BS-019",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "6\" x 4\"",
+      "satuan": "bh",
+      "stok": 17,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 680,
+      "kode_baru": "TEE-BS-020",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "6\" x 3\"",
+      "satuan": "bh",
+      "stok": 6,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 681,
+      "kode_baru": "TEE-BS-021",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "4\"",
+      "satuan": "bh",
+      "stok": 25,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 682,
+      "kode_baru": "TEE-BS-022",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "4\" x 3\"",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 683,
+      "kode_baru": "TEE-BS-023",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "4\" x 2 1/2\"",
+      "satuan": "bh",
+      "stok": 24,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 684,
+      "kode_baru": "TEE-BS-024",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "3\"",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 685,
+      "kode_baru": "TEE-BS-025",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "3\" x 2 1/2\"",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 686,
+      "kode_baru": "TEE-BS-026",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "2 1/2\"",
+      "satuan": "bh",
+      "stok": 11,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 687,
+      "kode_baru": "TEE-BS-027",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "2 1/2\" x 2\"",
+      "satuan": "bh",
+      "stok": 14,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 688,
+      "kode_baru": "ELBOW-BS-006",
+      "nama": "Elbow BS Drat Medium",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 25,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 689,
+      "kode_baru": "ELBOW-BS-007",
+      "nama": "Elbow BS Drat Medium",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 30,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 690,
+      "kode_baru": "ELBOW-BS-008",
+      "nama": "Elbow BS Drat Medium",
+      "ukuran": "1 1/4\"",
+      "satuan": "bh",
+      "stok": 35,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 691,
+      "kode_baru": "TEE-BS-028",
+      "nama": "Tee BS Drat Medium",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 692,
+      "kode_baru": "TEE-BS-029",
+      "nama": "Tee BS Drat Medium",
+      "ukuran": "2\" x 1 1/2\"",
+      "satuan": "bh",
+      "stok": 25,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 693,
+      "kode_baru": "TEE-BS-030",
+      "nama": "Tee BS Drat Medium",
+      "ukuran": "2\" x 1 1/4\"",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 694,
+      "kode_baru": "TEE-BS-031",
+      "nama": "Tee BS Drat Medium",
+      "ukuran": "2\" x 1\"",
+      "satuan": "bh",
+      "stok": 15,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 695,
+      "kode_baru": "TEE-BS-032",
+      "nama": "Tee BS Drat Medium",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 696,
+      "kode_baru": "TEE-BS-033",
+      "nama": "Tee BS Drat Medium",
+      "ukuran": "1 1/2\" x 1\"",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 697,
+      "kode_baru": "TEE-BS-034",
+      "nama": "Tee BS Drat Medium",
+      "ukuran": "1 1/2\" x 1 1/4\"",
+      "satuan": "bh",
+      "stok": 4,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 698,
+      "kode_baru": "TEE-BS-035",
+      "nama": "Tee BS Drat Medium",
+      "ukuran": "1 1/4\" x 1\"",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 699,
+      "kode_baru": "TEE-BS-036",
+      "nama": "Tee BS Drat Medium",
+      "ukuran": "1 1/4\"",
+      "satuan": "bh",
+      "stok": 30,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 700,
+      "kode_baru": "REDUSER-BS-012",
+      "nama": "Reduser BS Drat Medium",
+      "ukuran": "2\" x 1 1/2\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 701,
+      "kode_baru": "REDUSER-BS-013",
+      "nama": "Reduser BS Drat Medium",
+      "ukuran": "2\" x 1 1/4\"",
+      "satuan": "bh",
+      "stok": 18,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 702,
+      "kode_baru": "REDUSER-BS-014",
+      "nama": "Reduser BS Drat Medium",
+      "ukuran": "2\" x 1\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 703,
+      "kode_baru": "REDUSER-BS-015",
+      "nama": "Reduser BS Drat Medium",
+      "ukuran": "1 1/2\" x 1 1/4\"",
+      "satuan": "bh",
+      "stok": 29,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 704,
+      "kode_baru": "REDUSER-BS-016",
+      "nama": "Reduser BS Drat Medium",
+      "ukuran": "1 1/2\" x 1\"",
+      "satuan": "bh",
+      "stok": 15,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 705,
+      "kode_baru": "REDUSER-BS-017",
+      "nama": "Reduser BS Drat Medium",
+      "ukuran": "1 1/4\" x 1\"",
+      "satuan": "bh",
+      "stok": 55,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 706,
+      "kode_baru": "REDUSER-BS-018",
+      "nama": "Reduser BS Drat Medium",
+      "ukuran": "1\" x 3/4\"",
+      "satuan": "bh",
+      "stok": 146,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 707,
+      "kode_baru": "BHUSING-BS-002",
+      "nama": "Bhusing BS Drat Medium",
+      "ukuran": "1\" x 3/4\"",
+      "satuan": "bh",
+      "stok": 146,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 708,
+      "kode_baru": "DOP-BS-001",
+      "nama": "Dop BS Drat Medium",
+      "ukuran": "2\"",
+      "satuan": "bh",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 709,
+      "kode_baru": "DOP-BS-002",
+      "nama": "Dop BS Drat Medium",
+      "ukuran": "1 1/2\"",
+      "satuan": "bh",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 710,
+      "kode_baru": "WATER-MUR-004",
+      "nama": "Water Mur BS Medium Drat",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 711,
+      "kode_baru": "DOBEL-NAPPLE-001",
+      "nama": "Dobel Napple BS Drat Medium",
+      "ukuran": "1\"",
+      "satuan": "bh",
+      "stok": 30,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 712,
+      "kode_baru": "ELBOW-BS-009",
+      "nama": "Elbow BS Las SCH 40",
+      "ukuran": "6\"",
+      "satuan": "bh",
+      "stok": 44,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 713,
+      "kode_baru": "ELBOW-BS-010",
+      "nama": "Elbow BS Las SCH 40",
+      "ukuran": "4\"",
+      "satuan": "bh",
+      "stok": 49,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 714,
+      "kode_baru": "ELBOW-BS-011",
+      "nama": "Elbow BS Las SCH 40",
+      "ukuran": "2 1/2\"",
+      "satuan": "bh",
+      "stok": 37,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 715,
+      "kode_baru": "TEE-BS-037",
+      "nama": "Tee BS Las SCH 40",
+      "ukuran": "6\" x 2 1/2\"",
+      "satuan": "bh",
+      "stok": 7,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 716,
+      "kode_baru": "TEE-BS-038",
+      "nama": "Tee BS Las Medium",
+      "ukuran": "2 1/2\" x 1 1/2\"",
+      "satuan": "bh",
+      "stok": 12,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 717,
+      "kode_baru": "TEE-BS-039",
+      "nama": "Tee BS Las Medium",
+      "ukuran": "2 1/2\" x 1 1/4\"",
+      "satuan": "bh",
+      "stok": 22,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 718,
+      "kode_baru": "TEE-BS-040",
+      "nama": "Tee BS Las Medium",
+      "ukuran": "2 1/2\" x 1\"",
+      "satuan": "bh",
+      "stok": 29,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 719,
+      "kode_baru": "REDUSER-BS-019",
+      "nama": "Reduser BS Las SC40",
+      "ukuran": "6\" x 4\"",
+      "satuan": "bh",
+      "stok": 11,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 720,
+      "kode_baru": "REDUSER-BS-020",
+      "nama": "Reduser BS Las SC40",
+      "ukuran": "4\" x 2 1/2\"",
+      "satuan": "bh",
+      "stok": 16,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 721,
+      "kode_baru": "REDUSER-BS-021",
+      "nama": "Reduser BS Las SC40",
+      "ukuran": "2 1/2\" x 1 1/2\"",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 722,
+      "kode_baru": "SKUN-KABEL-001",
+      "nama": "Skun Kabel Allmunium DL",
+      "ukuran": "300mm",
+      "satuan": "bh",
+      "stok": 76,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 723,
+      "kode_baru": "SKUN-KABEL-002",
+      "nama": "Skun Kabel Allmunium DL",
+      "ukuran": "185mm",
+      "satuan": "bh",
+      "stok": 12,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 724,
+      "kode_baru": "SKUN-KABEL-003",
+      "nama": "Skun Kabel Allmunium DL",
+      "ukuran": "150mm",
+      "satuan": "bh",
+      "stok": 36,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 725,
+      "kode_baru": "SKUN-KABEL-004",
+      "nama": "Skun Kabel Allmunium DL",
+      "ukuran": "120mm",
+      "satuan": "bh",
+      "stok": 28,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 726,
+      "kode_baru": "SKUN-KABEL-005",
+      "nama": "Skun Kabel Allmunium DL",
+      "ukuran": "70mm",
+      "satuan": "bh",
+      "stok": 14,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 727,
+      "kode_baru": "SKUN-KABEL-006",
+      "nama": "Skun Kabel Allmunium DL",
+      "ukuran": "95mm",
+      "satuan": "bh",
+      "stok": 6,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 728,
+      "kode_baru": "SKUN-TEMBAGA-001",
+      "nama": "Skun Tembaga SC",
+      "ukuran": "50mm",
+      "satuan": "bh",
+      "stok": 12,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 729,
+      "kode_baru": "SKUN-TEMBAGA-002",
+      "nama": "Skun Tembaga SC",
+      "ukuran": "25mm",
+      "satuan": "bh",
+      "stok": 38,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 730,
+      "kode_baru": "SKUN-TEMBAGA-003",
+      "nama": "Skun Tembaga SC",
+      "ukuran": "16mm",
+      "satuan": "bh",
+      "stok": 50,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 731,
+      "kode_baru": "SKUN-TEMBAGA-004",
+      "nama": "Skun Tembaga SC",
+      "ukuran": "10mm",
+      "satuan": "bh",
+      "stok": 102,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 732,
+      "kode_baru": "SKUN-TEMBAGA-005",
+      "nama": "Skun Tembaga SC",
+      "ukuran": "6mm",
+      "satuan": "bh",
+      "stok": 60,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 733,
+      "kode_baru": "VINIL-SKUN-001",
+      "nama": "Vinil Skun Warna Merah",
+      "ukuran": "300mm",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 734,
+      "kode_baru": "VINIL-SKUN-002",
+      "nama": "Vinil Skun Warna Hitam",
+      "ukuran": "300mm",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 735,
+      "kode_baru": "VINIL-SKUN-003",
+      "nama": "Vinil Skun Warna Kuning",
+      "ukuran": "300mm",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 736,
+      "kode_baru": "VINIL-SKUN-004",
+      "nama": "Vinil Skun Warna Biru",
+      "ukuran": "300mm",
+      "satuan": "bh",
+      "stok": 20,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 737,
+      "kode_baru": "VINIL-SKUN-005",
+      "nama": "Vinil Skun Warna Merah",
+      "ukuran": "185mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 738,
+      "kode_baru": "VINIL-SKUN-006",
+      "nama": "Vinil Skun Warna Hitam",
+      "ukuran": "185mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 739,
+      "kode_baru": "VINIL-SKUN-007",
+      "nama": "Vinil Skun Warna Kuning",
+      "ukuran": "185mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 740,
+      "kode_baru": "VINIL-SKUN-008",
+      "nama": "Vinil Skun Warna Biru",
+      "ukuran": "185mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 741,
+      "kode_baru": "VINIL-SKUN-009",
+      "nama": "Vinil Skun Warna Merah",
+      "ukuran": "150mm",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 742,
+      "kode_baru": "VINIL-SKUN-010",
+      "nama": "Vinil Skun Warna Hitam",
+      "ukuran": "150mm",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 743,
+      "kode_baru": "VINIL-SKUN-011",
+      "nama": "Vinil Skun Warna Kuning",
+      "ukuran": "150mm",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 744,
+      "kode_baru": "VINIL-SKUN-012",
+      "nama": "Vinil Skun Warna Biru",
+      "ukuran": "150mm",
+      "satuan": "bh",
+      "stok": 10,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 745,
+      "kode_baru": "VINIL-SKUN-013",
+      "nama": "Vinil Skun Warna Merah",
+      "ukuran": "120mm",
+      "satuan": "bh",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 746,
+      "kode_baru": "VINIL-SKUN-014",
+      "nama": "Vinil Skun Warna Hitam",
+      "ukuran": "120mm",
+      "satuan": "bh",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 747,
+      "kode_baru": "VINIL-SKUN-015",
+      "nama": "Vinil Skun Warna Kuning",
+      "ukuran": "120mm",
+      "satuan": "bh",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 748,
+      "kode_baru": "VINIL-SKUN-016",
+      "nama": "Vinil Skun Warna Biru",
+      "ukuran": "120mm",
+      "satuan": "bh",
+      "stok": 8,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 749,
+      "kode_baru": "SKUN-WARNA-001",
+      "nama": "Skun Warna Hijau",
+      "ukuran": "95mm",
+      "satuan": "bh",
+      "stok": 6,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 750,
+      "kode_baru": "VINIL-SKUN-017",
+      "nama": "Vinil Skun Warna Merah",
+      "ukuran": "70mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 751,
+      "kode_baru": "VINIL-SKUN-018",
+      "nama": "Vinil Skun Warna Hitam",
+      "ukuran": "70mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 752,
+      "kode_baru": "VINIL-SKUN-019",
+      "nama": "Vinil Skun Warna Kuning",
+      "ukuran": "70mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 753,
+      "kode_baru": "VINIL-SKUN-020",
+      "nama": "Vinil Skun Warna Biru",
+      "ukuran": "70mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 754,
+      "kode_baru": "SKUN-WARNA-002",
+      "nama": "Skun Warna Hijau",
+      "ukuran": "70mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 755,
+      "kode_baru": "VINIL-SKUN-021",
+      "nama": "Vinil Skun Warna Merah",
+      "ukuran": "50mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 756,
+      "kode_baru": "VINIL-SKUN-022",
+      "nama": "Vinil Skun Warna Hitam",
+      "ukuran": "50mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 757,
+      "kode_baru": "VINIL-SKUN-023",
+      "nama": "Vinil Skun Warna Kuning",
+      "ukuran": "50mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 758,
+      "kode_baru": "VINIL-SKUN-024",
+      "nama": "Vinil Skun Warna Biru",
+      "ukuran": "50mm",
+      "satuan": "bh",
+      "stok": 5,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 759,
+      "kode_baru": "VINIL-SKUN-025",
+      "nama": "Vinil Skun Warna Merah",
+      "ukuran": "25mm",
+      "satuan": "bh",
+      "stok": 11,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 760,
+      "kode_baru": "VINIL-SKUN-026",
+      "nama": "Vinil Skun Warna Hitam",
+      "ukuran": "25mm",
+      "satuan": "bh",
+      "stok": 11,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 761,
+      "kode_baru": "VINIL-SKUN-027",
+      "nama": "Vinil Skun Warna Kuning",
+      "ukuran": "25mm",
+      "satuan": "bh",
+      "stok": 11,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 762,
+      "kode_baru": "VINIL-SKUN-028",
+      "nama": "Vinil Skun Warna Biru",
+      "ukuran": "25mm",
+      "satuan": "bh",
+      "stok": 11,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 763,
+      "kode_baru": "VINIL-SKUN-029",
+      "nama": "Vinil Skun Warna Merah",
+      "ukuran": "16mm",
+      "satuan": "bh",
+      "stok": 14,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 764,
+      "kode_baru": "VINIL-SKUN-030",
+      "nama": "Vinil Skun Warna Hitam",
+      "ukuran": "16mm",
+      "satuan": "bh",
+      "stok": 14,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 765,
+      "kode_baru": "VINIL-SKUN-031",
+      "nama": "Vinil Skun Warna Kuning",
+      "ukuran": "16mm",
+      "satuan": "bh",
+      "stok": 14,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 766,
+      "kode_baru": "VINIL-SKUN-032",
+      "nama": "Vinil Skun Warna Biru",
+      "ukuran": "16mm",
+      "satuan": "bh",
+      "stok": 14,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 767,
+      "kode_baru": "SKUN-WARNA-003",
+      "nama": "Skun Warna Hijau",
+      "ukuran": "16mm",
+      "satuan": "bh",
+      "stok": 14,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 768,
+      "kode_baru": "VINIL-SKUN-033",
+      "nama": "Vinil Skun Warna Merah",
+      "ukuran": "10mm",
+      "satuan": "bh",
+      "stok": 27,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 769,
+      "kode_baru": "VINIL-SKUN-034",
+      "nama": "Vinil Skun Warna Hitam",
+      "ukuran": "10mm",
+      "satuan": "bh",
+      "stok": 27,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 770,
+      "kode_baru": "VINIL-SKUN-035",
+      "nama": "Vinil Skun Warna Kuning",
+      "ukuran": "10mm",
+      "satuan": "bh",
+      "stok": 27,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 771,
+      "kode_baru": "VINIL-SKUN-036",
+      "nama": "Vinil Skun Warna Biru",
+      "ukuran": "10mm",
+      "satuan": "bh",
+      "stok": 27,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 772,
+      "kode_baru": "SKUN-WARNA-004",
+      "nama": "Skun Warna Hijau",
+      "ukuran": "10mm",
+      "satuan": "bh",
+      "stok": 27,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 773,
+      "kode_baru": "VINIL-SKUN-037",
+      "nama": "Vinil Skun Warna Merah",
+      "ukuran": "6mm",
+      "satuan": "bh",
+      "stok": 16,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 774,
+      "kode_baru": "VINIL-SKUN-038",
+      "nama": "Vinil Skun Warna Hitam",
+      "ukuran": "6mm",
+      "satuan": "bh",
+      "stok": 16,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 775,
+      "kode_baru": "VINIL-SKUN-039",
+      "nama": "Vinil Skun Warna Kuning",
+      "ukuran": "6mm",
+      "satuan": "bh",
+      "stok": 16,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 776,
+      "kode_baru": "VINIL-SKUN-040",
+      "nama": "Vinil Skun Warna Biru",
+      "ukuran": "6mm",
+      "satuan": "bh",
+      "stok": 16,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 777,
+      "kode_baru": "SKUN-WARNA-005",
+      "nama": "Skun Warna Hijau",
+      "ukuran": "6mm",
+      "satuan": "bh",
+      "stok": 16,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 778,
+      "kode_baru": "BESI-UNP-005",
+      "nama": "Besi UNP",
+      "ukuran": "10mm",
+      "satuan": "btg",
+      "stok": 30,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 779,
+      "kode_baru": "CHECK-VALVE-001",
+      "nama": "Check Valve",
+      "ukuran": "4in",
+      "satuan": "bh",
+      "stok": 1,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    },
+    {
+      "id": 780,
+      "kode_baru": "GATE-VALVE-005",
+      "nama": "Gate Valve",
+      "ukuran": "4in",
+      "satuan": "bh",
+      "stok": 7,
+      "kategori": "Material",
+      "sumber_sj": [
+        5
+      ]
+    }
+  ]
+}

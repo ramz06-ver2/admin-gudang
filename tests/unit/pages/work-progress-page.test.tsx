@@ -158,7 +158,9 @@ describe("WorkProgressPage (Superuser Only)", () => {
     // Randomize progress updates zone percentages
     fireEvent.click(screen.getByTestId("btn-randomize-progress"));
     await waitFor(() => {
-      expect(screen.getByTestId("zone-bubble-tamra")).not.toHaveTextContent("0%");
+      expect(screen.getByTestId("zone-bubble-tamra")).not.toHaveTextContent(
+        /(^|\D)0%/,
+      );
     });
 
     // Click a zone inside Final Account modal to jump directly into its drawer

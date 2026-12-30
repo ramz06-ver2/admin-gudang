@@ -20,20 +20,35 @@ export const useProducts = (category?: string) => {
         return [...filtered].sort((a, b) => b.stock - a.stock);
       }
 
-      let query = supabaseClient
-        .from(TABLES.products)
-        .select("*")
-        // ✅ Urutkan berdasarkan stok terbanyak terlebih dahulu
-        .order("stok", { ascending: false })
-        .order("nama", { ascending: true });
+      const PAGE_SIZE = 1000;
+      const allRows: Record<string, unknown>[] = [];
+      let from = 0;
 
-      if (category) {
-        query = query.eq("kategori", category);
+      for (let guard = 0; guard < 50; guard += 1) {
+        let query = supabaseClient
+          .from(TABLES.products)
+          .select("*")
+          // Urutkan berdasarkan stok terbanyak terlebih dahulu
+          .order("stok", { ascending: false })
+          .order("nama", { ascending: true });
+
+        if (category) {
+          query = query.eq("kategori", category);
+        }
+
+        const hasRange = typeof query?.range === "function";
+        const { data: chunk, error } = hasRange
+          ? await query.range(from, from + PAGE_SIZE - 1)
+          : await query;
+
+        if (error) throw error;
+        const rows = (chunk as Record<string, unknown>[] | null) ?? [];
+        allRows.push(...rows);
+        if (!hasRange || rows.length < PAGE_SIZE) break;
+        from += PAGE_SIZE;
       }
 
-      const { data, error } = await query;
-      if (error) throw error;
-      return (data ?? []).map(mapProduct);
+      return allRows.map(mapProduct);
     },
   });
 

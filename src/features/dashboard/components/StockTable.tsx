@@ -1,7 +1,13 @@
 import { useMemo, useState } from "react";
-import { Card, Input, Space, Table, Tag, Typography, theme } from "antd";
-import { InboxOutlined, SearchOutlined } from "@ant-design/icons";
+import { Card, Space, Table, Tag, Typography, theme } from "antd";
+import { InboxOutlined } from "@ant-design/icons";
 import { formatNumber } from "../../../shared/lib/format";
+import {
+  buildSmartSuggestions,
+  composeSmartSearchValue,
+  matchesSmartQuery,
+} from "../../../shared/lib/smartSearch";
+import { SmartSearchInput } from "../../../shared/components/SmartSearchInput";
 import type { Product } from "../../../shared/types";
 
 const { Text } = Typography;
@@ -16,15 +22,41 @@ export const StockTable = ({ products, loading }: Props) => {
   const [search, setSearch] = useState("");
 
   const filteredProducts = useMemo(() => {
-    const q = search.trim().toLowerCase();
-    if (!q) return products;
-    return products.filter(
-      (p) =>
-        p.name.toLowerCase().includes(q) ||
-        (p.size ?? "").toLowerCase().includes(q) ||
-        (p.code ?? "").toLowerCase().includes(q),
+    if (!search.trim()) return products;
+    return products.filter((p) =>
+      matchesSmartQuery(
+        [p.name, p.size, p.specification, p.code, p.category, p.unit],
+        search,
+      ),
     );
   }, [products, search]);
+
+  const suggestions = useMemo(
+    () =>
+      buildSmartSuggestions<Product>({
+        items: products,
+        query: search,
+        getFields: (p) => [
+          p.name,
+          p.size,
+          p.specification,
+          p.code,
+          p.category,
+          p.unit,
+        ],
+        getValue: (p) =>
+          composeSmartSearchValue(p.name, p.size, p.specification),
+        getTitle: (p) => p.name,
+        getSize: (p) => p.size,
+        getSubtitle: (p) =>
+          [p.specification, p.code].filter(Boolean).join(" · ") || null,
+        getBadge: (p) => `${formatNumber(p.stock)} ${p.unit}`,
+        getBadgeColor: (p) => (p.stock > 0 ? "blue" : "red"),
+        getKey: (p) => String(p.id),
+        limit: 10,
+      }),
+    [products, search],
+  );
 
   return (
     <Card
@@ -38,14 +70,15 @@ export const StockTable = ({ products, loading }: Props) => {
         </Space>
       }
       extra={
-        <Input
+        <SmartSearchInput
           size="small"
-          allowClear
-          placeholder="Cari barang / ukuran..."
-          prefix={<SearchOutlined style={{ color: token.colorTextTertiary }} />}
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          style={{ width: 200, borderRadius: 8 }}
+          onChange={setSearch}
+          suggestions={suggestions}
+          placeholder="Cari barang, ukuran, tipe..."
+          ariaLabel="Cari Stok Persediaan Barang"
+          style={{ width: 240 }}
+          popupMatchSelectWidth={340}
         />
       }
       variant="borderless"
@@ -71,7 +104,16 @@ export const StockTable = ({ products, loading }: Props) => {
             dataIndex: "name",
             title: "Nama Barang",
             ellipsis: true,
-            render: (v: string) => <Text strong>{v}</Text>,
+            render: (v: string, r: Product) => (
+              <div style={{ display: "flex", flexDirection: "column" }}>
+                <Text strong>{v}</Text>
+                {r.specification && (
+                  <Text type="secondary" style={{ fontSize: 11 }}>
+                    {r.specification}
+                  </Text>
+                )}
+              </div>
+            ),
           },
           {
             dataIndex: "size",

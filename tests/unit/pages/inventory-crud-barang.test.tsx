@@ -132,4 +132,60 @@ describe("CRUD Barang untuk Admin dan Super User (serta pembatasan User/Unlogin)
     expect(screen.getByRole("button", { name: /Edit Semen Gresik/i })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Hapus Semen Gresik/i })).toBeInTheDocument();
   });
+
+  it("Pencarian pintar Inventory memfilter lintas nama + ukuran + spesifikasi dan menampilkan saran autocomplete", async () => {
+    const multiProducts: Product[] = [
+      ...initialProducts,
+      {
+        id: 2,
+        code: "PIPA-BS-006",
+        name: "Pipa BS SCH 40",
+        size: '6"',
+        specification: "Spindo",
+        category: "Material",
+        categoryId: null,
+        unit: "btg",
+        stock: 40,
+        minStock: 5,
+        costPrice: 0,
+        createdAt: "2026-10-01T00:00:00Z",
+      },
+      {
+        id: 3,
+        code: "CONDUIT-001",
+        name: "Pipa Conduit",
+        size: "20mm",
+        specification: "Andaru",
+        category: "Material",
+        categoryId: null,
+        unit: "btg",
+        stock: 300,
+        minStock: 10,
+        costPrice: 0,
+        createdAt: "2026-10-01T00:00:00Z",
+      },
+    ];
+
+    render(
+      <InventoryTable type="stock" dataSource={multiProducts} role="user" />,
+      { wrapper: Wrapper },
+    );
+
+    const searchInput = screen.getByLabelText("Cari Barang Inventory");
+
+    // Cari "pipa bs 6..." -> cocok dengan Pipa BS SCH 40 ukuran 6"
+    fireEvent.change(searchInput, { target: { value: "pipa bs 6..." } });
+    await waitFor(() => {
+      expect(screen.getAllByText("Pipa BS SCH 40").length).toBeGreaterThan(0);
+      expect(screen.queryByText("Semen Gresik")).not.toBeInTheDocument();
+      expect(screen.queryByText("Pipa Conduit")).not.toBeInTheDocument();
+    });
+
+    // Cari "pipa conduit andaru" -> cocok dengan Pipa Conduit spesifikasi Andaru
+    fireEvent.change(searchInput, { target: { value: "pipa conduit andaru" } });
+    await waitFor(() => {
+      expect(screen.getAllByText("Pipa Conduit").length).toBeGreaterThan(0);
+      expect(screen.queryByText("Pipa BS SCH 40")).not.toBeInTheDocument();
+    });
+  });
 });

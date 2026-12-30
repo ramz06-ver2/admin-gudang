@@ -1,6 +1,7 @@
 // src/features/spb/spb-monitoring/components/MonitoringSPBToolbar.tsx
-import { Input, Segmented, Select, Space, Typography, theme } from "antd";
-import { SearchOutlined } from "@ant-design/icons";
+import { Segmented, Select, Space, Typography, theme } from "antd";
+import { SmartSearchInput } from "../../../../shared/components/SmartSearchInput";
+import type { SmartSuggestionItem } from "../../../../shared/lib/smartSearch";
 import { RESTRICTED_FILTER_LABEL } from "../accessRules";
 import type { FilterType, SearchMode, SortBy } from "../types";
 
@@ -11,6 +12,7 @@ export interface MonitoringSPBToolbarProps {
   onSearchModeChange: (mode: SearchMode) => void;
   searchTerm: string;
   onSearchTermChange: (value: string) => void;
+  suggestions?: SmartSuggestionItem[];
   filter: FilterType;
   onFilterChange: (filter: FilterType) => void;
   sortBy: SortBy;
@@ -25,6 +27,7 @@ export const MonitoringSPBToolbar = ({
   onSearchModeChange,
   searchTerm,
   onSearchTermChange,
+  suggestions = [],
   filter,
   onFilterChange,
   sortBy,
@@ -68,26 +71,32 @@ export const MonitoringSPBToolbar = ({
           justifyContent: "space-between",
         }}
       >
-        <Space.Compact style={{ flex: "1 1 280px", maxWidth: 440 }}>
+        <Space.Compact style={{ flex: "1 1 300px", maxWidth: 480 }}>
           <Select<SearchMode>
             value={searchMode}
             onChange={onSearchModeChange}
-            style={{ width: 130 }}
+            style={{ width: 135 }}
             aria-label="Mode Pencarian"
           >
             <Select.Option value="no">No / Judul</Select.Option>
             <Select.Option value="barang">Nama Barang</Select.Option>
           </Select>
-          <Input
+          <SmartSearchInput
+            value={searchTerm}
+            onChange={onSearchTermChange}
+            suggestions={suggestions}
             placeholder={
               searchMode === "no"
                 ? "Cari No SPB/PO/SJ..."
-                : "Cari Nama Barang..."
+                : "Cari Nama Barang, ukuran, merk..."
             }
-            prefix={<SearchOutlined style={{ color: token.colorTextTertiary }} />}
-            value={searchTerm}
-            onChange={(e) => onSearchTermChange(e.target.value)}
-            allowClear
+            ariaLabel={
+              searchMode === "no"
+                ? "Cari No SPB PO SJ"
+                : "Cari Nama Barang Monitoring SPB"
+            }
+            style={{ flex: 1, minWidth: 180 }}
+            popupMatchSelectWidth={380}
           />
         </Space.Compact>
 

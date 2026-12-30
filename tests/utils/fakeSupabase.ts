@@ -4,7 +4,20 @@ export type Row = Record<string, any>;
 
 export interface QueryCall {
   table: string;
-  method: "select" | "eq" | "is" | "in" | "single" | "insert" | "update" | "delete" | "order" | "limit" | "range";
+  method:
+    | "select"
+    | "eq"
+    | "is"
+    | "in"
+    | "gte"
+    | "lte"
+    | "single"
+    | "insert"
+    | "update"
+    | "delete"
+    | "order"
+    | "limit"
+    | "range";
   args: unknown[];
 }
 
@@ -252,6 +265,8 @@ export const fakeSupabaseClient = {
       eq(col: string, val: unknown) { log("eq", [col, val]); filters.push((r) => r[col] != null && sameValue(r[col], val)); return builder; },
       is(col: string, val: unknown) { log("is", [col, val]); filters.push((r) => (r[col] ?? null) === val); return builder; },
       in(col: string, vals: unknown[]) { log("in", [col, vals]); const set = new Set(vals.map(String)); filters.push((r) => r[col] != null && set.has(String(r[col]))); return builder; },
+      gte(col: string, val: unknown) { log("gte", [col, val]); filters.push((r) => r[col] != null && String(r[col]) >= String(val)); return builder; },
+      lte(col: string, val: unknown) { log("lte", [col, val]); filters.push((r) => r[col] != null && String(r[col]) <= String(val)); return builder; },
       order(...args: unknown[]) { log("order", args); return builder; },
       limit(...args: unknown[]) { log("limit", args); return builder; },
       range(from: number, to: number) { log("range", [from, to]); rangeWindow = [from, to]; return builder; },

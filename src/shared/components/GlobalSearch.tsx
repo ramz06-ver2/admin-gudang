@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
-import { Input, Modal, Spin, Empty, Tag, Typography } from "antd";
+import { Input, Modal, Spin, Empty, Tag, Typography, theme } from "antd";
 import { SearchOutlined } from "@ant-design/icons";
 import { useKeyboardShortcut } from "../hooks/useKeyboardShortcut";
 import { useDebounce } from "../hooks/useDebounce";
@@ -11,12 +11,13 @@ const { Text } = Typography;
 
 export const GlobalSearch = () => {
   const navigate = useNavigate();
+  const { token } = theme.useToken();
   const [open, setOpen] = useState(false);
   const [keyword, setKeyword] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const debouncedKeyword = useDebounce(keyword, 250);
+  const debouncedKeyword = useDebounce(keyword, 200);
   const { products, isLoading } = useProductSearch(debouncedKeyword);
 
   useEffect(() => {
@@ -39,7 +40,7 @@ export const GlobalSearch = () => {
     [navigate],
   );
 
-  // ⌨️ Ctrl+K → buka palette pencarian global
+  // Ctrl+K -> buka palette pencarian global
   useKeyboardShortcut({
     key: "k",
     ctrlKey: true,
@@ -70,17 +71,22 @@ export const GlobalSearch = () => {
       onCancel={() => setOpen(false)}
       footer={null}
       closable={false}
-      width={560}
-      destroyOnClose
+      width={580}
+      destroyOnHidden
       styles={{ body: { padding: 0 } }}
       style={{ top: 80 }}
     >
-      <div style={{ padding: 12, borderBottom: "1px solid #f0f0f0" }}>
+      <div
+        style={{
+          padding: 12,
+          borderBottom: `1px solid ${token.colorBorderSecondary}`,
+        }}
+      >
         <Input
           ref={inputRef as never}
           size="large"
-          prefix={<SearchOutlined />}
-          placeholder="Cari produk berdasarkan nama atau kode (Ctrl+K)..."
+          prefix={<SearchOutlined style={{ color: token.colorTextTertiary }} />}
+          placeholder='Cari barang, ukuran, tipe (cth: "pipa bs 6", Ctrl+K)...'
           value={keyword}
           onChange={(e) => setKeyword(e.target.value)}
           onKeyDown={handleKeyDown}
@@ -89,7 +95,7 @@ export const GlobalSearch = () => {
         />
       </div>
 
-      <div style={{ maxHeight: 360, overflowY: "auto", padding: 8 }}>
+      <div style={{ maxHeight: 380, overflowY: "auto", padding: 8 }}>
         {isLoading && (
           <div style={{ textAlign: "center", padding: 24 }}>
             <Spin />
@@ -118,23 +124,46 @@ export const GlobalSearch = () => {
                 alignItems: "center",
                 justifyContent: "space-between",
                 gap: 12,
-                background: index === activeIndex ? "#e6f4ff" : "transparent",
+                background:
+                  index === activeIndex
+                    ? token.colorPrimaryBg
+                    : "transparent",
+                transition: "background 0.15s ease",
               }}
             >
               <div style={{ minWidth: 0, flex: 1 }}>
-                <div style={{ fontWeight: 500, fontSize: 14 }}>
-                  {product.name}{" "}
+                <div
+                  style={{
+                    fontWeight: 600,
+                    fontSize: 14,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 6,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <span>{product.name}</span>
                   {product.size && (
-                    <Text type="secondary" style={{ fontSize: 12 }}>
-                      ({product.size})
-                    </Text>
+                    <Tag
+                      style={{
+                        margin: 0,
+                        fontSize: 11,
+                        borderRadius: 5,
+                        background: token.colorFillTertiary,
+                        borderColor: token.colorBorderSecondary,
+                      }}
+                    >
+                      {product.size}
+                    </Tag>
                   )}
                 </div>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  {product.code} · Stok: {product.stock} {product.unit}
+                  {[product.specification, product.code, `Stok: ${product.stock} ${product.unit}`]
+                    .filter(Boolean)
+                    .join(" · ")}
                 </Text>
               </div>
-              <Tag color="blue" style={{ margin: 0 }}>
+              <Tag color="blue" style={{ margin: 0, borderRadius: 6 }}>
                 Tambah Stok
               </Tag>
             </div>
@@ -144,11 +173,11 @@ export const GlobalSearch = () => {
       <div
         style={{
           padding: "8px 16px",
-          borderTop: "1px solid #f0f0f0",
+          borderTop: `1px solid ${token.colorBorderSecondary}`,
           display: "flex",
           gap: 16,
           fontSize: 12,
-          color: "#8c8c8c",
+          color: token.colorTextTertiary,
         }}
       >
         <span>↑↓ navigasi</span>

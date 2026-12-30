@@ -1,4 +1,5 @@
 // src/features/spb/utils/filterAndSortSpb.ts
+import { matchesSmartQuery } from "../../../../shared/lib/smartSearch";
 import type { SPBDocumentGroup } from "../../../../shared/types";
 import type { FilterType, SearchMode, SortBy } from "../types";
 import { getNumberFromStr } from "./statusHelpers";
@@ -32,10 +33,10 @@ export const filterAndSortSpbDocuments = ({
   sortBy,
   localTitles,
 }: FilterAndSortParams): SPBDocumentGroup[] => {
-  const searchLower = searchTerm.toLowerCase();
+  const hasSearch = searchTerm.trim().length > 0;
 
   const filtered = data.filter((item) => {
-    let matchesSearch = false;
+    let matchesSearch = true;
 
     const spbKey = item.spbNo
       ? buildLocalTitleKey("spb", item.spbNo, item.spbTitle)
@@ -53,32 +54,28 @@ export const filterAndSortSpbDocuments = ({
         ? localTitles[poKey]
         : item.poTitle) || "";
 
-    if (searchMode === "no") {
-      const matchSpb = String(item.spbNo || "")
-        .toLowerCase()
-        .includes(searchLower);
-      const matchTitle = String(spbTitle).toLowerCase().includes(searchLower);
-      const matchPo = String(item.poNo || "")
-        .toLowerCase()
-        .includes(searchLower);
-      const matchPoTitle = String(poTitle).toLowerCase().includes(searchLower);
-      const matchSj = String(item.suratJalanNo || "")
-        .toLowerCase()
-        .includes(searchLower);
-
-      matchesSearch =
-        !searchTerm ||
-        matchSpb ||
-        matchTitle ||
-        matchPo ||
-        matchPoTitle ||
-        matchSj;
-    } else {
-      matchesSearch =
-        !searchTerm ||
-        !!item.itemNames?.some((name) =>
-          String(name).toLowerCase().includes(searchLower),
+    if (hasSearch) {
+      if (searchMode === "no") {
+        matchesSearch = matchesSmartQuery(
+          [item.spbNo, spbTitle, item.poNo, poTitle, item.suratJalanNo],
+          searchTerm,
         );
+      } else {
+        const hasDetailedItems =
+          Array.isArray(item.itemDetails) && item.itemDetails.length > 0;
+        if (hasDetailedItems) {
+          matchesSearch = item.itemDetails!.some((detail) =>
+            matchesSmartQuery(
+              [detail.name, detail.size, detail.merk, detail.specification],
+              searchTerm,
+            ),
+          );
+        } else {
+          matchesSearch = Boolean(
+            item.itemNames?.some((name) => matchesSmartQuery([name], searchTerm)),
+          );
+        }
+      }
     }
 
     if (!matchesSearch) return false;
@@ -89,8 +86,6 @@ export const filterAndSortSpbDocuments = ({
       case "Belum di PO":
         return (!item.poNo || item.poNo === "-") && item.status === "Belum PO";
       case "Sudah di PO":
-        // 🔧 PERBAIKAN: Hanya tampilkan yang statusnya murni "Sudah PO"
-        // Jangan tampilkan yang sudah "Datang" atau "Selesai"
         return item.status === "Sudah PO";
       case "Datang":
         return item.status === "Datang" || item.status === "Selesai";

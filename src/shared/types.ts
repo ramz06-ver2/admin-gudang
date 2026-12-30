@@ -97,11 +97,15 @@ export interface Person {
   name: string;
   teamId?: string;
 }
+export interface JobType {
+  id: string;
+  name: string;
+}
 export interface Workplace {
   id: string;
   name: string;
 }
-export type SetupStep = "workplace" | "person" | "done";
+export type SetupStep = "person" | "job" | "workplace" | "done";
 
 export interface EntryLine {
   itemId: number;
@@ -132,10 +136,19 @@ export interface DashboardStats {
   totalStock: number;
   todayInbound: number;
   todayOutbound: number;
+  inbound30Days?: number;
+  outbound30Days?: number;
 }
 export interface StockInChartItem {
   date: string;
   total: number;
+}
+
+export interface SPBDocumentItemSummary {
+  name: string;
+  size?: string | null;
+  merk?: string | null;
+  specification?: string | null;
 }
 
 export interface SPBDocumentGroup {
@@ -154,6 +167,7 @@ export interface SPBDocumentGroup {
   sortNumber: number;
   status?: string;
   itemNames?: string[];
+  itemDetails?: SPBDocumentItemSummary[];
 }
 
 export interface SPBItemDetail {

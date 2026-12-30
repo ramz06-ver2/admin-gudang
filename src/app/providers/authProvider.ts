@@ -2,6 +2,7 @@ import type { AuthProvider, AuthActionResponse, CheckResponse } from "@refinedev
 import { supabaseClient } from "../../shared/lib/supabaseClient";
 import type { UserRole } from "../../shared/types";
 import { registerAccountRequest } from "../../features/auth/accountRequests";
+import { reportErrorToServer, resolveHttpStatus } from "../../shared/lib/httpError";
 import {
   isAuthenticatedRole,
   normalizeRoleKey,
@@ -42,10 +43,15 @@ const fetchRoleFromProfile = async (userId: string): Promise<UserRole | null> =>
       .select("role")
       .eq("id", userId)
       .single();
-    if (error || !data || !data.role) return null;
+    if (error) {
+      reportErrorToServer(error, "authProvider.fetchRoleFromProfile");
+      return null;
+    }
+    if (!data || !data.role) return null;
     const roleKey = normalizeRoleKey(data.role);
     return isAuthenticatedRole(roleKey) ? roleKey : null;
-  } catch {
+  } catch (err) {
+    reportErrorToServer(err, "authProvider.fetchRoleFromProfile");
     return null;
   }
 };
@@ -80,22 +86,53 @@ const loginError = (message: string): AuthActionResponse => ({
 export const authProvider: AuthProvider = {
   // Terima 'email' atau 'username' agar kompatibel dengan test & UI
   login: async ({ email, username, password }): Promise<AuthActionResponse> => {
-    const loginInput = username || email;
+    const loginInput = String(username || email || "").trim();
 
-    if (!loginInput || !password) return loginError("Username dan password wajib diisi");
+    if (!loginInput || !password) {
+      return loginError("Username dan password wajib diisi");
+    }
 
     const loginEmail = formatUsernameToEmail(loginInput);
 
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email: loginEmail,
-      password,
-    });
+    let data: Awaited<ReturnType<typeof supabaseClient.auth.signInWithPassword>>["data"];
+    let error: Awaited<ReturnType<typeof supabaseClient.auth.signInWithPassword>>["error"];
 
-    if (error || !data?.user) return loginError("Username atau password salah");
+    try {
+      const res = await supabaseClient.auth.signInWithPassword({
+        email: loginEmail,
+        password,
+      });
+      data = res.data;
+      error = res.error;
+    } catch (err) {
+      reportErrorToServer(err, "authProvider.login");
+      const status = resolveHttpStatus(err, 503);
+      return loginError(`HTTP ${status} — Tidak dapat terhubung ke layanan autentikasi.`);
+    }
+
+    if (error || !data?.user) {
+      if (error) {
+        reportErrorToServer(error, "authProvider.login");
+        const status = resolveHttpStatus(error, 401);
+        if (status >= 500 || status === 429) {
+          return loginError(
+            status === 429
+              ? "HTTP 429 — Terlalu banyak percobaan login. Silakan tunggu sebentar."
+              : `HTTP ${status} — Layanan autentikasi sedang bermasalah.`,
+          );
+        }
+      }
+      return loginError("Username atau password salah");
+    }
 
     const role = await fetchRoleFromProfile(data.user.id);
 
     if (!role) {
+      reportErrorToServer(
+        new Error(`Role tidak ditemukan atau belum disetujui untuk user ${data.user.id}`),
+        "authProvider.login:missingRole",
+        403,
+      );
       await supabaseClient.auth.signOut();
       setStoredUser(null);
       return loginError("Akun Anda masih menunggu persetujuan Super User atau belum diberi role.");

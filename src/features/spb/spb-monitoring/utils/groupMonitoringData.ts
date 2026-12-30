@@ -1,5 +1,8 @@
 // src/features/spb/utils/groupMonitoringData.ts
-import type { SPBDocumentGroup } from "../../../../shared/types";
+import type {
+  SPBDocumentGroup,
+  SPBDocumentItemSummary,
+} from "../../../../shared/types";
 import {
   filterVisibleSpbRows,
   isRestrictedSpbStatus,
@@ -24,8 +27,24 @@ interface InternalGroup {
   poSet: Set<string>;
   completedItems: number;
   itemNames: Set<string>;
+  itemDetails: Map<string, SPBDocumentItemSummary>;
   firstItemName: string | null;
 }
+
+const addItemDetail = (
+  group: InternalGroup,
+  detail: SPBDocumentItemSummary,
+) => {
+  const key = [
+    detail.name.trim().toLowerCase(),
+    (detail.size ?? "").trim().toLowerCase(),
+    (detail.merk ?? "").trim().toLowerCase(),
+    (detail.specification ?? "").trim().toLowerCase(),
+  ].join("|");
+  if (!group.itemDetails.has(key)) {
+    group.itemDetails.set(key, detail);
+  }
+};
 
 const buildSpbGroupKey = (
   spbNo: string | null,
@@ -170,6 +189,7 @@ export const groupMonitoringData = ({
         poSet: new Set<string>(),
         completedItems: 0,
         itemNames: new Set<string>(),
+        itemDetails: new Map<string, SPBDocumentItemSummary>(),
         firstItemName: null,
       });
     }
@@ -193,6 +213,12 @@ export const groupMonitoringData = ({
     const itemName = toStrOrNull(row.nama_barang_spb);
     if (itemName) {
       group.itemNames.add(itemName);
+      addItemDetail(group, {
+        name: itemName,
+        size: toStrOrNull(row.ukuran),
+        merk: toStrOrNull(row.merk),
+        specification: toStrOrNull(row.spesifikasi_teknis),
+      });
       if (!group.firstItemName) group.firstItemName = itemName;
     }
 
@@ -275,6 +301,7 @@ export const groupMonitoringData = ({
         poSet: new Set([poNo || ""]),
         completedItems: 0,
         itemNames: new Set<string>(),
+        itemDetails: new Map<string, SPBDocumentItemSummary>(),
         firstItemName: null,
       });
     }
@@ -292,6 +319,10 @@ export const groupMonitoringData = ({
     const itemName = toStrOrNull(p.nama_barang_po);
     if (itemName) {
       group.itemNames.add(itemName);
+      addItemDetail(group, {
+        name: itemName,
+        merk: toStrOrNull(p.nama_supplier),
+      });
       if (!group.firstItemName) group.firstItemName = itemName;
     }
 
@@ -360,6 +391,7 @@ export const groupMonitoringData = ({
         poSet: new Set<string>(poNo ? [poNo] : []),
         completedItems: 0,
         itemNames: new Set<string>(),
+        itemDetails: new Map<string, SPBDocumentItemSummary>(),
         firstItemName: null,
       });
     }
@@ -370,6 +402,11 @@ export const groupMonitoringData = ({
     if (sj.nama_barang) {
       const sjName = String(sj.nama_barang);
       group.itemNames.add(sjName);
+      addItemDetail(group, {
+        name: sjName,
+        size: toStrOrNull(sj.ukuran),
+        specification: toStrOrNull(sj.spesifikasi),
+      });
       if (!group.firstItemName) group.firstItemName = sjName;
     }
 
@@ -416,6 +453,7 @@ export const groupMonitoringData = ({
       sortNumber:
         getSortNumber(g.data.spbNo) + getSortNumber(combinedPo) * 0.01,
       itemNames: Array.from(g.itemNames),
+      itemDetails: Array.from(g.itemDetails.values()),
     };
   });
 

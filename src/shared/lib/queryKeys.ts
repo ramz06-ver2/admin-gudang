@@ -42,7 +42,8 @@ export const QUERY_KEYS = {
     onlyToday: boolean,
     breakdown: boolean | undefined,
     limit: number,
-  ) => ["stock-exits", onlyToday, breakdown, limit] as const,
+    days?: number,
+  ) => ["stock-exits", onlyToday, breakdown, limit, days ?? null] as const,
 
   persons: ["persons"] as const,
 

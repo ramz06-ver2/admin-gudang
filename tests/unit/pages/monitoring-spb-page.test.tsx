@@ -275,4 +275,69 @@ describe("MonitoringSPBPage - Fitur Pencarian, Filter, Sorting, dan Edit Judul",
 
     errorSpy.mockRestore();
   });
+
+  it("pencarian pintar mode Nama Barang mencocokkan nama + ukuran + merk (mis. 'pipa bs 6...' & 'pipa conduit andaru')", async () => {
+    mockUseMonitoringSPB.mockReturnValue({
+      data: [
+        {
+          id: "SPB_76::Hydrant",
+          spbNo: "76",
+          spbTitle: "Material Hydrant",
+          poNo: "97",
+          poTitle: "Material Hydrant",
+          suratJalanNo: null,
+          date: "2026-11-15",
+          itemsCount: 2,
+          sortNumber: 76,
+          status: "Sudah PO",
+          itemNames: ["Pipa BS SCH 40"],
+          itemDetails: [
+            { name: "Pipa BS SCH 40", size: '6"', merk: "Spindo", specification: "Black Steel" },
+          ],
+        },
+        {
+          id: "SPB_88::Elektrikal",
+          spbNo: "88",
+          spbTitle: "Material Elektrikal",
+          poNo: "110",
+          poTitle: "Material Elektrikal",
+          suratJalanNo: null,
+          date: "2026-11-20",
+          itemsCount: 1,
+          sortNumber: 88,
+          status: "Datang",
+          itemNames: ["Pipa Conduit"],
+          itemDetails: [
+            { name: "Pipa Conduit", size: "20mm", merk: "Andaru", specification: "PVC Conduit" },
+          ],
+        },
+      ] as any,
+      isLoading: false,
+      error: null,
+      refetch: vi.fn(),
+    });
+
+    render(<MonitoringSPBPage />, { wrapper: Wrapper });
+
+    const modeSelect = document.querySelector(
+      '.ant-select[aria-label="Mode Pencarian"] .ant-select-selector',
+    )!;
+    fireEvent.mouseDown(modeSelect);
+    fireEvent.click(screen.getByText("Nama Barang"));
+
+    const searchInput = screen.getByPlaceholderText(/Cari Nama Barang/i);
+
+    fireEvent.change(searchInput, { target: { value: "pipa bs 6..." } });
+    const mainGrid = document.querySelector(".ant-row") as HTMLElement;
+    await waitFor(() => {
+      expect(within(mainGrid).getByText("76")).toBeInTheDocument();
+      expect(within(mainGrid).queryByText("88")).not.toBeInTheDocument();
+    });
+
+    fireEvent.change(searchInput, { target: { value: "pipa conduit andaru" } });
+    await waitFor(() => {
+      expect(within(mainGrid).getByText("88")).toBeInTheDocument();
+      expect(within(mainGrid).queryByText("76")).not.toBeInTheDocument();
+    });
+  });
 });
