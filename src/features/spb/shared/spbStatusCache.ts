@@ -29,6 +29,7 @@ import {
   mapSpbRow,
   type Row,
 } from "../spb-monitoring/utils/mapDetailRows";
+import { invalidateBqCoverageCache } from "../analytics-spb/cache/bqCoverageCache";
 
 export type SpbStatusSource = "spb" | "po" | "sj";
 type CacheScope = "restricted" | "public";
@@ -57,8 +58,8 @@ export interface SpbStatusCache {
   entries: SpbStatusEntry[];
 }
 
-const CACHE_VERSION = 2;
-const LEGACY_VERSIONS = [1];
+const CACHE_VERSION = 3;
+const LEGACY_VERSIONS = [1, 2];
 export const SPB_STATUS_CACHE_TTL_MS = 5 * 60 * 1000;
 const storageKey = (scope: CacheScope, version = CACHE_VERSION) =>
   `spb-status-cache:v${version}:${scope}`;
@@ -362,6 +363,7 @@ export const invalidateSpbStatusCache = () => {
   purgeLegacyStorage();
   removeStorage("restricted");
   removeStorage("public");
+  invalidateBqCoverageCache();
 };
 
 export const isArrivedStatus = (status: string): boolean =>
@@ -380,10 +382,11 @@ export const selectSpbOnlyEntries = (cache: SpbStatusCache): SpbStatusEntry[] =>
 
 /**
  * Khusus Timeline "Barang Datang" pada Analitik:
- * - Mengutamakan seluruh baris aktual pada Surat Jalan (`sumber === "sj"`) yang sudah datang
- *   (mis. Surat Jalan No 1 = 148 barang pada 2026-07-28, No 2 = 54 barang pada 2026-09-05, No 3 = 138 barang pada 2026-10-24).
- * - Ditambah baris SPB (`sumber === "spb"`) yang sudah datang secara langsung namun TIDAK tercatat di Surat Jalan mana pun,
- *   sehingga tidak ada barang yang terlewat maupun terhitung ganda.
+ * - Ketika data Surat Jalan (`sumber === "sj"`) tersedia, gunakan HANYA baris Surat Jalan
+ *   agar jumlah titik kedatangan pada timeline 100% sesuai dengan Surat Jalan aktual
+ *   (mis. 5 Surat Jalan = tepat 5 titik kedatangan, tidak terhitung ganda atau muncul
+ *   tanggal tambahan dari `spb.material_datang_tgl` yang belum ter-link ke SJ).
+ * - Fallback ke baris SPB (`sumber === "spb"`) hanya bila belum ada data Surat Jalan sama sekali.
  */
 export const selectArrivalEntries = (cache: SpbStatusCache): SpbStatusEntry[] => {
   const sjArrivals = cache.entries.filter(
@@ -394,18 +397,15 @@ export const selectArrivalEntries = (cache: SpbStatusCache): SpbStatusEntry[] =>
       !!e.tglDatang,
   );
 
-  const coveredSpbIds = new Set<number>(
-    sjArrivals.map((e) => e.idSpb).filter((id): id is number => id !== null),
-  );
+  if (sjArrivals.length > 0) {
+    return sjArrivals;
+  }
 
-  const directSpbArrivals = cache.entries.filter(
+  return cache.entries.filter(
     (e) =>
       e.sumber === "spb" &&
       !e.keterangan &&
       isArrivedStatus(e.status) &&
-      !!e.tglDatang &&
-      (e.idSpb === null || !coveredSpbIds.has(e.idSpb)),
+      !!e.tglDatang,
   );
-
-  return [...sjArrivals, ...directSpbArrivals];
 };

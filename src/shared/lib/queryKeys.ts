@@ -80,6 +80,10 @@ export const QUERY_KEYS = {
   spbAnalytics: (canViewRestricted: boolean) =>
     ["spb-analytics", canViewRestricted] as const,
 
+  bqCoverageAll: ["bq-coverage"] as const,
+  bqCoverage: (canViewRestricted: boolean) =>
+    ["bq-coverage", canViewRestricted] as const,
+
   workProgress: ["work-progress"] as const,
 } as const;
 
@@ -136,6 +140,7 @@ export const MUTATION_INVALIDATION_MAP: Record<
     QUERY_KEYS.spbItemAll,
     QUERY_KEYS.spbItemDetailAll,
     QUERY_KEYS.spbAnalyticsAll,
+    QUERY_KEYS.bqCoverageAll,
   ],
 };
 

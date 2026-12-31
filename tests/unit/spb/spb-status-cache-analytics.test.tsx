@@ -188,12 +188,73 @@ describe("Sistem Caching Enterprise & Akurasi SPB Status Cache (SJ 1 = 148 Baran
     expect(pointSj1?.value).toBe(148);
     expect(pointSj2?.value).toBe(54);
     expect(pointSj3?.value).toBe(138);
+
+    // Pastikan jumlah titik kedatangan pada timeline SAMA PERSIS dengan jumlah tanggal Surat Jalan aktual
+    const expectedDistinctSjDates = new Set(
+      (tabelSuratJalan as any[])
+        .map((sj) => sj.material_datang_tgl || sj.tanggal_surat_jalan)
+        .filter(Boolean),
+    );
+    expect(barangDatangPoints).toHaveLength(expectedDistinctSjDates.size);
   });
 
-  it("5. Isolasi cache publik vs restricted serta pembersihan otomatis cache legacy v1", async () => {
+  it("4b. 5 Surat Jalan menghasilkan TEPAT 5 titik kedatangan di timeline (tidak ditambah tanggal SPB yang belum ter-link)", async () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        id: "su-1",
+        email: "super@perusahaan.com",
+        name: "Superuser",
+        role: "superuser",
+      }),
+    );
+
+    // 5 Surat Jalan di 5 tanggal berbeda + 4 baris SPB dengan tanggal kedatangan berbeda yang tidak ter-link ke SJ
+    fakeDb.tables.spb = [
+      { id: 1, no_spb: "1", nama_barang_spb: "A", status: "sudah di proses", material_datang_tgl: "2026-08-01", material_datang_qty: 1, qty_permintaan: 1 },
+      { id: 2, no_spb: "2", nama_barang_spb: "B", status: "sudah di proses", material_datang_tgl: "2026-08-13", material_datang_qty: 1, qty_permintaan: 1 },
+      { id: 3, no_spb: "3", nama_barang_spb: "C", status: "sudah di proses", material_datang_tgl: "2026-08-24", material_datang_qty: 1, qty_permintaan: 1 },
+      { id: 4, no_spb: "4", nama_barang_spb: "D", status: "sudah di proses", material_datang_tgl: "2026-09-09", material_datang_qty: 1, qty_permintaan: 1 },
+    ];
+    fakeDb.tables.po = [];
+    fakeDb.tables.surat_jalan = [
+      { id: 1, no_surat_jalan: "1", nama_barang: "Item SJ 1", material_datang_tgl: "2026-07-28", material_datang_qty: 10 },
+      { id: 2, no_surat_jalan: "2", nama_barang: "Item SJ 2", material_datang_tgl: "2026-09-05", material_datang_qty: 5 },
+      { id: 3, no_surat_jalan: "3", nama_barang: "Item SJ 3", material_datang_tgl: "2026-10-24", material_datang_qty: 8 },
+      { id: 4, no_surat_jalan: "4", nama_barang: "Item SJ 4", material_datang_tgl: "2026-10-30", material_datang_qty: 6 },
+      { id: 5, no_surat_jalan: "5", nama_barang: "Item SJ 5", material_datang_tgl: "2026-12-03", material_datang_qty: 12 },
+    ];
+
+    const qc = createAppQueryClient();
+    const { result } = renderHook(() => useSpbAnalytics(), {
+      wrapper: createWrapper(qc),
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+
+    const arrivalPoints = result.current.data!.lineData.filter(
+      (p) => p.type === "Barang Datang",
+    );
+    expect(arrivalPoints).toHaveLength(5);
+    expect(result.current.data!.arrivalShipmentCount).toBe(5);
+    expect(arrivalPoints.map((p) => p.rawDate)).toEqual([
+      "2026-07-28",
+      "2026-09-05",
+      "2026-10-24",
+      "2026-10-30",
+      "2026-12-03",
+    ]);
+    expect(arrivalPoints[0].suratJalanNumbers).toEqual(["1"]);
+  });
+
+  it("5. Isolasi cache publik vs restricted serta pembersihan otomatis cache legacy v1/v2", async () => {
     localStorage.setItem(
       "spb-status-cache:v1:public",
       JSON.stringify({ version: 1, scope: "public", savedAt: Date.now(), entries: [] }),
+    );
+    localStorage.setItem(
+      "spb-status-cache:v2:public",
+      JSON.stringify({ version: 2, scope: "public", savedAt: Date.now(), entries: [] }),
     );
 
     fakeDb.tables.spb = [
@@ -208,7 +269,8 @@ describe("Sistem Caching Enterprise & Akurasi SPB Status Cache (SJ 1 = 148 Baran
     const publicCache = await getSpbStatusCache({ canViewRestricted: false });
     expect(selectSpbOnlyEntries(publicCache)).toHaveLength(1);
     expect(localStorage.getItem("spb-status-cache:v1:public")).toBeNull();
-    expect(localStorage.getItem("spb-status-cache:v2:restricted")).toBeNull();
+    expect(localStorage.getItem("spb-status-cache:v2:public")).toBeNull();
+    expect(localStorage.getItem("spb-status-cache:v3:restricted")).toBeNull();
   });
 });
 

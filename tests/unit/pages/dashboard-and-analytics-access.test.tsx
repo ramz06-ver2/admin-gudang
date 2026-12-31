@@ -188,12 +188,31 @@ describe("DashboardPage (KPI 30 Hari + Barang Keluar Hari Ini) & Akses Analitik 
     expect(suAcl.can).toBe(true);
 
     const suBtn = renderWithProviders(<SpbAnalyticsButton />);
-    expect(screen.getByTestId("spb-analytics-button")).toBeInTheDocument();
+    const fab = screen.getByTestId("spb-analytics-button");
+    expect(fab).toBeInTheDocument();
+
+    // Klik lingkaran grafik menampilkan 2 pilihan: Grafik Kedatangan Barang & Presentase SPB
+    fireEvent.pointerDown(fab, { pointerId: 1, clientX: 900, clientY: 500, button: 0 });
+    fireEvent.pointerUp(fab, { pointerId: 1, clientX: 900, clientY: 500, button: 0 });
+    expect(screen.getByTestId("spb-menu-arrival-chart")).toHaveTextContent(
+      "Grafik Kedatangan Barang",
+    );
+    expect(screen.getByTestId("spb-menu-spb-percentage")).toHaveTextContent(
+      "Presentase SPB",
+    );
+
+    // Klik Presentase SPB menampilkan pintasan area langsung (Tamra, Vanna, dll.)
+    fireEvent.click(screen.getByTestId("spb-menu-spb-percentage"));
+    expect(screen.getByTestId("spb-area-shortcut-tamra")).toBeInTheDocument();
     suBtn.unmount();
 
     renderWithProviders(<SpbAnalyticsPage />);
     expect(
       await screen.findByText("Analitik Monitoring SPB"),
     ).toBeInTheDocument();
+    // Tidak ada lingkaran menu area mengambang di /monitoring-spb/analytics
+    expect(
+      screen.queryByTestId("area-analytics-toggle-button"),
+    ).not.toBeInTheDocument();
   });
 });

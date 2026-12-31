@@ -35,6 +35,8 @@ const MonitoringSPBPage = lazy(() => import("../features/spb/spb-monitoring/page
 const MonitoringSPBDetailPage = lazy(() => import("../features/spb/spb-monitoring/pages/MonitoringSPBDetailPage"));
 const MonitoringSPBItemDetailPage = lazy(() => import("../features/spb/spb-monitoring/pages/MonitoringSPBItemDetailPage"));
 const SpbAnalyticsPage = lazy(() => import("../features/spb/analytics-spb/pages/SpbAnalyticsPage"));
+const SpbAreaBqAnalyticsPage = lazy(() => import("../features/spb/analytics-spb/pages/SpbAreaBqAnalyticsPage"));
+const SpbAreaBqSpbDetailPage = lazy(() => import("../features/spb/analytics-spb/pages/SpbAreaBqSpbDetailPage"));
 const ProductCreatePage = lazy(() => import("../features/products/pages/ProductCreatePage"));
 const WorkProgressPage = lazy(() => import("../features/work-progress/pages/WorkProgressPage"));
 
@@ -163,6 +165,8 @@ function App() {
                     }
                   >
                     <Route path="/monitoring-spb/analytics" element={<SpbAnalyticsPage />} />
+                    <Route path="/monitoring-spb/analytics/area/:zoneKey" element={<SpbAreaBqAnalyticsPage />} />
+                    <Route path="/monitoring-spb/analytics/area/:zoneKey/spb/:noSpb" element={<SpbAreaBqSpbDetailPage />} />
                     <Route path="/progress-pekerjaan" element={<WorkProgressPage />} />
                     <Route path="/products/create" element={<ProductCreatePage />} />
                     <Route path="/entry" element={<EntryPage />} />

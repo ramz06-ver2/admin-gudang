@@ -23,6 +23,8 @@ export interface SpbLinePoint {
   /** "SPB Terkirim" = jumlah SPB (dokumen); "Barang Datang" = jumlah barang. */
   value: number;
   lamaProses?: number;
+  /** Daftar nomor Surat Jalan yang datang pada tanggal tersebut. */
+  suratJalanNumbers?: string[];
 }
 
 export interface SpbAnalyticsData {
@@ -30,6 +32,7 @@ export interface SpbAnalyticsData {
   itemsNotPo: number;
   itemsWithPoNotArrived: number;
   itemsArrived: number;
+  arrivalShipmentCount: number;
   barData: SpbBarItem[];
   lineData: SpbLinePoint[];
 }
@@ -65,7 +68,11 @@ export const useSpbAnalytics = (options?: UseSpbAnalyticsOptions) => {
 
       // tanggal -> kumpulan NOMOR SPB unik (10, 11, 13, 14 => 4 SPB)
       const spbDateMap = new Map<string, Set<string>>();
-      const arrivalDateMap = new Map<string, { count: number; totalDays: number }>();
+      const arrivalDateMap = new Map<
+        string,
+        { count: number; totalDays: number; sjSet: Set<string> }
+      >();
+      const allSjNumbers = new Set<string>();
 
       rows.forEach((e) => {
         if (isArrivedStatus(e.status)) {
@@ -91,8 +98,16 @@ export const useSpbAnalytics = (options?: UseSpbAnalyticsOptions) => {
         const arr = e.tglDatang ? dayjs(e.tglDatang) : null;
         if (!arr?.isValid()) return;
         const key = arr.format("YYYY-MM-DD");
-        const cur = arrivalDateMap.get(key) ?? { count: 0, totalDays: 0 };
+        const cur = arrivalDateMap.get(key) ?? {
+          count: 0,
+          totalDays: 0,
+          sjSet: new Set<string>(),
+        };
         cur.count += 1;
+        if (e.noSuratJalan) {
+          cur.sjSet.add(e.noSuratJalan);
+          allSjNumbers.add(e.noSuratJalan);
+        }
         if (e.tglSpb) {
           const start = dayjs(e.tglSpb);
           if (start.isValid()) {
@@ -127,12 +142,16 @@ export const useSpbAnalytics = (options?: UseSpbAnalyticsOptions) => {
       [...arrivalDateMap.entries()]
         .sort(([a], [b]) => a.localeCompare(b))
         .forEach(([rawDate, info]) => {
+          const sjList = [...info.sjSet].sort((a, b) =>
+            a.localeCompare(b, undefined, { numeric: true }),
+          );
           lineData.push({
             date: formatDate(rawDate),
             rawDate,
             type: "Barang Datang",
             value: info.count,
             lamaProses: info.count > 0 ? Math.round(info.totalDays / info.count) : 0,
+            suratJalanNumbers: sjList.length > 0 ? sjList : undefined,
           });
         });
 
@@ -141,6 +160,8 @@ export const useSpbAnalytics = (options?: UseSpbAnalyticsOptions) => {
         itemsNotPo,
         itemsWithPoNotArrived,
         itemsArrived,
+        arrivalShipmentCount:
+          allSjNumbers.size > 0 ? allSjNumbers.size : arrivalDateMap.size,
         barData,
         lineData,
       };
